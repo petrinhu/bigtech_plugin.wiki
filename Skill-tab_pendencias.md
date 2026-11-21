@@ -1,10 +1,10 @@
-# Skill: /tab_pendencias
+# Skill: /bigtech:tab_pendencias
 
-Esta página explica a skill `/tab_pendencias` de forma didática. Se algum termo for novo, consulte o [Glossário](Glossario).
+Esta página explica a skill `/bigtech:tab_pendencias` de forma didática. Se algum termo for novo, consulte o [Glossário](Glossario).
 
-## O que a /tab_pendencias faz
+## O que a /bigtech:tab_pendencias faz
 
-A `/tab_pendencias` cria e mantém uma **tabela de tarefas** (o que falta fazer no projeto), ordenada de cima para baixo na melhor sequência para **evitar retrabalho**. O nome significa "tabela de pendências".
+A `/bigtech:tab_pendencias` cria e mantém uma **tabela de tarefas** (o que falta fazer no projeto), ordenada de cima para baixo na melhor sequência para **evitar retrabalho**. O nome significa "tabela de pendências".
 
 O diferencial: a ordem das linhas já é a ordem recomendada de execução. E tarefas que podem ser feitas ao mesmo tempo aparecem agrupadas em uma "onda".
 
@@ -25,11 +25,15 @@ Use quando pensar em frases como:
 Dentro do Claude Code, use uma das opções:
 
 ```
-/tab_pendencias --create
-/tab_pendencias --show
-/tab_pendencias --main
-/tab_pendencias --reorder
-/tab_pendencias --add_tests_audit
+/bigtech:tab_pendencias --create
+/bigtech:tab_pendencias --show
+/bigtech:tab_pendencias --main
+/bigtech:tab_pendencias --reorder
+/bigtech:tab_pendencias --add_tests_audit
+/bigtech:tab_pendencias --add
+/bigtech:tab_pendencias --drain
+/bigtech:tab_pendencias --audit
+/bigtech:tab_pendencias --fix
 ```
 
 O que cada opção faz:
@@ -39,8 +43,12 @@ O que cada opção faz:
 - `--main`: mostra só o que ainda falta (esconde o que já terminou).
 - `--reorder`: recalcula a ordem quando novas tarefas entram ou as dependências mudam.
 - `--add_tests_audit`: acrescenta itens de testes e auditoria que faltavam no planejamento.
+- `--add`: acrescenta uma tarefa nova. O agente julga o impacto, e a skill grava a tarefa no lugar certo da tabela, ou na INBOX quando ela é ambígua ou depende de uma decisão sua.
+- `--drain`: esvazia a INBOX, integrando à tabela os itens que já dá para classificar. O que depende de decisão sua fica lá, à espera.
+- `--audit`: confere a estrutura do `TODO.md` e lista os defeitos que achar. Não muda nada no arquivo.
+- `--fix`: corrige só os defeitos mecânicos que o `--audit` encontrou (por exemplo, um trecho duplicado), um tipo de cada vez e com a sua confirmação. Nunca muda o status de uma tarefa nem reordena.
 
-Você também pode falar em português: "o que falta" leva ao `--main`; "criar tabela" leva ao `--create`; "reordenar" leva ao `--reorder`.
+Você também pode falar em português: "o que falta" leva ao `--main`; "criar tabela" leva ao `--create`; "reordenar" leva ao `--reorder`; "auditar a tabela" leva ao `--audit`.
 
 ## Como ela decide a ordem
 
@@ -51,21 +59,24 @@ A skill usa dois critérios combinados, explicados no [Glossário](Glossario):
 
 Depois, a skill agrupa em **ondas** (W1, W2, W3): tarefas da mesma onda não dependem umas das outras e têm valor parecido, então podem ser feitas em paralelo.
 
-## A tabela tem 9 colunas
+## A tabela tem 10 colunas
 
 Cada tarefa vira uma linha com estas informações:
 
 | Coluna | O que indica |
 |---|---|
+| WSJF | a nota de valor por esforço que ajuda a ordenar a tarefa |
 | ID | um código curto para a tarefa |
 | Onda | grupo de tarefas paralelizáveis (W1, W2, ...) |
 | Grupo | a área da tarefa |
-| Descrição | o que precisa ser feito |
+| Descrição Técnica | o que precisa ser feito |
 | Prioridade | Alta, Média ou Baixa |
 | Pré-requisito | o que precisa estar pronto antes |
 | Dificuldade | Alta, Média ou Baixa |
-| Status | pendente, em andamento, concluído, e assim por diante |
+| Status | pendente, em andamento, pendente de verificação, concluído, e assim por diante |
 | Estado Auditado | se já passou por revisão de qualidade |
+
+Tabelas antigas, com menos colunas, continuam válidas para o `--show` e o `--main`. Ao rodar o `--reorder` numa delas, a skill acrescenta a coluna que falta.
 
 ## Frescor: manter a tabela viva
 
@@ -80,9 +91,11 @@ Uma tabela só ajuda enquanto reflete a realidade. Manter esse "frescor" é bara
 
 Ou seja, assim que você termina de implementar, marque `🔍 Pendente verificação`; o `✅ Concluído` fica reservado para quando a verificação acontecer. Isso evita dar por pronto algo que ninguém revisou ainda.
 
-**3. Trabalho novo no meio do caminho vai para a INBOX.** Quando surge uma tarefa nova enquanto você está focado em outra, não pare para repriorizar tudo. Anote-a em uma linha de **INBOX** no fim do `TODO.md` e siga o que estava fazendo. A INBOX é a caixa de entrada da tabela: um lugar para não perder a ideia sem quebrar o seu ritmo. Mais tarde, o `/tab_pendencias --reorder` integra esses itens na ordem certa.
+**3. Trabalho novo no meio do caminho vai para a INBOX.** Quando surge uma tarefa nova enquanto você está focado em outra, não pare para repriorizar tudo. Anote-a na **INBOX** do `TODO.md` (a seção de entrada, que fica antes da tabela) e siga o que estava fazendo. A INBOX é a caixa de entrada da tabela: um lugar para não perder a ideia sem quebrar o seu ritmo. Mais tarde, o `--drain` integra esses itens na ordem certa.
 
-**4. Reordenar é a parte cara, use com critério.** Recalcular a ordem das linhas (`/tab_pendencias --reorder`) exige julgamento e pode acionar o time de agentes em tabelas grandes. Por isso, reordene só quando uma prioridade real mudar: surgiu uma dependência nova, a INBOX acumulou itens, ou apareceu algo urgente. No dia a dia, os passos 1 a 3 mantêm a tabela viva sem esse custo.
+**4. Reordenar é a parte cara, use com critério.** Recalcular a ordem das linhas (`/bigtech:tab_pendencias --reorder`) exige julgamento e pode acionar o time de agentes em tabelas grandes. Por isso, reordene só quando uma prioridade real mudar: surgiu uma dependência nova, a INBOX acumulou itens, ou apareceu algo urgente. No dia a dia, os passos 1 a 3 mantêm a tabela viva sem esse custo.
+
+O plugin ajuda a lembrar desses hábitos: o [Hook: tab-pendencias-reminder](Hook-tab-pendencias-reminder) avisa quando a tabela falta ou parece defasada.
 
 ## Testes e auditoria entram automaticamente
 
@@ -97,33 +110,38 @@ Se faltarem esses itens, a skill pergunta antes de acrescentar (ela nunca faz is
 
 ## Cada auditoria já sugere as ferramentas
 
-O catálogo de auditorias usado pela skill ganhou uma coluna **Ferramentas**: para cada tema de auditoria, ela já indica as ferramentas típicas adequadas ao tipo de projeto. Por exemplo, a auditoria de **cobertura de testes** (AUD-COV) sugere `lcov`/`gcov` para projetos em C e C++, `coverage.py`/`pytest-cov` para Python, e os equivalentes de cada tecnologia. Assim, quando uma auditoria entra na tabela, você já sabe com que ferramenta começar, sem precisar pesquisar. As ferramentas são sugestões úteis; a escolha final continua sendo sua.
+O catálogo de auditorias usado pela skill tem uma coluna **Ferramentas**: para cada tema de auditoria, ela já indica as ferramentas típicas adequadas ao tipo de projeto. Por exemplo, a auditoria de **cobertura de testes** (AUD-COV) sugere `lcov`/`gcov` para projetos em C e C++, `coverage.py`/`pytest-cov` para Python, e os equivalentes de cada tecnologia. Assim, quando uma auditoria entra na tabela, você já sabe com que ferramenta começar, sem precisar pesquisar. As ferramentas são sugestões úteis; a escolha final continua sendo sua.
 
 ## Anti-exagero também aqui
 
-A skill se ajusta ao tamanho. Para uma tabela pequena (até cerca de 8 itens, projeto pessoal), ela mesma faz a ordenação, sem acionar um time de agentes. Para uma tabela grande e cheia de dependências cruzadas, ela aciona um time coordenado pelo Cosmo (COO) para olhar cada item por uma lente diferente (dependência técnica, valor de negócio, esforço, sequenciamento) e consolidar a ordem final.
+A skill se ajusta ao tamanho da tabela. Antes de montar, o Cosimo (Chief of Staff) recomenda a abordagem, e você escolhe:
+
+- **Tabela pequena** (até cerca de 8 itens, poucas dependências): a própria skill faz a ordenação, sem acionar um time de agentes.
+- **Tabela grande**, cheia de dependências cruzadas: a skill aciona um time coordenado pelo Cosmo (COO). Cada agente olha os itens por uma lente diferente (dependência técnica, valor de negócio, esforço, sequenciamento), e o Cosmo consolida a ordem final.
 
 ## Exemplo simples, passo a passo
 
 Você digita:
 
 ```
-/tab_pendencias --create
+/bigtech:tab_pendencias --create
 ```
 
 O que acontece:
 
 1. A skill coleta as tarefas (suas, ou de um documento que você indicar).
 2. Pergunta o essencial: onde gravar (sugere `TODO.md` na raiz) e o título do projeto.
-3. Detecta a tecnologia do projeto e calcula quais testes e auditorias se aplicam.
-4. Ordena tudo pelo método (dependência, depois valor) e agrupa em ondas.
-5. Escreve a tabela no `TODO.md`, com as linhas já na ordem de execução.
+3. Recomenda a abordagem (sozinha ou com o time), conforme o tamanho da tabela, e espera a sua escolha.
+4. Detecta a tecnologia do projeto e calcula quais testes e auditorias se aplicam.
+5. Ordena tudo pelo método (dependência, depois valor) e agrupa em ondas.
+6. Escreve a tabela no `TODO.md`, com as linhas já na ordem de execução.
 
-Depois, quando novas tarefas surgirem, você roda `/tab_pendencias --reorder` para reencaixar tudo na melhor ordem, sem perder o que já estava marcado como concluído.
+Depois, quando novas tarefas surgirem, use o `--add` (uma tarefa) ou o `--reorder` (muitas, ou uma mudança de prioridade) para reencaixar tudo na melhor ordem, sem perder o que já estava marcado como concluído.
 
 ## Relação com as outras skills
 
-- A [/bigtech](Skill-bigtech) e a [/proj_software](Skill-proj_software) usam a `/tab_pendencias` como a tabela oficial de planejamento do projeto.
+- A [/bigtech:bigtech](Skill-bigtech) e a [/bigtech:proj_software](Skill-proj_software) usam a `/bigtech:tab_pendencias` como a tabela oficial de planejamento do projeto.
+- Os agentes conferem se a tabela existe antes de começar (o "pre-flight"), mas nunca a criam sozinhos: quem inicia esta skill é a conversa principal.
 
 ---
 

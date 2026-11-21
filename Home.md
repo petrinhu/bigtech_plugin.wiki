@@ -2,19 +2,19 @@
 
 *English below · Português abaixo*
 
-> **Campaign status (2026-08-16): CLOSED.** Dual-host improvement campaign (Claude + Grok) finished and audited. Product baseline **v0.2.0**. Closing release: [`campanha/2026-08-16-fechada`](https://github.com/petrinhu/bigtech_plugin/releases/tag/campanha/2026-08-16-fechada) (SHA `6a7b212`). Official host: [github.com/petrinhu/bigtech_plugin](https://github.com/petrinhu/bigtech_plugin) only (no Codeberg/Forgejo). Project **porte** (size band) is **`early | scale | bigtech`** — floor is **early**; the word "solo" is only an informal/deprecated alias that normalizes to `early`, not a porte category.
+> **Current version: 2.0.0.** The release notes are in the [CHANGELOG](https://github.com/petrinhu/bigtech_plugin/blob/main/CHANGELOG.md). The plugin lives only on GitHub: [github.com/petrinhu/bigtech_plugin](https://github.com/petrinhu/bigtech_plugin). The project **porte** (size band) is `early | scale | bigtech`, with `early` as the floor; the word "solo" is an old alias that becomes `early`.
 
 Welcome to the wiki of **bigtech**, a plugin for Claude Code. This page is the entry point. If you have never used Claude Code, start with the section "What this is, in plain words" and follow the links in the index.
 
 ## What this is, in plain words
 
-**Claude Code** is a programming assistant that runs in your terminal (the black command screen of the computer). You talk to it in plain language, and it reads files, writes code, and carries out tasks in your project.
+**Claude Code** is a programming assistant that runs in your terminal (the text command window of the computer). You talk to it in plain language, and it reads files, writes code, and carries out tasks in your project.
 
-A **plugin** is a package that adds new capabilities to Claude Code, much like installing an app on a phone. The **bigtech** plugin turns Claude Code into something larger: instead of a single generic assistant, it gains **an entire software company inside it**, with 51 specialists (called *agents*), each holding a role.
+A **plugin** is a package that adds new capabilities to Claude Code, much like installing an app on a phone. The **bigtech** plugin turns Claude Code into something larger: instead of a single generic assistant, it gains **an entire company inside it**, with 71 specialists (called *agents*), each holding a role.
 
-The core idea: to build real software, knowing how to program is not enough. A technology company has people for product, design, engineering, security, marketing, sales, legal, finance, and operations. The **bigtech** plugin brings all of those roles together as agents that Claude Code can call on as needed.
+The core idea: to build a real product, knowing how to program is not enough. A technology company has people for product, design, engineering, security, marketing, sales, legal, finance, and operations. The **bigtech** plugin brings all of those roles together as agents that Claude Code can call on as needed. It also brings specialist teams for game development, for medical-expert and legal work, and for teaching.
 
-And there is an important safeguard: the plugin **measures the size of your project** and only turns on the specialists that are needed. A small 200-line program does not need a whole company; it needs one or two people. This avoids what we call *over-engineering* (making things more complicated than the problem requires). See the term in the [Glossary](Glossario).
+And there is an important safeguard: the plugin **measures the size of your project** and only turns on the specialists that are needed. A small 200-line program does not need a whole company; it needs one or two specialists. This avoids what we call *over-engineering* (making things more complicated than the problem requires). See the term in the [Glossary](Glossario).
 
 > **You are in charge.** Whoever installs and operates the plugin is the supreme leader of this company: the "CEO of your bigtech". The agents propose and execute, but the final word on important decisions (what to build, how, how much to spend, what to publish) is always yours. When in doubt, they ask before acting.
 
@@ -22,9 +22,20 @@ And there is an important safeguard: the plugin **measures the size of your proj
 
 The plugin bundles three kinds of piece. Each one has its own term, explained in the [Glossary](Glossario):
 
-- **51 agents**: specialists with one role each. 12 are leadership (the "C" level, the *C-level*) and 39 are operational (they do the hands-on work).
-- **4 skills** (command skills): shortcuts that you type starting with `/` to trigger ready-made flows. They are `/bigtech`, `/proj_software`, `/tab_pendencias`, and `/visual-design-director`.
+- **71 agents**: specialists with one role each. 12 are leadership (the "C" level, the *C-level*) and 59 are operational (they do the hands-on work). Inside Claude Code, each one shows up with the prefix `bigtech:`, for example `bigtech:celso-ceo`.
+- **15 skills** (command skills): shortcuts that you type inside Claude Code to trigger ready-made flows. Every one starts with `/bigtech:` and the skill name, for example `/bigtech:bigtech` or `/bigtech:tab_pendencias`.
 - **6 hooks** (automatic hooks): small programs that fire on their own at certain moments (for example, when a session starts or when a file is saved) to enforce quality rules.
+
+The plugin also carries its governance manuals in the `docs/house/` folder of the repository. They hold the rules of who decides what, the code standard, tests, deploy, and audits.
+
+## What changed in version 2.0.0
+
+- **20 new agents:** the game-development team (narrative included), the medical-expert and legal team, the educator, the copy editor, Linux diagnosis, engineering coaching, and product marketing.
+- **11 new skills:** game development, the medical-legal case, shortcuts for the new agents, Linux support, and three operational tools (`watchcode`, `manter_ligado`, and `olhe_agentes`).
+- **A full bundle with a warning:** `bigtech-completo` installs bigtech together with the recommended plugins. Without them, the plugin is heavily compromised. See [Installation](Instalacao).
+- **The prefix is part of the name:** every skill is typed as `/bigtech:<name>`.
+- **What is not in the plugin:** `github-gossips` left the plugin and stays available outside it. PubMed is not part of the full bundle.
+- **A guide for AI agents:** an AI agent that installs the plugin for someone follows [LLM.md](https://github.com/petrinhu/bigtech_plugin/blob/main/LLM.md).
 
 ## Where to start
 
@@ -34,34 +45,58 @@ The plugin bundles three kinds of piece. Each one has its own term, explained in
 
 ## Index
 
-### Didactic pages (start here)
+### Teaching pages (start here)
 
 - [Glossary](Glossario): the meaning of each technical term, explained from scratch.
 - [Installation](Instalacao): how to install the plugin, step by step.
 - [Usage](Uso): how to use it day to day, with examples.
-- [Agent page template](_TEMPLATE-agente): the format every agent page follows (reference for wiki maintainers).
+- [Agent page template](_TEMPLATE-agente): the format every agent page follows (reference for those who maintain the wiki).
 
-### The 4 skills (commands)
+### The 15 skills (commands)
 
-- [Skill: /bigtech](Skill-bigtech): assembles the team of specialists and measures the size of the project.
-- [Skill: /proj_software](Skill-proj_software): drives the building of the software from start to finish.
-- [Skill: /tab_pendencias](Skill-tab_pendencias): organizes the task list in the best order.
-- [Skill: /visual-design-director](Skill-visual-design-director): drives the high-fidelity visual design of a product, rendered in the browser.
+**Orchestration (they coordinate many agents)**
+
+- [Skill: /bigtech:bigtech](Skill-bigtech): assembles the team of specialists and measures the size of the project.
+- [Skill: /bigtech:proj_software](Skill-proj_software): drives the building of the software from start to finish.
+- [Skill: /bigtech:proj_jogo](Skill-proj_jogo): drives the making of a game, from a game jam to a large studio.
+- [Skill: /bigtech:tab_pendencias](Skill-tab_pendencias): organizes the task list in the best order.
+
+**Agent shortcuts (they call one specialist)**
+
+- [Skill: /bigtech:visual-design-director](Skill-visual-design-director): high-fidelity visual design, in rendered screens.
+- [Skill: /bigtech:dr-advogado](Skill-dr-advogado): Brazilian legal work.
+- [Skill: /bigtech:dr-medico-perito](Skill-dr-medico-perito): general medical-expert work.
+- [Skill: /bigtech:dr-medico-psiquiatra](Skill-dr-medico-psiquiatra): forensic psychiatry.
+- [Skill: /bigtech:dr-medico-trabalho](Skill-dr-medico-trabalho): occupational medicine.
+- [Skill: /bigtech:learning-designer](Skill-learning-designer): lessons, activities, and assessments.
+- [Skill: /bigtech:suporte-linux](Skill-suporte-linux): Linux support, step by step, with you.
+
+**Case orchestrator**
+
+- [Skill: /bigtech:pericia-medica](Skill-pericia-medica): runs a medical-legal case with the four specialists.
+
+**Operational tools**
+
+- [Skill: /bigtech:watchcode](Skill-watchcode): watches for real crashes while the agents write code (Linux with systemd only).
+- [Skill: /bigtech:manter_ligado](Skill-manter_ligado): keeps the connection alive with the lid closed and saves the sessions at 5% battery (Linux with systemd only).
+- [Skill: /bigtech:olhe_agentes](Skill-olhe_agentes): a monitor that checks every 5 minutes whether the agents have stopped.
 
 ### The 6 hooks (automatic hooks)
 
-- [Hook: tdd-guard](Hook-tdd-guard): prevents writing code without first having a test.
+- [Hook: tdd-guard](Hook-tdd-guard): prevents writing production code without first having a failing test.
 - [Hook: tdd-runner](Hook-tdd-runner): runs the tests on its own after each change.
-- [Hook: bigtech-session-init](Hook-bigtech-session-init): prepares the session and loads the manuals.
+- [Hook: bigtech-session-init](Hook-bigtech-session-init): prepares the session, loads the manuals, and warns about missing dependencies.
 - [Hook: bigtech-porte-reminder](Hook-bigtech-porte-reminder): reminds you to measure the size of the project.
-- [Hook: tab-pendencias-reminder](Hook-tab-pendencias-reminder): reminds you to create the task table once the size has been measured.
+- [Hook: tab-pendencias-reminder](Hook-tab-pendencias-reminder): reminds you to create the task table and to keep it up to date.
 - [Hook: bigtech-reinforce](Hook-bigtech-reinforce): keeps the plugin in the correct mode on every message.
 
-### The 51 agents
+The task-table reminder has two parts, so inside the plugin there are 7 hook scripts.
 
-The agents come in two categories. The **C-level leadership** (12) decides and coordinates; each one has its own name and the color orange. The **operational** ones (39) carry out the work and have the color blue. The colors and layers are explained in the [Glossary](Glossario).
+### The 71 agents
 
-> **Pre-flight of the pending-tasks table.** All 51 agents, when called on a project, run a quick start-up check (a "pre-flight"): they check whether the `TODO.md` file (the task table from the [/tab_pendencias](Skill-tab_pendencias) skill) exists at the root. If it does not exist, the agent warns that it recommends generating it before proceeding (without creating it on its own) and goes on with the requested task. If it exists, it aligns the work with the table (waves, IDs, and prerequisites). See more in [Usage](Uso).
+The agents come in two categories. The **C-level leadership** (12) decides and coordinates; each one has its own name and the color orange. The **operational** ones (59) carry out the work and have the color blue. The colors and layers are explained in the [Glossary](Glossario).
+
+> **Pre-flight of the pending-tasks table.** Most agents (63 of the 71), when called on a project, run a quick start-up check (a "pre-flight"): they check whether the `TODO.md` file (the task table from the [/bigtech:tab_pendencias](Skill-tab_pendencias) skill) exists at the root. If it does not exist, the agent warns that it recommends generating it before proceeding (without creating it on its own) and goes on with the requested task. If it exists, it aligns the work with the table (waves, IDs, and prerequisites). Eight agents skip this check: the four medical-expert and legal agents, the educator, the narrative writer, the copy editor, and Linux diagnosis. See more in [Usage](Uso).
 
 #### C-level leadership (12)
 
@@ -80,9 +115,9 @@ The agents come in two categories. The **C-level leadership** (12) decides and c
 | [Cláudio (CLO)](Agente-claudio-clo) | CLO | Legal |
 | [Cosimo (Chief of Staff)](Agente-cosimo-chief-of-staff) | Chief of Staff | Measures the size of the project and assembles the team |
 
-#### Operational, by family (39)
+#### Operational, by family (59)
 
-**Engineering (14)**
+**Engineering (15)**
 
 - [software-architect](Agente-software-architect): software architect (overall system design).
 - [tech-lead](Agente-tech-lead): technical lead of a team.
@@ -91,6 +126,7 @@ The agents come in two categories. The **C-level leadership** (12) decides and c
 - [mobile-engineer](Agente-mobile-engineer): mobile app engineer.
 - [embedded-firmware-engineer](Agente-embedded-firmware-engineer): firmware engineer (software inside devices).
 - [hardware-engineer](Agente-hardware-engineer): hardware engineer (the physical part).
+- [linux-diag](Agente-linux-diag): read-only Linux diagnosis (it investigates, it does not fix).
 - [devops-sre](Agente-devops-sre): operations, automation, and reliability.
 - [performance-engineer](Agente-performance-engineer): performance engineer (speed).
 - [network-engineer](Agente-network-engineer): network engineer.
@@ -104,7 +140,7 @@ The agents come in two categories. The **C-level leadership** (12) decides and c
 - [data-engineer](Agente-data-engineer): data engineer (data pipelines).
 - [data-scientist](Agente-data-scientist): data scientist (statistics and models).
 - [ml-engineer](Agente-ml-engineer): machine learning engineer in production.
-- [applied-ai-engineer](Agente-applied-ai-engineer): applied AI engineer for the product.
+- [applied-ai-engineer](Agente-applied-ai-engineer): engineer of AI applied to the product.
 
 **Product, UX, and Design (8)**
 
@@ -112,17 +148,18 @@ The agents come in two categories. The **C-level leadership** (12) decides and c
 - [business-analyst](Agente-business-analyst): business analyst.
 - [ux-researcher](Agente-ux-researcher): user experience researcher.
 - [ux-ui-designer](Agente-ux-ui-designer): interface and experience designer.
-- [ux-writer](Agente-ux-writer): interface writer (button and screen texts).
+- [visual-design-director](Agente-visual-design-director): visual design director (high-fidelity mockups, rendered and checked by screenshot).
+- [ux-writer](Agente-ux-writer): interface writer (the text of buttons and screens).
 - [accessibility-specialist](Agente-accessibility-specialist): accessibility specialist.
-- [art-director](Agente-art-director): art director.
-- [visual-design-director](Agente-visual-design-director): visual design director (high-fidelity mockups rendered in the browser).
+- [art-director](Agente-art-director): art director (game art and brand identity).
 
-**Management and People (2)**
+**Management and People (3)**
 
-- [engineering-manager](Agente-engineering-manager): engineering manager (looks after the people).
+- [engineering-manager](Agente-engineering-manager): engineering manager (takes care of the people).
 - [scrum-master](Agente-scrum-master): agile method facilitator.
+- [engineering-coach](Agente-engineering-coach): engineering coach (grows the skills of developers, with no management authority).
 
-**Marketing, Growth, and Revenue (6)**
+**Marketing, Growth, and Revenue (7)**
 
 - [content-seo](Agente-content-seo): content and search engine optimization.
 - [pr-comms](Agente-pr-comms): public relations and communication.
@@ -130,14 +167,38 @@ The agents come in two categories. The **C-level leadership** (12) decides and c
 - [community-manager](Agente-community-manager): community manager.
 - [customer-success](Agente-customer-success): customer success.
 - [revenue-ops](Agente-revenue-ops): revenue operations.
+- [product-marketing-manager](Agente-product-marketing-manager): product marketing (messaging, launch, and sales material), the CMO's operational arm.
 
-**Support, Docs, Legal, and Languages (5)**
+**Support, Docs, Legal, Education, and i18n (7)**
 
 - [support-engineer](Agente-support-engineer): support engineer.
 - [technical-writer](Agente-technical-writer): technical writer (documentation).
-- [compliance-legal](Agente-compliance-legal): operational compliance and legal.
+- [compliance-legal](Agente-compliance-legal): compliance and operational legal work.
 - [internal-auditor](Agente-internal-auditor): internal auditor.
 - [i18n-l10n-specialist](Agente-i18n-l10n-specialist): internationalization and translation specialist.
+- [revisor-textual](Agente-revisor-textual): copy editor (spelling, grammar, and consistency with the project's canon).
+- [learning-designer](Agente-learning-designer): educator and instructional designer (lessons, activities, and assessments).
+
+**Game development (11)**
+
+- [game-producer](Agente-game-producer): game producer (schedule, milestones, and risks).
+- [lead-game-designer](Agente-lead-game-designer): creative director (pillars, core loop, and the rules of the game).
+- [economy-designer](Agente-economy-designer): economy designer (currencies, rewards, and progression).
+- [level-designer](Agente-level-designer): level designer (the space and the pacing of each level).
+- [narrative-designer](Agente-narrative-designer): narrative designer (the structure of the story).
+- [narrative-writer](Agente-narrative-writer): narrative writer (the final prose).
+- [gameplay-engineer](Agente-gameplay-engineer): gameplay engineer (the code of the mechanics).
+- [engine-graphics-programmer](Agente-engine-graphics-programmer): engine and graphics programmer (rendering, shaders, and performance).
+- [game-animator](Agente-game-animator): game animator (movement and game feel).
+- [3d-artist-rigger](Agente-3d-artist-rigger): 3D artist and rigger (models and the skeletons that animate them).
+- [audio-designer-composer](Agente-audio-designer-composer): audio designer and composer (music, sound effects, and mix).
+
+**Medical-expert and legal (4)**
+
+- [dr-advogado](Agente-dr-advogado): Brazilian lawyer (lawsuits, legal theses, and filings).
+- [dr-medico-perito](Agente-dr-medico-perito): court medical expert (reports, causal link, and damage).
+- [dr-medico-psiquiatra](Agente-dr-medico-psiquiatra): forensic psychiatrist (criminal responsibility, civil capacity, and psychological damage).
+- [dr-medico-trabalho](Agente-dr-medico-trabalho): occupational physician (work-related causal link, unhealthy and hazardous working conditions).
 
 ---
 
@@ -145,10 +206,11 @@ The agents come in two categories. The **C-level leadership** (12) decides and c
 
 - Plugin source code: [github.com/petrinhu/bigtech_plugin](https://github.com/petrinhu/bigtech_plugin)
 - Wiki: [github.com/petrinhu/bigtech_plugin/wiki](https://github.com/petrinhu/bigtech_plugin/wiki)
-- Campaign closing release: [`campanha/2026-08-16-fechada`](https://github.com/petrinhu/bigtech_plugin/releases/tag/campanha/2026-08-16-fechada)
-- Product baseline: **v0.2.0** (tag `bigtech--v0.2.0`)
-- Project porte values: **`early | scale | bigtech`** (floor **early**; "solo" is a deprecated alias → `early`)
-- The full governance manuals live in the `docs/` folder of the repository.
+- Release notes: [CHANGELOG](https://github.com/petrinhu/bigtech_plugin/blob/main/CHANGELOG.md)
+- Guide for AI agents that install the plugin: [LLM.md](https://github.com/petrinhu/bigtech_plugin/blob/main/LLM.md)
+- Security and trust model: [SECURITY.md](https://github.com/petrinhu/bigtech_plugin/blob/main/SECURITY.md)
+- Project porte values: **`early | scale | bigtech`** (floor **early**; "solo" is an old alias that becomes `early`)
+- The full governance manuals live in the `docs/house/` folder of the repository.
 - License: Apache-2.0.
 
 ---
@@ -157,19 +219,19 @@ The agents come in two categories. The **C-level leadership** (12) decides and c
 
 *English above · Português abaixo*
 
-> **Status da campanha (2026-08-16): FECHADA.** Campanha de melhoria dual-host (Claude + Grok) concluída e auditada. Baseline do produto **v0.2.0**. Release de fechamento: [`campanha/2026-08-16-fechada`](https://github.com/petrinhu/bigtech_plugin/releases/tag/campanha/2026-08-16-fechada) (SHA `6a7b212`). Host oficial: só [github.com/petrinhu/bigtech_plugin](https://github.com/petrinhu/bigtech_plugin) (sem Codeberg/Forgejo). **Porte** do projeto = **`early | scale | bigtech`** — piso **early**; a palavra "solo" é alias informal/deprecado que normaliza para `early`, **não** é categoria de porte.
+> **Versão atual: 2.0.0.** As notas da versão estão no [CHANGELOG](https://github.com/petrinhu/bigtech_plugin/blob/main/CHANGELOG.md). O plugin mora só no GitHub: [github.com/petrinhu/bigtech_plugin](https://github.com/petrinhu/bigtech_plugin). O **porte** do projeto é `early | scale | bigtech`, com piso `early`; a palavra "solo" é um apelido antigo que vira `early`.
 
 Bem-vindo à wiki do **bigtech**, um plugin para o Claude Code. Esta página é a porta de entrada. Se você nunca usou o Claude Code, comece pela seção "O que é isto, em palavras simples" e siga pelos links do índice.
 
 ## O que é isto, em palavras simples
 
-O **Claude Code** é um assistente de programação que roda no seu terminal (a tela preta de comandos do computador). Você conversa com ele em português, e ele lê arquivos, escreve código e executa tarefas no seu projeto.
+O **Claude Code** é um assistente de programação que roda no seu terminal (a janela de comandos de texto do computador). Você conversa com ele em português, e ele lê arquivos, escreve código e executa tarefas no seu projeto.
 
-Um **plugin** é um pacote que adiciona capacidades novas ao Claude Code, parecido com instalar um aplicativo no celular. O plugin **bigtech** transforma o Claude Code em algo maior: em vez de um único assistente genérico, ele passa a ter uma **empresa de software inteira dentro dele**, com 51 especialistas (chamados de *agentes*), cada um com um cargo.
+Um **plugin** é um pacote que adiciona capacidades novas ao Claude Code, parecido com instalar um aplicativo no celular. O plugin **bigtech** transforma o Claude Code em algo maior: em vez de um único assistente genérico, ele passa a ter uma **empresa inteira dentro dele**, com 71 especialistas (chamados de *agentes*), cada um com um cargo.
 
-A ideia central: para construir um produto de software de verdade não basta saber programar. Uma empresa de tecnologia tem gente de produto, design, engenharia, segurança, marketing, vendas, jurídico, finanças e operações. O plugin **bigtech** reúne todos esses papéis em forma de agentes que o Claude Code pode acionar conforme a necessidade.
+A ideia central: para construir um produto de verdade não basta saber programar. Uma empresa de tecnologia tem gente de produto, design, engenharia, segurança, marketing, vendas, jurídico, finanças e operações. O plugin **bigtech** reúne todos esses papéis em forma de agentes que o Claude Code pode acionar conforme a necessidade. Ele traz também times especialistas para desenvolvimento de jogos, para perícia médica e jurídico, e para ensino.
 
-E tem um cuidado importante: o plugin **mede o tamanho do seu projeto** e só liga os especialistas necessários. Um programa pequeno de 200 linhas não precisa de uma empresa inteira; precisa de uma ou duas pessoas. Isso evita o que chamamos de *over-engineering* (complicar mais do que o problema pede). Veja o termo no [Glossário](Glossario).
+E tem um cuidado importante: o plugin **mede o tamanho do seu projeto** e só liga os especialistas necessários. Um programa pequeno de 200 linhas não precisa de uma empresa inteira; precisa de um ou dois especialistas. Isso evita o que chamamos de *over-engineering* (complicar mais do que o problema pede). Veja o termo no [Glossário](Glossario).
 
 > **Você manda.** Quem instala e opera o plugin é o líder supremo desta empresa: o "CEO da sua bigtech". Os agentes propõem e executam, mas a palavra final em decisões importantes (o que construir, como, quanto gastar, o que publicar) é sempre sua. Diante de dúvida, eles perguntam antes de agir.
 
@@ -177,13 +239,24 @@ E tem um cuidado importante: o plugin **mede o tamanho do seu projeto** e só li
 
 O plugin junta três tipos de peça. Cada uma tem um termo próprio, explicado no [Glossário](Glossario):
 
-- **51 agentes** (em inglês, *agents*): especialistas com um cargo cada. 12 são da liderança (nível "C", os *C-level*) e 39 são operacionais (fazem o trabalho de mão na massa).
-- **4 skills** (habilidades de comando): atalhos que você digita começando com `/` para acionar fluxos prontos. São `/bigtech`, `/proj_software`, `/tab_pendencias` e `/visual-design-director`.
+- **71 agentes** (em inglês, *agents*): especialistas com um cargo cada. 12 são da liderança (nível "C", os *C-level*) e 59 são operacionais (fazem o trabalho de mão na massa). Dentro do Claude Code, cada um aparece com o prefixo `bigtech:`, por exemplo `bigtech:celso-ceo`.
+- **15 skills** (habilidades de comando): atalhos que você digita dentro do Claude Code para acionar fluxos prontos. Todas começam com `/bigtech:` e o nome da skill, por exemplo `/bigtech:bigtech` ou `/bigtech:tab_pendencias`.
 - **6 hooks** (ganchos automáticos): pequenos programas que disparam sozinhos em certos momentos (por exemplo, ao iniciar uma sessão ou ao salvar um arquivo) para aplicar regras de qualidade.
+
+O plugin traz também os seus manuais de governança, na pasta `docs/house/` do repositório. Eles guardam as regras de quem decide o quê, o padrão de código, os testes, o deploy e as auditorias.
+
+## O que mudou na versão 2.0.0
+
+- **20 agentes novos:** o time de desenvolvimento de jogos (narrativa incluída), o time de perícia médica e jurídico, o pedagogo, o revisor textual, o diagnóstico Linux, o coach de engenharia e o marketing de produto.
+- **11 skills novas:** desenvolvimento de jogo, o caso médico-jurídico, atalhos para os agentes novos, o suporte Linux e três ferramentas operacionais (`watchcode`, `manter_ligado` e `olhe_agentes`).
+- **Um pacote completo, com aviso:** o `bigtech-completo` instala o bigtech junto com os plugins recomendados. Sem eles, o plugin fica muito comprometido. Veja a [Instalação](Instalacao).
+- **O prefixo faz parte do nome:** toda skill se digita como `/bigtech:<nome>`.
+- **O que não faz parte do plugin:** o `github-gossips` saiu do plugin e continua disponível fora dele. O PubMed não faz parte do pacote completo.
+- **Um guia para agentes de IA:** um agente de IA que instala o plugin para alguém segue o [LLM.md](https://github.com/petrinhu/bigtech_plugin/blob/main/LLM.md).
 
 ## Por onde começar
 
-1. Leia o [Glossário](Glossario) para entender os termos (agente, skill, hook, C-level, e outros).
+1. Leia o [Glossário](Glossario) para entender os termos (agente, skill, hook, C-level e outros).
 2. Siga a [Instalação](Instalacao) passo a passo.
 3. Aprenda o [Uso](Uso) no dia a dia, com exemplos simples.
 
@@ -196,27 +269,51 @@ O plugin junta três tipos de peça. Cada uma tem um termo próprio, explicado n
 - [Uso](Uso): como usar no dia a dia, com exemplos.
 - [Modelo de página de agente](_TEMPLATE-agente): o formato que toda página de agente segue (referência para quem mantém a wiki).
 
-### As 4 skills (comandos)
+### As 15 skills (comandos)
 
-- [Skill: /bigtech](Skill-bigtech): monta a equipe de especialistas e mede o tamanho do projeto.
-- [Skill: /proj_software](Skill-proj_software): conduz a construção do software do início ao fim.
-- [Skill: /tab_pendencias](Skill-tab_pendencias): organiza a lista de tarefas na melhor ordem.
-- [Skill: /visual-design-director](Skill-visual-design-director): conduz o design visual de alta fidelidade de um produto, renderizado no navegador.
+**Orquestração (coordenam vários agentes)**
+
+- [Skill: /bigtech:bigtech](Skill-bigtech): monta a equipe de especialistas e mede o tamanho do projeto.
+- [Skill: /bigtech:proj_software](Skill-proj_software): conduz a construção do software do início ao fim.
+- [Skill: /bigtech:proj_jogo](Skill-proj_jogo): conduz a criação de um jogo, da game jam ao grande estúdio.
+- [Skill: /bigtech:tab_pendencias](Skill-tab_pendencias): organiza a lista de tarefas na melhor ordem.
+
+**Atalhos de agente (chamam um especialista)**
+
+- [Skill: /bigtech:visual-design-director](Skill-visual-design-director): design visual de alta fidelidade, em telas renderizadas.
+- [Skill: /bigtech:dr-advogado](Skill-dr-advogado): trabalho jurídico brasileiro.
+- [Skill: /bigtech:dr-medico-perito](Skill-dr-medico-perito): perícia médica geral.
+- [Skill: /bigtech:dr-medico-psiquiatra](Skill-dr-medico-psiquiatra): psiquiatria forense.
+- [Skill: /bigtech:dr-medico-trabalho](Skill-dr-medico-trabalho): medicina do trabalho.
+- [Skill: /bigtech:learning-designer](Skill-learning-designer): aulas, atividades e avaliações.
+- [Skill: /bigtech:suporte-linux](Skill-suporte-linux): suporte Linux passo a passo, com você junto.
+
+**Orquestrador de caso**
+
+- [Skill: /bigtech:pericia-medica](Skill-pericia-medica): conduz um caso médico-jurídico com os quatro especialistas.
+
+**Ferramentas operacionais**
+
+- [Skill: /bigtech:watchcode](Skill-watchcode): vigia crashes reais enquanto os agentes programam (só Linux com systemd).
+- [Skill: /bigtech:manter_ligado](Skill-manter_ligado): mantém a conexão viva com a tampa fechada e salva as sessões com 5% de bateria (só Linux com systemd).
+- [Skill: /bigtech:olhe_agentes](Skill-olhe_agentes): um monitor que confere a cada 5 minutos se os agentes pararam.
 
 ### Os 6 hooks (ganchos automáticos)
 
-- [Hook: tdd-guard](Hook-tdd-guard): impede escrever código sem antes ter um teste.
+- [Hook: tdd-guard](Hook-tdd-guard): impede escrever código de produção sem antes ter um teste que falha.
 - [Hook: tdd-runner](Hook-tdd-runner): roda os testes sozinho depois de cada alteração.
-- [Hook: bigtech-session-init](Hook-bigtech-session-init): prepara a sessão e carrega os manuais.
+- [Hook: bigtech-session-init](Hook-bigtech-session-init): prepara a sessão, carrega os manuais e avisa das dependências que faltam.
 - [Hook: bigtech-porte-reminder](Hook-bigtech-porte-reminder): lembra de medir o tamanho do projeto.
-- [Hook: tab-pendencias-reminder](Hook-tab-pendencias-reminder): lembra de criar a tabela de tarefas quando o porte já foi medido.
+- [Hook: tab-pendencias-reminder](Hook-tab-pendencias-reminder): lembra de criar a tabela de tarefas e de mantê-la em dia.
 - [Hook: bigtech-reinforce](Hook-bigtech-reinforce): mantém o plugin no modo correto a cada mensagem.
 
-### Os 51 agentes
+O lembrete da tabela de tarefas tem duas partes, então, por dentro do plugin, são 7 scripts de hook.
 
-Os agentes vêm em duas categorias. A **liderança C-level** (12) decide e coordena; cada um tem nome próprio e cor laranja. Os **operacionais** (39) executam o trabalho e têm cor azul. As cores e camadas estão explicadas no [Glossário](Glossario).
+### Os 71 agentes
 
-> **Pre-flight da tabela de pendências.** Todos os 51 agentes, ao serem acionados em um projeto, fazem uma checagem rápida de início (um "pre-flight"): conferem se existe o arquivo `TODO.md` (a tabela de tarefas da skill [/tab_pendencias](Skill-tab_pendencias)) na raiz. Se não existir, o agente avisa que recomenda gerá-la antes de prosseguir (sem criá-la sozinho) e segue com a tarefa pedida. Se existir, ele alinha o trabalho à tabela (ondas, IDs e pré-requisitos). Veja mais em [Uso](Uso).
+Os agentes vêm em duas categorias. A **liderança C-level** (12) decide e coordena; cada um tem nome próprio e cor laranja. Os **operacionais** (59) executam o trabalho e têm cor azul. As cores e camadas estão explicadas no [Glossário](Glossario).
+
+> **Pre-flight da tabela de pendências.** A maioria dos agentes (63 dos 71), ao ser acionada em um projeto, faz uma checagem rápida de início (um "pre-flight"): confere se existe o arquivo `TODO.md` (a tabela de tarefas da skill [/bigtech:tab_pendencias](Skill-tab_pendencias)) na raiz. Se não existir, o agente avisa que recomenda gerá-la antes de prosseguir (sem criá-la sozinho) e segue com a tarefa pedida. Se existir, ele alinha o trabalho à tabela (ondas, IDs e pré-requisitos). Oito agentes não fazem essa checagem: os quatro de perícia médica e jurídico, o pedagogo, o escritor de narrativa, o revisor textual e o diagnóstico Linux. Veja mais em [Uso](Uso).
 
 #### Liderança C-level (12)
 
@@ -235,9 +332,9 @@ Os agentes vêm em duas categorias. A **liderança C-level** (12) decide e coord
 | [Cláudio (CLO)](Agente-claudio-clo) | CLO | Jurídico |
 | [Cosimo (Chief of Staff)](Agente-cosimo-chief-of-staff) | Chief of Staff | Mede o tamanho do projeto e monta a equipe |
 
-#### Operacionais por família (39)
+#### Operacionais por família (59)
 
-**Engenharia (14)**
+**Engenharia (15)**
 
 - [software-architect](Agente-software-architect): arquiteto de software (desenho geral do sistema).
 - [tech-lead](Agente-tech-lead): líder técnico de uma equipe.
@@ -246,6 +343,7 @@ Os agentes vêm em duas categorias. A **liderança C-level** (12) decide e coord
 - [mobile-engineer](Agente-mobile-engineer): engenheiro de aplicativos de celular.
 - [embedded-firmware-engineer](Agente-embedded-firmware-engineer): engenheiro de firmware (software dentro de dispositivos).
 - [hardware-engineer](Agente-hardware-engineer): engenheiro de hardware (parte física).
+- [linux-diag](Agente-linux-diag): diagnóstico de Linux em modo somente leitura (investiga, não conserta).
 - [devops-sre](Agente-devops-sre): operações, automação e confiabilidade.
 - [performance-engineer](Agente-performance-engineer): engenheiro de desempenho (velocidade).
 - [network-engineer](Agente-network-engineer): engenheiro de redes.
@@ -267,17 +365,18 @@ Os agentes vêm em duas categorias. A **liderança C-level** (12) decide e coord
 - [business-analyst](Agente-business-analyst): analista de negócio.
 - [ux-researcher](Agente-ux-researcher): pesquisador de experiência do usuário.
 - [ux-ui-designer](Agente-ux-ui-designer): designer de interface e experiência.
+- [visual-design-director](Agente-visual-design-director): diretor de design visual (mockups de alta fidelidade, renderizados e conferidos por captura de tela automática).
 - [ux-writer](Agente-ux-writer): redator de interface (textos dos botões e telas).
 - [accessibility-specialist](Agente-accessibility-specialist): especialista em acessibilidade.
-- [art-director](Agente-art-director): diretor de arte.
-- [visual-design-director](Agente-visual-design-director): diretor de design visual (mockups de alta fidelidade renderizados no navegador).
+- [art-director](Agente-art-director): diretor de arte (arte de jogo e identidade visual da marca).
 
-**Gestão e Pessoas (2)**
+**Gestão e Pessoas (3)**
 
 - [engineering-manager](Agente-engineering-manager): gerente de engenharia (cuida das pessoas).
 - [scrum-master](Agente-scrum-master): facilitador do método ágil.
+- [engineering-coach](Agente-engineering-coach): coach de engenharia (desenvolve as habilidades de quem programa, sem cargo de chefia).
 
-**Marketing, Crescimento e Receita (6)**
+**Marketing, Crescimento e Receita (7)**
 
 - [content-seo](Agente-content-seo): conteúdo e otimização para buscadores.
 - [pr-comms](Agente-pr-comms): relações públicas e comunicação.
@@ -285,14 +384,38 @@ Os agentes vêm em duas categorias. A **liderança C-level** (12) decide e coord
 - [community-manager](Agente-community-manager): gestor de comunidade.
 - [customer-success](Agente-customer-success): sucesso do cliente.
 - [revenue-ops](Agente-revenue-ops): operações de receita.
+- [product-marketing-manager](Agente-product-marketing-manager): marketing de produto (mensagem, lançamento e material de vendas), o braço operacional do CMO.
 
-**Suporte, Docs, Legal e Idiomas (5)**
+**Suporte, Docs, Legal, Educação e i18n (7)**
 
 - [support-engineer](Agente-support-engineer): engenheiro de suporte.
 - [technical-writer](Agente-technical-writer): redator técnico (documentação).
 - [compliance-legal](Agente-compliance-legal): conformidade e jurídico operacional.
 - [internal-auditor](Agente-internal-auditor): auditor interno.
 - [i18n-l10n-specialist](Agente-i18n-l10n-specialist): especialista em internacionalização e tradução.
+- [revisor-textual](Agente-revisor-textual): revisor de texto (ortografia, gramática e coerência com o cânone do projeto).
+- [learning-designer](Agente-learning-designer): pedagogo e designer instrucional (aulas, atividades e avaliações).
+
+**Desenvolvimento de jogos (11)**
+
+- [game-producer](Agente-game-producer): produtor de jogos (cronograma, marcos e riscos).
+- [lead-game-designer](Agente-lead-game-designer): diretor de criação (pilares, ciclo central e regras do jogo).
+- [economy-designer](Agente-economy-designer): designer de economia (moedas, recompensas e progressão).
+- [level-designer](Agente-level-designer): designer de níveis (o espaço e o ritmo de cada fase).
+- [narrative-designer](Agente-narrative-designer): designer de narrativa (a estrutura da história).
+- [narrative-writer](Agente-narrative-writer): escritor de narrativa (a prosa final).
+- [gameplay-engineer](Agente-gameplay-engineer): engenheiro de gameplay (o código das mecânicas).
+- [engine-graphics-programmer](Agente-engine-graphics-programmer): programador de engine e gráficos (desenho da tela, shaders e desempenho).
+- [game-animator](Agente-game-animator): animador de jogos (movimento e sensação de resposta).
+- [3d-artist-rigger](Agente-3d-artist-rigger): artista 3D e rigger (modelos e o esqueleto que os anima).
+- [audio-designer-composer](Agente-audio-designer-composer): designer de áudio e compositor (trilha, efeitos e mixagem).
+
+**Perícia médica e jurídico (4)**
+
+- [dr-advogado](Agente-dr-advogado): advogado brasileiro (processos, teses e peças).
+- [dr-medico-perito](Agente-dr-medico-perito): médico-perito judicial (laudos, nexo causal e dano).
+- [dr-medico-psiquiatra](Agente-dr-medico-psiquiatra): psiquiatra forense (imputabilidade, capacidade civil e dano psíquico).
+- [dr-medico-trabalho](Agente-dr-medico-trabalho): médico do trabalho (nexo ocupacional, insalubridade e periculosidade).
 
 ---
 
@@ -300,8 +423,9 @@ Os agentes vêm em duas categorias. A **liderança C-level** (12) decide e coord
 
 - Código-fonte do plugin: [github.com/petrinhu/bigtech_plugin](https://github.com/petrinhu/bigtech_plugin)
 - Wiki: [github.com/petrinhu/bigtech_plugin/wiki](https://github.com/petrinhu/bigtech_plugin/wiki)
-- Release de fechamento da campanha: [`campanha/2026-08-16-fechada`](https://github.com/petrinhu/bigtech_plugin/releases/tag/campanha/2026-08-16-fechada)
-- Baseline do produto: **v0.2.0** (tag `bigtech--v0.2.0`)
-- Valores de porte: **`early | scale | bigtech`** (piso **early**; "solo" é alias deprecado → `early`)
-- Os manuais de governança completos ficam na pasta `docs/` do repositório.
+- Notas da versão: [CHANGELOG](https://github.com/petrinhu/bigtech_plugin/blob/main/CHANGELOG.md)
+- Guia para agentes de IA que instalam o plugin: [LLM.md](https://github.com/petrinhu/bigtech_plugin/blob/main/LLM.md)
+- Segurança e modelo de confiança: [SECURITY.md](https://github.com/petrinhu/bigtech_plugin/blob/main/SECURITY.md)
+- Valores de porte: **`early | scale | bigtech`** (piso **early**; "solo" é um apelido antigo que vira `early`)
+- Os manuais de governança completos ficam na pasta `docs/house/` do repositório.
 - Licença: Apache-2.0.

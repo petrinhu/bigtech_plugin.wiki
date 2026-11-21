@@ -8,7 +8,7 @@ Este agente é o **Chief of Staff** (chefe de gabinete), o braço-direito do CEO
 
 ## Quando o Claude usa este agente
 
-O Cosimo é o primeiro a ser acionado pela skill [/bigtech](Skill-bigtech). O Claude Code o chama quando você quer montar a equipe ou dimensionar o processo. Exemplos de frases:
+O Cosimo é o primeiro a ser acionado pela skill [/bigtech:bigtech](Skill-bigtech). O Claude Code o chama quando você quer montar a equipe ou dimensionar o processo. Exemplos de frases:
 
 - "Quero montar o time para este projeto."
 - "Qual pipeline (fluxo de trabalho) usar?"
@@ -24,6 +24,7 @@ O Cosimo é o primeiro a ser acionado pela skill [/bigtech](Skill-bigtech). O Cl
 - **Monta o time.** Decide quais diretores e quais especialistas entram, e quais ficam dormentes (parados).
 - **Reavalia a cada marco.** Sempre que o projeto cresce ou encolhe, ele ajusta a equipe: ativa quem faltava ou corta o que sobra, sempre registrando o porquê.
 - **Devolve um mapa de ativação.** Entrega um resumo organizado dizendo quais diretores estão ativos, quais dormentes, quais especialistas entram, quais fases se aplicam e qual o ritmo de trabalho.
+- **Conhece os 71 agentes.** O catálogo dele reúne todos, por área e com o gatilho de cada um, inclusive os de jogos, de perícia médica e jurídico e de ensino. Assim ele roteia cada pedido para o especialista certo, sem acordar a equipe inteira.
 - **Usa sinais além do número de pessoas.** Um projeto de uma pessoa só que mexe com dados de saúde ou dinheiro sobe a guarda de segurança e jurídico. Da mesma forma, IA como capacidade central ativa o diretor de IA em qualquer tamanho.
 
 ## A regra de ouro: nada de exagero
@@ -42,7 +43,7 @@ Cor laranja (liderança C-level). O Cosimo coordena e decide o desenho da equipe
 
 ## Manuais que ele consulta
 
-Antes de classificar o porte ou montar o time, o Cosimo lê os manuais (na pasta `docs/`):
+Antes de classificar o porte ou montar o time, o Cosimo lê os manuais (na pasta `docs/house/`):
 
 - `pipeline_release_1.0`: as 12 fases do projeto.
 - `lideranca_pipeline_release`: como a equipe de diretores muda conforme o porte.
@@ -55,8 +56,8 @@ Antes de classificar o porte ou montar o time, o Cosimo lê os manuais (na pasta
 
 ## Exemplo de pedido
 
-Você diz: "/bigtech app de agenda para clínicas". O Cosimo mede o porte (por exemplo, "early", com guarda extra de segurança e jurídico por causa dos dados de pacientes), escolhe o nível de processo e devolve o mapa de ativação com os diretores certos e os especialistas necessários, explicando por que esse tamanho de equipe e não mais. Ele mostra o mapa e espera sua aprovação antes de seguir.
+Você diz: `/bigtech:bigtech "app de reservas para uma academia, com pagamento online"`. O Cosimo mede o porte (por exemplo, "early", com guarda extra de segurança e jurídico por causa dos pagamentos e dos dados pessoais), escolhe o nível de processo e devolve o mapa de ativação com os diretores certos e os especialistas necessários, explicando por que esse tamanho de equipe e não mais. Ele mostra o mapa e espera sua aprovação antes de seguir.
 
 ---
 
-Veja também a skill que o aciona, [/bigtech](Skill-bigtech), o [Celso (CEO)](Agente-celso-ceo), de quem o Cosimo é braço-direito, e os três pilares que ele costuma ativar primeiro: [Capitolino (CPO)](Agente-capitolino-cpo), [Caetano (CTO)](Agente-caetano-cto) e [Camilo (CMO)](Agente-camilo-cmo). Voltar para a [Home](Home).
+Veja também a skill que o aciona, [/bigtech:bigtech](Skill-bigtech), o [Celso (CEO)](Agente-celso-ceo), de quem o Cosimo é braço-direito, e os três pilares que ele costuma ativar primeiro: [Capitolino (CPO)](Agente-capitolino-cpo), [Caetano (CTO)](Agente-caetano-cto) e [Camilo (CMO)](Agente-camilo-cmo). Voltar para a [Home](Home).

@@ -25,7 +25,7 @@ O Claude Code aciona o Camilo quando o pedido é sobre levar o produto ao mercad
 - **Site de marketing.** Cuida da página de apresentação, com um título claro, prova social, demonstração e um convite à ação (CTA), além da otimização para buscadores.
 - **Conteúdo e lançamento.** Planeja blog, comunidades, newsletter e o evento de lançamento.
 - **Imprensa e parcerias.** Prepara o material para a imprensa e contatos com pessoas influentes.
-- **Faz parte do trabalho na mão.** Posicionamento, mensagem, lançamento e análise dos concorrentes ele conduz diretamente; a produção de conteúdo e a execução com a imprensa ele delega aos especialistas.
+- **Decide a direção e delega a execução.** Ele define o posicionamento e o plano de lançamento (quando lançar e por qual canal). A mensagem por perfil de cliente, os níveis de lançamento, as fichas de comparação com concorrentes e o material de vendas ele delega ao [Marketing de Produto](Agente-product-marketing-manager), o seu braço operacional; a produção de conteúdo e a execução com a imprensa, aos especialistas dessas áreas.
 - **Respeita o tamanho do projeto.** Em projeto pequeno, a ida ao mercado é uma landing page, um post na comunidade certa e uma newsletter, não uma máquina de crescimento completa.
 
 ## Cor e camada
@@ -46,4 +46,4 @@ Você diz: "Terminei meu app. Como anuncio para as primeiras pessoas?" O Camilo 
 
 ---
 
-Veja também o [Celso (CEO)](Agente-celso-ceo), que coordena o lançamento, o [Confúcio (CFO)](Agente-confucio-cfo) para o lado financeiro do preço e o [Cícero (CRO)](Agente-cicero-cro) para a receita em vendas B2B. Entre os especialistas que o Camilo aciona estão [growth-engineer](Agente-growth-engineer), [content-seo](Agente-content-seo), [pr-comms](Agente-pr-comms) e [community-manager](Agente-community-manager). Voltar para a [Home](Home).
+Veja também o [Celso (CEO)](Agente-celso-ceo), que coordena o lançamento, o [Confúcio (CFO)](Agente-confucio-cfo) para o lado financeiro do preço e o [Cícero (CRO)](Agente-cicero-cro) para a receita em vendas B2B. Entre os especialistas que o Camilo aciona estão [product-marketing-manager](Agente-product-marketing-manager), [growth-engineer](Agente-growth-engineer), [content-seo](Agente-content-seo), [pr-comms](Agente-pr-comms) e [community-manager](Agente-community-manager). Voltar para a [Home](Home).

@@ -8,13 +8,13 @@ Um **hook** (gancho automático) é um pequeno programa que dispara sozinho em u
 
 ## O que o tdd-runner faz
 
-O `tdd-runner` roda **a suite de testes** (o conjunto de todos os testes do projeto) automaticamente, logo depois que um arquivo de código ou de teste é salvo. Em seguida, ele grava o resultado (passou ou falhou) num arquivo de estado.
+O `tdd-runner` roda **a suíte de testes** (o conjunto de todos os testes do projeto) automaticamente, logo depois que um arquivo de código ou de teste é salvo. Em seguida, ele grava o resultado (passou ou falhou) num arquivo de estado.
 
 O nome significa "executor de TDD". Ele é a peça que mantém sempre atualizada a resposta para a pergunta "os testes estão passando agora?".
 
 ## Quando ele dispara
 
-Ele dispara no evento **PostToolUse**, ou seja, **logo depois** de o assistente salvar ou editar um arquivo. Por isso o nome "post" (depois), em contraste com o [tdd-guard](Hook-tdd-guard), que age "pre" (antes).
+Ele dispara no evento **PostToolUse**, ou seja, **logo depois** de o assistente salvar ou editar um arquivo com as ferramentas Write e Edit. Por isso o nome "post" (depois), em contraste com o [tdd-guard](Hook-tdd-guard), que age "pre" (antes).
 
 ## Por que ele existe
 
@@ -25,9 +25,10 @@ Para que a disciplina de TDD funcione de forma automática, alguém precisa roda
 Depois de um arquivo ser salvo, o runner faz o seguinte:
 
 1. Descobre a raiz do projeto (a pasta principal).
-2. Olha o tipo do arquivo. Se não for de produção nem de teste, não faz nada (nada relevante mudou).
-3. Roda o comando de teste do projeto. Se houver um comando rápido configurado (um subconjunto dos testes), ele usa esse, para ser mais ágil.
-4. Grava o resultado num arquivo de estado: se passou ou falhou, quantos testes passaram, e as últimas linhas da saída.
+2. Confere se o arquivo editado está **dentro da pasta da sessão atual**. Editar um arquivo de um projeto vizinho não dispara o comando de teste da sua sessão.
+3. Olha o tipo do arquivo. Se não for de produção nem de teste, não faz nada (nada relevante mudou).
+4. Roda o comando de teste do projeto. Se houver um comando rápido configurado (um subconjunto dos testes), ele usa esse, para ser mais ágil.
+5. Grava o resultado num arquivo de estado: se passou ou falhou, quantos testes passaram, e as últimas linhas da saída.
 
 O resultado fica guardado em uma pasta de estado dentro da sua própria configuração do Claude Code, separada por projeto.
 
@@ -35,7 +36,14 @@ O resultado fica guardado em uma pasta de estado dentro da sua própria configur
 
 Assim como o guard, este hook é **opt-in** (adesão voluntária). Ele só roda em projetos que têm o arquivo `.claude/tdd-guard.json` na raiz, que diz qual é o comando de teste. Sem esse arquivo, o runner fica inerte e nenhum projeto é afetado.
 
-O comando de teste vem desse arquivo do próprio projeto. Isso tem a mesma confiança de rodar `make test` ou `npm test` no repositório. Por isso, ao trabalhar com projetos de terceiros que você não conhece, vale conferir qual comando está configurado antes.
+## Atenção: ele roda o comando que o projeto declara
+
+O comando de teste vem do arquivo `.claude/tdd-guard.json` do próprio projeto, e o runner o executa como um comando de shell. Isso tem a mesma confiança de rodar `make test` ou `npm test` no repositório. Por isso:
+
+- ao abrir um projeto de terceiros que você não conhece, confira qual comando está configurado antes de editar arquivos;
+- prefira apontar o comando de teste para um executor isolado (um container ou uma sandbox) com limite de processos, e rode direto na sua máquina só onde as suas regras permitirem.
+
+O [SECURITY.md](https://github.com/petrinhu/bigtech_plugin/blob/main/SECURITY.md) do repositório traz o modelo de confiança completo.
 
 ## Ele nunca trava o seu trabalho
 
@@ -43,7 +51,7 @@ O runner foi feito para **nunca interromper** o fluxo do Claude Code. Ele sempre
 
 ## Presets prontos por tecnologia
 
-Para facilitar, o TDD vem com **presets** (configurações prontas) para várias tecnologias, de modo que você não precisa escrever o comando de teste na mão. Há presets para Python, PHP, Node (JavaScript e TypeScript), Go, C++ e .NET, entre outros. Você escolhe o preset no arquivo de configuração e o comando certo já vem definido. Se quiser, pode sobrescrever com um comando próprio.
+Para facilitar, o TDD vem com **presets** (configurações prontas), de modo que você não precisa escrever o comando de teste na mão. Há presets para Python (pytest), PHP (PHPUnit), Node (Vitest e Jest), Go, C++ (CTest) e .NET. Você escolhe o preset no arquivo de configuração e o comando certo já vem definido. Se quiser, pode sobrescrever com um comando próprio.
 
 ## Funciona em par com o tdd-guard
 

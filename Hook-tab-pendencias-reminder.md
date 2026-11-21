@@ -8,56 +8,64 @@ Um **hook** (gancho automático) é um pequeno programa que dispara sozinho em u
 
 ## O que o tab-pendencias-reminder faz
 
-O `tab-pendencias-reminder` cuida da **tabela de tarefas do projeto** (o arquivo `TODO.md`). Ele faz duas coisas, sempre como lembrete leve:
+O `tab-pendencias-reminder` cuida da **tabela de tarefas do projeto** (o arquivo `TODO.md`). Ele lembra de criá-la quando falta e avisa quando ela parece defasada, sempre como lembrete leve.
 
-1. Quando a tabela ainda **não existe** num projeto que já teve o porte medido, ele sugere criá-la rodando a skill [/tab_pendencias](Skill-tab_pendencias).
-2. Quando a tabela **já existe**, ele vigia se ela está **defasada** (esquecida, sem ser atualizada) e avisa para você dar uma revisada.
+O nome significa "lembrete de tabela de pendências". "Tabela de pendências" é a lista do que falta fazer no projeto, ordenada para evitar retrabalho (veja a [Skill: /bigtech:tab_pendencias](Skill-tab_pendencias)). "Defasagem" aqui quer dizer: a tabela ficou para trás em relação ao trabalho que de fato aconteceu no projeto.
 
-O nome significa "lembrete de tabela de pendências". "Tabela de pendências" é a lista do que falta fazer no projeto, ordenada para evitar retrabalho (veja a [Skill: /tab_pendencias](Skill-tab_pendencias)). "Defasagem" aqui quer dizer: a tabela ficou para trás em relação ao trabalho que de fato aconteceu no projeto.
+Este hook tem **duas partes**, em dois arquivos com o mesmo nome, `tab_pendencias_reminder.py`. Uma fica dentro da pasta da skill `tab_pendencias`; a outra fica na pasta de hooks do plugin. Cada parte cuida de um tipo de aviso, e nenhuma repete o aviso da outra.
 
-## Os três gatilhos
+## Parte 1: o motor de sinais da tabela
 
-O hook tem três situações em que pode aparecer. Elas se dividem entre dois momentos: o início da sessão (**SessionStart**) e cada mensagem que você envia (**UserPromptSubmit**).
+Esta parte mora dentro da própria skill `tab_pendencias`. Ela lê o estado do projeto e emite **sinais**, cada um no momento certo.
 
-### 1. Criar a tabela (no início da sessão)
+### No início da sessão (SessionStart)
 
-Este é o comportamento histórico. No **SessionStart**, o lembrete aparece quando **as duas condições** são verdadeiras ao mesmo tempo:
+- **Criar a tabela:** o projeto é um repositório git e ainda não tem `TODO.md` na raiz. O aviso sugere rodar `/bigtech:tab_pendencias --create`.
+- **Atualizar o status:** há tarefas pendentes ou em andamento, e a tabela não é tocada há pelo menos 5 commits ou 3 dias.
+- **Triar a INBOX:** a caixa de entrada da tabela tem itens que já dá para classificar, ou itens parados há tempo demais. O aviso sugere o `--drain`.
+- **Decisão sua envelhecida:** um item da INBOX que espera uma decisão sua ficou velho. O aviso pede que as opções sejam apresentadas a você.
+- **Verificação acumulada:** há 5 ou mais tarefas em "pendente de verificação", ou há pelo menos uma e a tabela não é tocada há 7 dias ou mais. É hora de planejar a onda de testes e auditoria.
+- **Recuperar uma entrada interrompida:** uma inclusão de tarefa ficou pela metade e precisa ser concluída antes da próxima.
 
-1. O projeto **já foi classificado** pela [/bigtech](Skill-bigtech): existe o arquivo marcador `.bigtech-porte` na raiz.
-2. O projeto **ainda não tem** o arquivo `TODO.md` na raiz.
+Um "commit" é um ponto salvo na história do projeto pelo **git**, a ferramenta que registra a história das mudanças.
 
-Se faltar o marcador `.bigtech-porte`, este hook fica calado: quem lembra, nesse caso, é o [bigtech-porte-reminder](Hook-bigtech-porte-reminder). Assim que o `TODO.md` é criado, este lembrete de criação para de aparecer.
+### A cada mensagem sua (UserPromptSubmit)
 
-### 2. Defasagem por git (no início da sessão)
+- **Entradas de outra sessão:** outra sessão deixou anotações novas na pasta `inbox/` do projeto, e a conversa principal deve integrá-las. Um mesmo aviso não se repete na mesma sessão, a menos que o fato mude.
 
-Quando o `TODO.md` **já existe**, no **SessionStart** o hook mede o quanto a tabela está atrasada. Para isso ele consulta o histórico do **git** (a ferramenta que registra a história das mudanças do projeto) e calcula duas coisas:
+### Como ajustar os limiares
 
-- **Quantos commits** foram feitos desde a última vez que o `TODO.md` foi alterado. Um "commit" é um ponto salvo na história do projeto.
-- **Quantos dias** se passaram desde esse último toque na tabela.
+Os valores acima já funcionam bem na maioria dos casos, então **você não precisa configurar nada**. Se quiser personalizar, crie um arquivo `.tab_pendencias.ini` ao lado do `TODO.md`, com uma seção `[signals]`:
 
-Se esses números passarem dos limiares configurados, o hook avisa que a tabela pode estar defasada e sugere revisá-la. A ideia é simples: se muita coisa mudou no código mas a tabela de tarefas ficou parada, ela provavelmente não reflete mais a realidade.
+```ini
+[signals]
+status_sync_min_commits = 5
+status_sync_min_days = 3
+verification_aging_min_count = 5
+verification_aging_min_days = 7
+```
 
-### 3. Sessão longa (a cada mensagem)
+## Parte 2: o lembrete de sessão longa
 
-Quando o `TODO.md` existe e você está há **várias horas** na mesma sessão, o hook dá um **nudge** (cutucão gentil) único pedindo que você revise e reordene a tabela. Esse gatilho roda no **UserPromptSubmit**, ou seja, é avaliado quando você envia mensagens. Por isso o hook agora dispara em dois eventos (SessionStart e UserPromptSubmit), e não só no início.
+Esta parte mora na pasta de hooks do plugin e faz só o que o motor de sinais não faz: medir o tempo da sessão.
 
-## Como ajustar os limiares: `.tab-staleness.json`
+- No **início da sessão**, ela anota a hora em que a sessão começou, numa pasta privada do seu usuário.
+- A **cada mensagem**, se a sessão já passou de 2 horas e o projeto tem o marcador de porte (`.bigtech-porte`) e o `TODO.md`, ela dá um **nudge** (cutucão gentil) único: lembra de marcar no `Status` o que já foi entregue e de reordenar só se a prioridade mudou.
 
-Os limiares têm valores embutidos que funcionam bem na maioria dos casos, então **você não precisa configurar nada**. Se quiser personalizar, crie um arquivo `.tab-staleness.json` na raiz do projeto com qualquer um destes campos:
+Você pode ajustar esta parte com um arquivo `.tab-staleness.json` na raiz do projeto:
 
-- `commits`: quantos commits sem tocar no `TODO.md` já contam como defasagem.
-- `dias`: quantos dias sem tocar no `TODO.md` já contam como defasagem.
-- `modo`: `"e"` exige os dois limiares juntos (commits **e** dias) para avisar; `"ou"` basta um dos dois.
-- `horas_sessao`: depois de quantas horas de sessão o nudge de revisão aparece.
-- `off`: se for `true`, desliga os gatilhos de defasagem (2) e de sessão longa (3). O lembrete de criar a tabela (1) continua funcionando.
+- `horas_sessao`: depois de quantas horas de sessão o nudge aparece.
+- `off`: se for `true`, desliga o nudge.
+
+Para silenciar esta parte em todos os projetos, defina a variável de ambiente `BIGTECH_TAB_REMINDER=off`.
 
 ## Quem cria ou reordena a tabela
 
-O hook **apenas avisa**; ele nunca cria nem reordena a tabela sozinho. Quem inicia a skill `/tab_pendencias` é a **thread principal** (a conversa com você), porque os agentes especialistas não têm a ferramenta que dispara skills. Quando você roda a `/tab_pendencias`, a skill gera ou reorganiza o `TODO.md` com as tarefas na ordem recomendada (por dependência e por valor, agrupadas em ondas).
+O hook **apenas avisa**; ele nunca cria nem reordena a tabela sozinho. Quem inicia a skill `/bigtech:tab_pendencias` é a **conversa principal** (a conversa com você), porque os agentes especialistas não têm a ferramenta que dispara skills. Quando você roda a `/bigtech:tab_pendencias`, a skill gera ou reorganiza o `TODO.md` com as tarefas na ordem recomendada (por dependência e por valor, agrupadas em ondas).
 
 ## Ele lê o git em modo somente-leitura
 
-Para medir a defasagem, o hook executa comandos de **consulta** do git (como `git rev-list` e `git log`), com argumentos fixos e sem passar por um shell. Ele só **lê** o histórico: não grava nada no repositório, não acessa a rede e não altera arquivos. É um comportamento benigno, detalhado no [SECURITY.md](https://github.com/petrinhu/bigtech_plugin/blob/main/SECURITY.md) do projeto.
+Para medir a defasagem, o hook executa só comandos de **consulta** do git (`git log` e `git rev-list`), com argumentos fixos, sem passar por um shell e com tempo limite de 15 segundos. Ele só **lê** o histórico: não grava nada no repositório, não acessa a rede e não altera arquivos. É um comportamento benigno, detalhado no [SECURITY.md](https://github.com/petrinhu/bigtech_plugin/blob/main/SECURITY.md) do projeto.
 
 ## Ele nunca trava o seu trabalho
 
@@ -65,10 +73,10 @@ Este hook foi feito para **nunca interromper** a sessão. Ele é apenas um lembr
 
 ## Relação com os outros hooks
 
-- O [bigtech-porte-reminder](Hook-bigtech-porte-reminder) é o passo anterior: lembra de medir o porte quando ele ainda não foi classificado. Este aqui assume a vez logo depois, quando o porte já existe.
-- O [bigtech-session-init](Hook-bigtech-session-init) também roda no início da sessão, para carregar os manuais e avisar de compatibilidade.
-- O [bigtech-reinforce](Hook-bigtech-reinforce) faz o reforço do modo a cada mensagem; este aqui, no UserPromptSubmit, faz só o nudge de sessão longa.
+- O [bigtech-porte-reminder](Hook-bigtech-porte-reminder) lembra de medir o porte quando ele ainda não foi classificado.
+- O [bigtech-session-init](Hook-bigtech-session-init) também roda no início da sessão, para carregar os manuais e avisar das dependências que faltam.
+- O [bigtech-reinforce](Hook-bigtech-reinforce) faz o reforço do modo a cada mensagem.
 
 ---
 
-Veja também a [Skill: /tab_pendencias](Skill-tab_pendencias) e o [Uso](Uso) no dia a dia. Voltar para a [Home](Home).
+Veja também a [Skill: /bigtech:tab_pendencias](Skill-tab_pendencias) e o [Uso](Uso) no dia a dia. Voltar para a [Home](Home).
