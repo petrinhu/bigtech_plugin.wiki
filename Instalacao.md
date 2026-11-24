@@ -170,6 +170,22 @@ In plain words: you create a separate "profile" of Claude Code just for the plug
 
 Carefully remove or rename the global agents, skills, and hooks that collide, before installing the plugin. Treat this as a change that deletes things: confirm item by item before removing, because it cannot be easily undone. Do not delete global items that do not collide.
 
+## Alternative: install from inside Claude Code
+
+You can also do Step 1 without leaving Claude Code, with the `/plugin` command. Unlike the commands in Step 1, you type these lines **inside** a Claude Code session, like the commands that start with a slash. They work only in an interactive session in the terminal. If a marketplace is already added, skip its line:
+
+```
+/plugin marketplace add anthropics/claude-plugins-official
+/plugin marketplace add https://github.com/petrinhu/bigtech_plugin
+/plugin install bigtech-completo@petrinhu
+```
+
+Inside a session, the last line does not install right away. It opens the `/plugin` panel (a screen inside Claude Code) on the plugin's details, so you can review it first. Then choose the **scope**, which says where the plugin is turned on. The usual choice is **Install for you (user scope)**, which turns it on in every project on your computer. After you choose, the install runs and a summary appears. For the core alone, use `bigtech@petrinhu` in the last line.
+
+If you prefer to browse, type only `/plugin`: the panel opens on the **Discover** tab, which lists the plugins of your marketplaces. The **Marketplaces** tab shows the marketplaces you added.
+
+Then follow Step 2 (restart the session) and Step 3 (check that it worked) as usual.
+
 ## Alternative: install from a local copy
 
 Use this method if you have no internet, if the remote registry fails, or if you want to install from a copy you already downloaded.
@@ -188,6 +204,51 @@ claude plugin install bigtech@petrinhu
 ```
 
 Replace `/absolute/path/to/bigtech_plugin` with the full path of the folder where you downloaded the repository (the folder that contains the file `.claude-plugin/marketplace.json`). The local copy does not add the dependency marketplaces. For the full bundle, first add the official marketplace (the first line of Step 1) and then install `bigtech-completo@petrinhu` instead of `bigtech@petrinhu`.
+
+## How to update
+
+When a new version of bigtech comes out, your copy does not change by itself: by default, Claude Code leaves automatic updates off for third-party marketplaces (the ones that do not come from Anthropic), such as `petrinhu`. You can turn them on: type `/plugin` inside Claude Code, open the **Marketplaces** tab, select `petrinhu`, and turn on automatic updates in its menu. To update by hand, run in the **regular terminal**:
+
+```
+claude plugin marketplace update petrinhu
+claude plugin update bigtech@petrinhu
+claude plugin update bigtech-completo@petrinhu
+```
+
+What each line does:
+
+1. The **first line** refreshes the catalog of the `petrinhu` marketplace, so Claude Code learns that a new version exists.
+2. The **second line** updates the core, `bigtech`. You have it with either install, because the full bundle installs it too.
+3. The **third line** updates the full bundle. Run it only if you installed `bigtech-completo`.
+
+The new version loads when a new session starts. In a session that is already open, type `/reload-plugins` to load it now, or close and reopen Claude Code.
+
+If you installed from a local copy, update the copy instead: run `git pull` inside the folder you downloaded, then `/reload-plugins`, or restart the session.
+
+If you turned on the `eficacia` timer, install it again after updating (see the next section).
+
+## Optional: turn on the eficacia timer (Linux with systemd only)
+
+The [eficacia](Skill-eficacia) skill has a **timer**: a small program that the system runs every 5 minutes, without any AI model, to check your Claude Code sessions. The timer needs Linux with `systemd --user` (the part of systemd that runs programs for your own user, without administrator permission). Turning it on is optional.
+
+To turn it on, run in the **regular terminal**:
+
+```bash
+bash ~/.claude/plugins/cache/petrinhu/bigtech/<version>/skills/eficacia/bin/vigia.sh instalar --intervalo 5
+```
+
+`~/.claude/plugins/cache/` is the folder where Claude Code keeps a copy of each installed plugin, with one subfolder per version. Replace `<version>` with the version that `claude plugin list` shows for `bigtech@petrinhu`. To see the whole folder, run `claude plugin list --json` and look at the `installPath` field of `bigtech@petrinhu`. If you installed from a local copy, the plugin folder is the folder you downloaded.
+
+Or let the skill do it: inside Claude Code, type `/bigtech:eficacia --gerente`. It checks whether the timer is on and offers to install it; nothing is installed without your yes. The [eficacia](Skill-eficacia) page explains what else this mode does.
+
+Without the timer, two things stay off:
+
+- the watch that alerts you when a session stalls;
+- the automatic "leader asleep" flag, which turns on by itself when the screen stays locked.
+
+The manual "leader asleep" lock (`vigia.sh dormir` and `vigia.sh acordar`) and the queue of questions and permission requests keep working.
+
+After each plugin update, run the `instalar` command again from the new version's folder, because the timer keeps the path of the old version's folder, and Claude Code deletes that folder 14 days after the update. To turn the timer off, run the same command with `remover` in place of `instalar --intervalo 5`.
 
 ## Compatibility
 
@@ -381,6 +442,22 @@ A ideia em palavras simples: você cria um "perfil" separado do Claude Code só 
 
 Com cuidado, remova ou renomeie os agentes, skills e hooks globais que colidem, antes de instalar o plugin. Trate isso como uma mudança que apaga coisas: confirme item por item antes de remover, porque não dá para desfazer com facilidade. Não apague itens globais que não colidem.
 
+## Alternativa: instalar por dentro do Claude Code
+
+Você também pode fazer o Passo 1 sem sair do Claude Code, com o comando `/plugin`. Ao contrário dos comandos do Passo 1, estas linhas você digita **dentro** de uma sessão do Claude Code, como os comandos que começam com barra. Elas só funcionam numa sessão interativa no terminal. Se um marketplace já estiver adicionado, pule a linha dele:
+
+```
+/plugin marketplace add anthropics/claude-plugins-official
+/plugin marketplace add https://github.com/petrinhu/bigtech_plugin
+/plugin install bigtech-completo@petrinhu
+```
+
+Dentro da sessão, a última linha não instala na hora. Ela abre o painel do `/plugin` (uma tela dentro do Claude Code) nos detalhes do plugin, para você revisar antes. Depois, escolha o **escopo**, que diz onde o plugin fica ligado. A escolha comum é **Install for you (user scope)**, que liga o plugin em todos os projetos do seu computador. Depois da escolha, a instalação roda e aparece um resumo. Para só o núcleo, use `bigtech@petrinhu` na última linha.
+
+Se preferir procurar, digite só `/plugin`: o painel abre na aba **Discover**, que lista os plugins dos seus marketplaces. A aba **Marketplaces** mostra os marketplaces que você adicionou.
+
+Depois, siga o Passo 2 (reiniciar a sessão) e o Passo 3 (conferir se deu certo), como sempre.
+
 ## Alternativa: instalar a partir de uma cópia local
 
 Use esta forma se você não tem internet, se o registro remoto falhar, ou se quiser instalar de uma cópia que já baixou.
@@ -399,6 +476,51 @@ claude plugin install bigtech@petrinhu
 ```
 
 Troque `/caminho/absoluto/para/bigtech_plugin` pelo caminho completo da pasta onde você baixou o repositório (a pasta que contém o arquivo `.claude-plugin/marketplace.json`). A cópia local não adiciona os marketplaces das dependências. Para o pacote completo, adicione antes o marketplace oficial (a primeira linha do Passo 1) e depois instale `bigtech-completo@petrinhu` em vez de `bigtech@petrinhu`.
+
+## Como atualizar
+
+Quando sai uma versão nova do bigtech, a sua cópia não muda sozinha: por padrão, o Claude Code deixa a atualização automática desligada nos marketplaces de terceiros (os que não vêm da Anthropic), como o `petrinhu`. Você pode ligá-la: digite `/plugin` dentro do Claude Code, abra a aba **Marketplaces**, escolha `petrinhu` e ligue a atualização automática no menu dele. Para atualizar à mão, rode no **terminal comum**:
+
+```
+claude plugin marketplace update petrinhu
+claude plugin update bigtech@petrinhu
+claude plugin update bigtech-completo@petrinhu
+```
+
+O que cada linha faz:
+
+1. A **primeira linha** atualiza o catálogo do marketplace `petrinhu`, para o Claude Code saber que existe uma versão nova.
+2. A **segunda linha** atualiza o núcleo, o `bigtech`. Você o tem nas duas formas de instalação, porque o pacote completo também o instala.
+3. A **terceira linha** atualiza o pacote completo. Rode-a só se você instalou o `bigtech-completo`.
+
+A versão nova carrega quando uma sessão nova começa. Numa sessão que já está aberta, digite `/reload-plugins` para carregá-la agora, ou feche e abra o Claude Code de novo.
+
+Se você instalou a partir de uma cópia local, atualize a cópia: rode `git pull` dentro da pasta que você baixou e depois `/reload-plugins`, ou reinicie a sessão.
+
+Se você ligou o timer da `eficacia`, instale-o de novo depois de atualizar (veja a próxima seção).
+
+## Opcional: ligar o timer da eficacia (só Linux com systemd)
+
+A skill [eficacia](Skill-eficacia) tem um **timer**: um pequeno programa que o sistema roda a cada 5 minutos, sem nenhum modelo de IA, para conferir as suas sessões do Claude Code. O timer exige Linux com `systemd --user` (a parte do systemd que roda programas para o seu próprio usuário, sem permissão de administrador). Ligá-lo é opcional.
+
+Para ligá-lo, rode no **terminal comum**:
+
+```bash
+bash ~/.claude/plugins/cache/petrinhu/bigtech/<versão>/skills/eficacia/bin/vigia.sh instalar --intervalo 5
+```
+
+`~/.claude/plugins/cache/` é a pasta onde o Claude Code guarda uma cópia de cada plugin instalado, com uma subpasta por versão. Troque `<versão>` pela versão que o `claude plugin list` mostra para o `bigtech@petrinhu`. Para ver a pasta inteira, rode `claude plugin list --json` e olhe o campo `installPath` do `bigtech@petrinhu`. Se você instalou a partir de uma cópia local, a pasta do plugin é a própria pasta que você baixou.
+
+Ou deixe a skill fazer isso: dentro do Claude Code, digite `/bigtech:eficacia --gerente`. Ela confere se o timer está ligado e oferece instalar; nada é instalado sem o seu sim. A página da [eficacia](Skill-eficacia) explica o que mais esse modo faz.
+
+Sem o timer, duas coisas ficam desligadas:
+
+- a vigia, que avisa quando uma sessão empaca;
+- a bandeira automática "líder dormindo", que liga sozinha quando a tela fica bloqueada.
+
+A trava manual "líder dormindo" (`vigia.sh dormir` e `vigia.sh acordar`) e a fila de perguntas e de pedidos de permissão continuam funcionando.
+
+A cada atualização do plugin, rode o `instalar` de novo a partir da pasta da versão nova, porque o timer guarda o caminho da pasta da versão antiga, e o Claude Code apaga essa pasta 14 dias depois da atualização. Para desligar o timer, rode o mesmo comando com `remover` no lugar de `instalar --intervalo 5`.
 
 ## Compatibilidade
 
