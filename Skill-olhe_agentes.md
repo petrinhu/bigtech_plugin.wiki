@@ -22,14 +22,18 @@ Um agente calado há 5 minutos ou mais **e** sem nenhum comando de trabalho roda
 Dentro do Claude Code:
 
 ```
-/bigtech:olhe_agentes on
-/bigtech:olhe_agentes status
-/bigtech:olhe_agentes off
+/bigtech:olhe_agentes --on
+/bigtech:olhe_agentes --status
+/bigtech:olhe_agentes --off
 ```
 
-- `on` (o padrão): liga o monitor e informa a hora do próximo tick, o prazo e se há uma parada sua ativa.
-- `status`: mostra o prazo restante, se há parada sua, o modo autônomo, os agentes em andamento e os comandos de trabalho rodando.
-- `off`: desliga o monitor.
+- `--on` (o padrão): liga o monitor e informa a hora do próximo tick, o prazo e se há uma parada sua ativa.
+- `--status`: mostra o prazo restante, se há parada sua, o modo autônomo, os agentes em andamento e os comandos de trabalho rodando.
+- `--off`: desliga o monitor.
+
+A forma antiga, sem `--` (por exemplo, `on`), continua aceita.
+
+Se o timer da skill [/bigtech:eficacia](Skill-eficacia) estiver ligado, o `--on` não arma o próprio ciclo de 5 minutos: o vigia do timer já cobre as sessões, sem gastar o uso da conta, e a skill sugere `/bigtech:eficacia --gerente`. Assim, não há dois ciclos ao mesmo tempo.
 
 Você também pode dizer "ligue o monitor dos agentes" ou "vigie se os agentes pararam".
 
@@ -47,4 +51,4 @@ O estado do monitor fica numa pasta por projeto, dentro de `~/.config/olhe_agent
 
 ---
 
-Veja também as outras ferramentas operacionais: [/bigtech:watchcode](Skill-watchcode) e [/bigtech:manter_ligado](Skill-manter_ligado). Voltar para a [Home](Home).
+Veja também as outras ferramentas operacionais: [/bigtech:watchcode](Skill-watchcode), [/bigtech:manter_ligado](Skill-manter_ligado) e [/bigtech:eficacia](Skill-eficacia). Voltar para a [Home](Home).

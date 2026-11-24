@@ -4,7 +4,7 @@ Esta página explica o hook `bigtech_session_init.py` de forma didática. Se alg
 
 ## O que é um hook
 
-Um **hook** (gancho automático) é um pequeno programa que dispara sozinho em um momento específico, sem você pedir. O **bigtech** traz 6 hooks; este é um deles.
+Um **hook** (gancho automático) é um pequeno programa que dispara sozinho em um momento específico, sem você pedir. O **bigtech** traz 9 hooks; este é um deles.
 
 ## O que o bigtech-session-init faz
 

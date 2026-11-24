@@ -2,7 +2,7 @@
 
 *English below · Português abaixo*
 
-This page teaches you how to install the **bigtech** plugin (version 2.0.0) into Claude Code, step by step, without assuming prior knowledge. If a term does not make sense, check the [Glossary](Glossario).
+This page teaches you how to install the **bigtech** plugin (version 2.1.0) into Claude Code, step by step, without assuming prior knowledge. If a term does not make sense, check the [Glossary](Glossario).
 
 ## Before you start
 
@@ -213,7 +213,7 @@ Next step: learn the day-to-day [Usage](Uso). Back to the [Home](Home).
 
 *English above · Português abaixo*
 
-Esta página ensina a instalar o plugin **bigtech** (versão 2.0.0) no Claude Code, passo a passo, sem assumir conhecimento prévio. Se um termo não fizer sentido, consulte o [Glossário](Glossario).
+Esta página ensina a instalar o plugin **bigtech** (versão 2.1.0) no Claude Code, passo a passo, sem assumir conhecimento prévio. Se um termo não fizer sentido, consulte o [Glossário](Glossario).
 
 ## Antes de começar
 

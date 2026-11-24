@@ -4,7 +4,7 @@ Esta página explica o hook `tdd_guard.py` de forma didática. Se algum termo fo
 
 ## O que é um hook
 
-Um **hook** (gancho automático) é um pequeno programa que dispara sozinho em um momento específico, sem você pedir. Ele aplica regras de qualidade automaticamente. O **bigtech** traz 6 hooks; este é um deles.
+Um **hook** (gancho automático) é um pequeno programa que dispara sozinho em um momento específico, sem você pedir. Ele aplica regras de qualidade automaticamente. O **bigtech** traz 9 hooks; este é um deles.
 
 ## O que o tdd-guard faz
 

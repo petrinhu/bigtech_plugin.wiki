@@ -25,21 +25,21 @@ Ruídos conhecidos da sua máquina ficam numa lista local de exceções, `~/.con
 Dentro do Claude Code:
 
 ```
-/bigtech:watchcode on
-/bigtech:watchcode status
-/bigtech:watchcode off
+/bigtech:watchcode --on
+/bigtech:watchcode --status
+/bigtech:watchcode --off
 ```
 
-- `on`: liga a vigilância e arma a passagem periódica da sessão (mais ou menos a cada 2 minutos).
-- `status`: mostra se o daemon está no ar.
-- `off`: faz a leitura final, mostra o resumo e desliga.
+- `--on`: liga a vigilância e arma a passagem periódica da sessão (mais ou menos a cada 2 minutos).
+- `--status`: mostra se o daemon está no ar.
+- `--off`: faz a leitura final, mostra o resumo e desliga.
 - `pin` e `unpin`: por padrão, o daemon cai sozinho quando nenhuma sessão o usa mais. O `pin` o mantém no ar mesmo assim (útil num build longo que pausa e volta); o `unpin` desfaz isso.
 
-Você também pode dizer "vigia o código enquanto você programa" ou "avisa se algo quebrar".
+A forma antiga, sem `--` (por exemplo, `on`), continua aceita. Você também pode dizer "vigia o código enquanto você programa" ou "avisa se algo quebrar".
 
 ## O resumo final: um semáforo
 
-Quando os agentes param, ou quando você dá `off`, a skill confere de verdade se o daemon está no ar e mostra uma de três cores:
+Quando os agentes param, ou quando você dá `--off`, a skill confere de verdade se o daemon está no ar e mostra uma de três cores:
 
 - **Verde:** nada anormal no período.
 - **Amarelo:** só falhas de fora desta sessão, como outra sessão do Claude ou um programa do sistema, nada que bloqueie o seu build. A skill escreve um relato endereçado a cada outra sessão afetada e um relato para você sobre os programas do sistema.
@@ -59,4 +59,4 @@ Nem toda falha diz de onde veio. Quando o sistema mata um compilador, por exempl
 
 ---
 
-Veja também o líder que investiga os crashes, [Caetano (CTO)](Agente-caetano-cto), e as outras ferramentas operacionais, [/bigtech:manter_ligado](Skill-manter_ligado) e [/bigtech:olhe_agentes](Skill-olhe_agentes). Voltar para a [Home](Home).
+Veja também o líder que investiga os crashes, [Caetano (CTO)](Agente-caetano-cto), e as outras ferramentas operacionais, [/bigtech:manter_ligado](Skill-manter_ligado), [/bigtech:olhe_agentes](Skill-olhe_agentes) e [/bigtech:eficacia](Skill-eficacia). Voltar para a [Home](Home).

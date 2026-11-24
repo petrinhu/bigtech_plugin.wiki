@@ -42,13 +42,13 @@ A virtual specialist with a defined role (for example, a backend engineer or a p
 When the main assistant calls a specialist agent to do part of the work, that specialist acts as a "subagent": it receives the task, carries it out, and returns the result. The main assistant coordinates.
 
 ### Skill (command skill)
-A ready-made flow shortcut that you trigger by typing a slash, the `bigtech:` prefix, and a name, for example `/bigtech:bigtech`. The skill runs several steps automatically. The plugin brings 15 skills, in four groups: orchestration, agent shortcuts, a case orchestrator, and operational tools. The list is on the [Home](Home) page.
+A ready-made flow shortcut that you trigger by typing a slash, the `bigtech:` prefix, and a name, for example `/bigtech:bigtech`. The skill runs several steps automatically. The plugin brings 16 skills, in four groups: orchestration, agent shortcuts, a case orchestrator, and operational tools. The list is on the [Home](Home) page.
 
 ### Hook (automatic hook)
-A small program that fires on its own at a specific moment, without you asking. For example: when a session starts, or right after a file is saved. The hooks enforce quality and governance rules automatically. The plugin brings 6 hooks; one of them has two parts, so there are 7 hook scripts in total.
+A small program that fires on its own at a specific moment, without you asking. For example: when a session starts, or right after a file is saved. The hooks enforce quality and governance rules automatically. The plugin brings 9 hooks; one of them has two parts, so there are 10 hook scripts in total.
 
 ### Event
-The moment that makes a hook fire. The plugin uses four events: `SessionStart` (the session begins), `UserPromptSubmit` (you send a message), `PreToolUse` (before the assistant uses a tool, such as saving a file), and `PostToolUse` (right after).
+The moment that makes a hook fire. The plugin uses six events: `SessionStart` (the session begins), `UserPromptSubmit` (you send a message), `PreToolUse` (before the assistant uses a tool, such as saving a file or asking you a question), `PostToolUse` (right after), `PermissionRequest` (when the assistant asks for your permission to use a tool), and `Stop` (when the assistant is about to end its turn).
 
 ## The company-style organization
 
@@ -209,7 +209,7 @@ A plugin that bigtech needs to work at full strength. There are three: `superpow
 Another Claude Code plugin that may conflict with bigtech. caveman compresses and shortens communication, which can interfere with bigtech's mode reinforcement and routing. The session-start hook warns you when both are active; whether to keep both is your decision. See [Installation](Instalacao).
 
 ### systemd
-The program that starts and manages services on most Linux distributions. The `/bigtech:watchcode` and `/bigtech:manter_ligado` skills depend on it, so they run only on Linux with systemd.
+The program that starts and manages services on most Linux distributions. The `/bigtech:watchcode` and `/bigtech:manter_ligado` skills depend on it, so they run only on Linux with systemd. The timer of the `/bigtech:eficacia` skill depends on it too.
 
 ---
 
@@ -261,13 +261,13 @@ Um especialista virtual com um cargo definido (por exemplo, engenheiro de backen
 Quando o assistente principal aciona um agente especialista para fazer uma parte do trabalho, esse especialista atua como um "subagente": ele recebe a tarefa, executa e devolve o resultado. O assistente principal coordena.
 
 ### Skill (habilidade de comando)
-Um atalho de fluxo pronto que você dispara digitando uma barra, o prefixo `bigtech:` e um nome, por exemplo `/bigtech:bigtech`. A skill executa vários passos automaticamente. O plugin traz 15 skills, em quatro grupos: orquestração, atalhos de agente, um orquestrador de caso e ferramentas operacionais. A lista está na [Home](Home).
+Um atalho de fluxo pronto que você dispara digitando uma barra, o prefixo `bigtech:` e um nome, por exemplo `/bigtech:bigtech`. A skill executa vários passos automaticamente. O plugin traz 16 skills, em quatro grupos: orquestração, atalhos de agente, um orquestrador de caso e ferramentas operacionais. A lista está na [Home](Home).
 
 ### Hook (gancho automático)
-Um pequeno programa que dispara sozinho em um momento específico, sem você pedir. Por exemplo: ao iniciar uma sessão, ou logo depois de salvar um arquivo. Os hooks aplicam regras de qualidade e governança de forma automática. O plugin traz 6 hooks; um deles tem duas partes, então são 7 scripts de hook ao todo.
+Um pequeno programa que dispara sozinho em um momento específico, sem você pedir. Por exemplo: ao iniciar uma sessão, ou logo depois de salvar um arquivo. Os hooks aplicam regras de qualidade e governança de forma automática. O plugin traz 9 hooks; um deles tem duas partes, então são 10 scripts de hook ao todo.
 
 ### Evento
-O momento que faz um hook disparar. O plugin usa quatro eventos: `SessionStart` (a sessão começa), `UserPromptSubmit` (você envia uma mensagem), `PreToolUse` (antes de o assistente usar uma ferramenta, como salvar um arquivo) e `PostToolUse` (logo depois).
+O momento que faz um hook disparar. O plugin usa seis eventos: `SessionStart` (a sessão começa), `UserPromptSubmit` (você envia uma mensagem), `PreToolUse` (antes de o assistente usar uma ferramenta, como salvar um arquivo ou fazer uma pergunta a você), `PostToolUse` (logo depois), `PermissionRequest` (quando o assistente pede a sua permissão para usar uma ferramenta) e `Stop` (quando o assistente vai encerrar o turno).
 
 ## A organização tipo empresa
 
@@ -428,7 +428,7 @@ Um plugin de que o bigtech precisa para funcionar com força total. São três: 
 Outro plugin do Claude Code que pode conflitar com o bigtech. O caveman comprime e encurta a comunicação, o que pode atrapalhar o reforço de modo e o roteamento do bigtech. O hook de início de sessão avisa quando os dois estão ativos; manter os dois é decisão sua. Veja a [Instalação](Instalacao).
 
 ### systemd
-O programa que inicia e gerencia os serviços na maioria das distribuições Linux. As skills `/bigtech:watchcode` e `/bigtech:manter_ligado` dependem dele, por isso só rodam em Linux com systemd.
+O programa que inicia e gerencia os serviços na maioria das distribuições Linux. As skills `/bigtech:watchcode` e `/bigtech:manter_ligado` dependem dele, por isso só rodam em Linux com systemd. O timer da skill `/bigtech:eficacia` também depende dele.
 
 ---
 
