@@ -102,9 +102,11 @@ What each one does:
 - `--show`: shows the full table, including what has already been completed.
 - `--reorder`: reorders the table when new tasks come in or dependencies change.
 
+The table follows the test floor: tests only for the logic of the product, with the CI (the automatic check of the repository) as the single gate. So it does not add test or audit tasks on its own. At the end of `--create` and `--reorder`, it suggests at most one line: a test of the product logic, together with the task itself, and, when the project touches security, privacy, or an irreversible deploy, a security audit. To add other tests or audits, ask for them with `--add_tests_audit`.
+
 When the table plans a test or an audit whose external tool is missing, the agent offers to install it with your confirmation, using the command that fits your system. It never installs silently, and it never skips the step without telling you.
 
-The table is written to the `TODO.md` file at the root of the project. To keep it fresh, follow a cheap convention: when a commit closes or advances a task, cite its ID in the commit message and update the `Status` column in the same commit, marking delivered work as pending verification and moving it to done only after the test and audit wave (see [Skill: /bigtech:tab_pendencias](Skill-tab_pendencias) for the details).
+The table is written to the `TODO.md` file at the root of the project. To keep it fresh, follow a cheap convention: when a commit closes or advances a task, cite its ID in the commit message and update the `Status` column in the same commit, marking delivered work as pending verification and moving it to done when the branch CI turns green (see [Skill: /bigtech:tab_pendencias](Skill-tab_pendencias) for the details).
 
 ## Specialists and tools
 
@@ -259,9 +261,11 @@ O que cada um faz:
 - `--show`: mostra a tabela completa, incluindo o que já foi concluído.
 - `--reorder`: reordena a tabela quando novas tarefas entram ou as dependências mudam.
 
+A tabela segue o piso de testes: teste só para a lógica do produto, com o CI (a verificação automática do repositório) como barreira única. Por isso, ela não acrescenta sozinha tarefas de teste nem de auditoria. No fim do `--create` e do `--reorder`, ela sugere no máximo uma linha: um teste da lógica do produto, junto da própria tarefa, e, quando o projeto toca segurança, privacidade ou deploy irreversível, uma auditoria de segurança. Para acrescentar outros testes ou auditorias, peça com o `--add_tests_audit`.
+
 Quando a tabela planeja um teste ou uma auditoria cuja ferramenta externa está ausente, o agente oferece instalá-la com a sua confirmação, no comando adequado ao seu sistema. Ele nunca instala em silêncio nem pula o passo sem avisar.
 
-A tabela é gravada no arquivo `TODO.md` na raiz do projeto. Para mantê-la viva, siga uma convenção barata: quando um commit fecha ou avança uma tarefa, cite o ID dela na mensagem do commit e atualize a coluna `Status` no mesmo commit, marcando o trabalho entregue como pendente de verificação e só passando para concluído depois da onda de teste e auditoria (veja a [Skill: /bigtech:tab_pendencias](Skill-tab_pendencias) para os detalhes).
+A tabela é gravada no arquivo `TODO.md` na raiz do projeto. Para mantê-la viva, siga uma convenção barata: quando um commit fecha ou avança uma tarefa, cite o ID dela na mensagem do commit e atualize a coluna `Status` no mesmo commit, marcando o trabalho entregue como pendente de verificação e passando para concluído quando o CI do ramo fica verde (veja a [Skill: /bigtech:tab_pendencias](Skill-tab_pendencias) para os detalhes).
 
 ## Especialistas e ferramentas
 

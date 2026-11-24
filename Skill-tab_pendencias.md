@@ -42,7 +42,7 @@ O que cada opção faz:
 - `--show`: mostra a tabela completa, inclusive o que já foi concluído.
 - `--main`: mostra só o que ainda falta (esconde o que já terminou).
 - `--reorder`: recalcula a ordem quando novas tarefas entram ou as dependências mudam.
-- `--add_tests_audit`: acrescenta itens de testes e auditoria que faltavam no planejamento.
+- `--add_tests_audit`: acrescenta, só quando você pede, os itens de teste e de auditoria que você escolher (veja "Testes e auditoria: só o necessário", mais abaixo).
 - `--add`: acrescenta uma tarefa nova. O agente julga o impacto, e a skill grava a tarefa no lugar certo da tabela, ou na INBOX quando ela é ambígua ou depende de uma decisão sua.
 - `--drain`: esvazia a INBOX, integrando à tabela os itens que já dá para classificar. O que depende de decisão sua fica lá, à espera.
 - `--audit`: confere a estrutura do `TODO.md` e lista os defeitos que achar. Não muda nada no arquivo.
@@ -86,10 +86,10 @@ Uma tabela só ajuda enquanto reflete a realidade. Manter esse "frescor" é bara
 
 **2. O Status segue um caminho.** Entregar a implementação não é o fim. O Status percorre uma sequência:
 
-- `🔍 Pendente verificação`: a implementação foi entregue, mas ainda não passou por teste ou auditoria.
-- `✅ Concluído`: só depois da onda de teste e auditoria confirmar que está correto.
+- `🔍 Pendente verificação`: a implementação foi entregue, mas a verificação automática do repositório (o [CI](Glossario) do ramo) ainda não fechou verde.
+- `✅ Concluído`: quando o CI do ramo fecha verde. Em projeto sem CI na nuvem, vale a verificação local seletiva (o pré-CI).
 
-Ou seja, assim que você termina de implementar, marque `🔍 Pendente verificação`; o `✅ Concluído` fica reservado para quando a verificação acontecer. Isso evita dar por pronto algo que ninguém revisou ainda.
+Ou seja, assim que você termina de implementar, marque `🔍 Pendente verificação`; o `✅ Concluído` fica para quando o CI do ramo ficar verde. Isso evita dar por pronto algo que ainda não passou pela verificação.
 
 **3. Trabalho novo no meio do caminho vai para a INBOX.** Quando surge uma tarefa nova enquanto você está focado em outra, não pare para repriorizar tudo. Anote-a na **INBOX** do `TODO.md` (a seção de entrada, que fica antes da tabela) e siga o que estava fazendo. A INBOX é a caixa de entrada da tabela: um lugar para não perder a ideia sem quebrar o seu ritmo. Mais tarde, o `--drain` integra esses itens na ordem certa.
 
@@ -97,16 +97,20 @@ Ou seja, assim que você termina de implementar, marque `🔍 Pendente verifica�
 
 O plugin ajuda a lembrar desses hábitos: o [Hook: tab-pendencias-reminder](Hook-tab-pendencias-reminder) avisa quando a tabela falta ou parece defasada.
 
-## Testes e auditoria entram automaticamente
+## Testes e auditoria: só o necessário
 
-Um cuidado importante da skill: ela garante que **testes** e **auditoria** (revisão de qualidade) estejam no planejamento, porque eles fazem parte do "trabalho terminado" (a definição de pronto).
+A skill segue o **piso de testes**: teste só para a lógica do produto (as regras que o seu programa precisa cumprir), e a verificação automática do repositório, o CI, é a barreira única. Por isso, ela **não injeta** itens de teste nem de auditoria na tabela e não cria o `TESTES.md` nem o `AUDITORIAS.md` por conta própria.
 
-Duas regras de ordem que ela respeita sempre:
+No fim do `--create` e do `--reorder`, ela faz no máximo **uma linha de sugestão**, sem escrever nada na tabela:
 
-- O **teste unitário** anda junto com o código (ele é escrito antes ou ao mesmo tempo, pela disciplina de TDD), então não vira uma tarefa separada na tabela.
-- Os **demais testes** (integração, ponta a ponta, segurança) e as **auditorias** vêm **depois** do que eles verificam, nunca antes. Auditar algo que ainda não foi feito não faz sentido.
+- **Teste da lógica do produto:** quando um item traz uma regra de produto e nenhum teste previsto, ela sugere testar essa regra junto do próprio item. O **teste unitário** anda junto com o código (é escrito antes ou ao mesmo tempo, pela disciplina de TDD), então não vira uma tarefa separada.
+- **Auditoria de segurança, só na exceção:** quando o projeto toca segurança, privacidade (dados pessoais) ou deploy irreversível (login, permissão, token, segredo, apagar dados, schema de banco ou rotação de chave), ela sugere um item de auditoria de segurança (`AUD-SEC`) numa onda depois do código que ele cobre.
 
-Se faltarem esses itens, a skill pergunta antes de acrescentar (ela nunca faz isso em silêncio), com forte recomendação a favor.
+Fora desses dois casos, ela não sugere teste nem auditoria.
+
+**Quer outros testes ou auditorias?** Peça com o `--add_tests_audit`. A skill acrescenta os itens que você escolher do catálogo, já filtrados pela tecnologia do projeto, cria o `TESTES.md` e o `AUDITORIAS.md` se faltarem (sem sobrescrever nada) e reordena a tabela.
+
+Quando esses itens existem, eles vêm sempre **depois** do que verificam, nunca antes: auditar algo que ainda não foi feito não faz sentido. Cada auditoria roda uma vez, e a correção de um achado é conferida no CI, sem nova auditoria.
 
 ## Cada auditoria já sugere as ferramentas
 
@@ -132,9 +136,9 @@ O que acontece:
 1. A skill coleta as tarefas (suas, ou de um documento que você indicar).
 2. Pergunta o essencial: onde gravar (sugere `TODO.md` na raiz) e o título do projeto.
 3. Recomenda a abordagem (sozinha ou com o time), conforme o tamanho da tabela, e espera a sua escolha.
-4. Detecta a tecnologia do projeto e calcula quais testes e auditorias se aplicam.
-5. Ordena tudo pelo método (dependência, depois valor) e agrupa em ondas.
-6. Escreve a tabela no `TODO.md`, com as linhas já na ordem de execução.
+4. Ordena tudo pelo método (dependência, depois valor) e agrupa em ondas.
+5. Escreve a tabela no `TODO.md`, com as linhas já na ordem de execução.
+6. No fim, mostra no máximo uma linha de sugestão de teste ou de auditoria de segurança, sem escrever nada na tabela.
 
 Depois, quando novas tarefas surgirem, use o `--add` (uma tarefa) ou o `--reorder` (muitas, ou uma mudança de prioridade) para reencaixar tudo na melhor ordem, sem perder o que já estava marcado como concluído.
 

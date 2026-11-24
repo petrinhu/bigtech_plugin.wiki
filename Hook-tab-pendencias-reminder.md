@@ -24,7 +24,7 @@ Esta parte mora dentro da própria skill `tab_pendencias`. Ela lê o estado do p
 - **Atualizar o status:** há tarefas pendentes ou em andamento, e a tabela não é tocada há pelo menos 5 commits ou 3 dias.
 - **Triar a INBOX:** a caixa de entrada da tabela tem itens que já dá para classificar, ou itens parados há tempo demais. O aviso sugere o `--drain`.
 - **Decisão sua envelhecida:** um item da INBOX que espera uma decisão sua ficou velho. O aviso pede que as opções sejam apresentadas a você.
-- **Verificação acumulada:** há 5 ou mais tarefas em "pendente de verificação", ou há pelo menos uma e a tabela não é tocada há 7 dias ou mais. É hora de planejar a onda de testes e auditoria.
+- **Verificação acumulada:** há 5 ou mais tarefas em "pendente de verificação", ou há pelo menos uma e a tabela não é tocada há 7 dias ou mais. É hora de conferir o CI do ramo (a verificação automática do repositório) e marcar como concluídas as tarefas que ficaram verdes.
 - **Recuperar uma entrada interrompida:** uma inclusão de tarefa ficou pela metade e precisa ser concluída antes da próxima.
 
 Um "commit" é um ponto salvo na história do projeto pelo **git**, a ferramenta que registra a história das mudanças.
