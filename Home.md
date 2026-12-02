@@ -2,7 +2,7 @@
 
 *English below · Português abaixo*
 
-> **Current version: 2.3.8.** The release notes are in the [CHANGELOG](https://github.com/petrinhu/bigtech_plugin/blob/main/CHANGELOG.md). The plugin lives only on GitHub: [github.com/petrinhu/bigtech_plugin](https://github.com/petrinhu/bigtech_plugin). The project **porte** (size band) is `early | scale | bigtech`, with `early` as the floor; the word "solo" is an old alias that becomes `early`.
+> **Current version: 2.3.9.** The release notes are in the [CHANGELOG](https://github.com/petrinhu/bigtech_plugin/blob/main/CHANGELOG.md). The plugin lives only on GitHub: [github.com/petrinhu/bigtech_plugin](https://github.com/petrinhu/bigtech_plugin). The project **porte** (size band) is `early | scale | bigtech`, with `early` as the floor; the word "solo" is an old alias that becomes `early`.
 
 Welcome to the wiki of **bigtech**, a plugin for Claude Code. This page is the entry point. If you have never used Claude Code, start with the section "What this is, in plain words" and follow the links in the index.
 
@@ -27,6 +27,16 @@ The plugin bundles three kinds of piece. Each one has its own term, explained in
 - **9 hooks** (automatic hooks): small programs that fire on their own at certain moments (for example, when a session starts or when a file is saved) to enforce quality rules.
 
 The plugin also carries its governance manuals in the `docs/house/` folder of the repository. They hold the rules of who decides what, the code standard, tests, deploy, and audits.
+
+## What changed from version 2.3.4 to 2.3.9
+
+These are small fix versions: only the last number of the version goes up. The number of agents, skills, and hooks, the moments when the hooks fire, the commands, and the phrases that call each skill stay the same. The versions between 2.1.0 and 2.3.4 are described in the [CHANGELOG](https://github.com/petrinhu/bigtech_plugin/blob/main/CHANGELOG.md).
+
+- **Instructions in English (2.3.4 to 2.3.7):** the text that tells each agent how to work (its "body") moved to English. Since 2.3.6, the agents, the skills, and the manuals are all written in English inside the plugin. The agents and the skills still answer you in Brazilian Portuguese, and you can keep writing to them in Portuguese.
+- **The long-dash check (2.3.8):** an optional check, part of the tools of [/bigtech:tab_pendencias](Skill-tab_pendencias), runs before each commit (each saved point in the history of the project) and blocks the long dashes (the em dash and the en dash) in text made for readers, such as pages and README files. Each project can now add files to that rule in a `.no_mdash.json` file at its root. The check also comes inside the plugin, so it no longer depends on a file from outside it.
+- **Automatic checks green again (2.3.9):** the CI (the automatic check that runs the tests of the plugin at each change) passes again on Linux and on Windows.
+- **A safer task table (2.3.9):** when [/bigtech:tab_pendencias](Skill-tab_pendencias) moves items out of the INBOX and two INBOX lines have the same ID (the short code that names each task), it no longer stops halfway with an error and no longer erases one of them without warning.
+- **Other fixes (2.3.9):** the [tdd-guard](Hook-tdd-guard) hook warns you when its settings file has a value of the wrong kind, such as text where a number goes; [Caio (CAIO)](Agente-caio-caio) and [software-architect](Agente-software-architect) now say which requests are not theirs and which agent takes them; the deadline for telling the ANPD (the Brazilian data protection authority) about a security incident is now 3 business days everywhere in the plugin; and broken links in the documentation were fixed.
 
 ## What changed in version 2.1.0
 
@@ -102,7 +112,7 @@ The plugin also carries its governance manuals in the `docs/house/` folder of th
 - [Hook: permissao](Skill-eficacia): while you are away, writes a permission request into the same queue and lets the session move on to other work.
 - [Hook: fim-turno](Skill-eficacia): while you are away, keeps the session working on the next task that does not depend on you, instead of stopping.
 
-The task-table reminder has two parts, so inside the plugin there are 10 hook scripts. The last three are the "leader asleep" lock, explained on the page of the [/bigtech:eficacia](Skill-eficacia) skill; without the lock, they stay silent.
+The task-table reminder has two parts, so inside the plugin there are 10 hook scripts. The last three are the "leader asleep" lock, explained on the page of the [/bigtech:eficacia](Skill-eficacia) skill; without the lock, they stay silent. In the file `hooks/hooks.json`, where the plugin tells Claude Code which script to run at each moment, the 10 scripts take up 12 entries, because each part of the task-table reminder runs at two moments: when a session starts and when you send a message.
 
 ### The 71 agents
 
@@ -231,7 +241,7 @@ The agents come in two categories. The **C-level leadership** (12) decides and c
 
 *English above · Português abaixo*
 
-> **Versão atual: 2.3.8.** As notas da versão estão no [CHANGELOG](https://github.com/petrinhu/bigtech_plugin/blob/main/CHANGELOG.md). O plugin mora só no GitHub: [github.com/petrinhu/bigtech_plugin](https://github.com/petrinhu/bigtech_plugin). O **porte** do projeto é `early | scale | bigtech`, com piso `early`; a palavra "solo" é um apelido antigo que vira `early`.
+> **Versão atual: 2.3.9.** As notas da versão estão no [CHANGELOG](https://github.com/petrinhu/bigtech_plugin/blob/main/CHANGELOG.md). O plugin mora só no GitHub: [github.com/petrinhu/bigtech_plugin](https://github.com/petrinhu/bigtech_plugin). O **porte** do projeto é `early | scale | bigtech`, com piso `early`; a palavra "solo" é um apelido antigo que vira `early`.
 
 Bem-vindo à wiki do **bigtech**, um plugin para o Claude Code. Esta página é a porta de entrada. Se você nunca usou o Claude Code, comece pela seção "O que é isto, em palavras simples" e siga pelos links do índice.
 
@@ -256,6 +266,16 @@ O plugin junta três tipos de peça. Cada uma tem um termo próprio, explicado n
 - **9 hooks** (ganchos automáticos): pequenos programas que disparam sozinhos em certos momentos (por exemplo, ao iniciar uma sessão ou ao salvar um arquivo) para aplicar regras de qualidade.
 
 O plugin traz também os seus manuais de governança, na pasta `docs/house/` do repositório. Eles guardam as regras de quem decide o quê, o padrão de código, os testes, o deploy e as auditorias.
+
+## O que mudou da versão 2.3.4 à 2.3.9
+
+São versões pequenas de correção: só o último número da versão sobe. O número de agentes, de skills e de hooks, os momentos em que os hooks disparam, os comandos e as frases que acionam cada skill continuam iguais. As versões entre a 2.1.0 e a 2.3.4 estão descritas no [CHANGELOG](https://github.com/petrinhu/bigtech_plugin/blob/main/CHANGELOG.md).
+
+- **Instruções em inglês (2.3.4 a 2.3.7):** o texto que diz a cada agente como trabalhar (o "corpo" dele) passou para inglês. Desde a 2.3.6, os agentes, as skills e os manuais estão todos escritos em inglês dentro do plugin. Os agentes e as skills continuam respondendo a você em português, e você pode seguir escrevendo para eles em português.
+- **A checagem do travessão (2.3.8):** uma checagem opcional, parte das ferramentas da [/bigtech:tab_pendencias](Skill-tab_pendencias), roda antes de cada commit (cada ponto salvo na história do projeto) e barra os travessões (o longo e o curto) em texto feito para leitores, como páginas e arquivos README. Agora cada projeto pode incluir mais arquivos nessa regra num arquivo `.no_mdash.json` na raiz. A checagem também passa a vir dentro do plugin, então não depende mais de um arquivo de fora dele.
+- **Verificação automática verde de novo (2.3.9):** o CI (a verificação automática que roda os testes do plugin a cada mudança) volta a passar no Linux e no Windows.
+- **Uma tabela de tarefas mais segura (2.3.9):** quando a [/bigtech:tab_pendencias](Skill-tab_pendencias) tira itens da INBOX e duas linhas da INBOX têm o mesmo ID (o código curto que identifica cada tarefa), ela não para mais no meio com um erro e não apaga mais uma delas sem avisar.
+- **Outras correções (2.3.9):** o hook [tdd-guard](Hook-tdd-guard) avisa quando o arquivo de configuração dele tem um valor do tipo errado, como texto onde vai um número; o [Caio (CAIO)](Agente-caio-caio) e o [software-architect](Agente-software-architect) passam a dizer quais pedidos não são deles e qual agente os assume; o prazo para comunicar um incidente de segurança à ANPD (a autoridade brasileira de proteção de dados) passa a ser de 3 dias úteis em todo o plugin; e links quebrados da documentação foram corrigidos.
 
 ## O que mudou na versão 2.1.0
 
@@ -331,7 +351,7 @@ O plugin traz também os seus manuais de governança, na pasta `docs/house/` do 
 - [Hook: permissao](Skill-eficacia): enquanto você está fora, anota um pedido de permissão na mesma fila e deixa a sessão seguir com outro trabalho.
 - [Hook: fim-turno](Skill-eficacia): enquanto você está fora, mantém a sessão trabalhando na próxima tarefa que não depende de você, em vez de parar.
 
-O lembrete da tabela de tarefas tem duas partes, então, por dentro do plugin, são 10 scripts de hook. Os três últimos são a trava "líder dormindo", explicada na página da skill [/bigtech:eficacia](Skill-eficacia); sem a trava, eles ficam em silêncio.
+O lembrete da tabela de tarefas tem duas partes, então, por dentro do plugin, são 10 scripts de hook. Os três últimos são a trava "líder dormindo", explicada na página da skill [/bigtech:eficacia](Skill-eficacia); sem a trava, eles ficam em silêncio. No arquivo `hooks/hooks.json`, onde o plugin diz ao Claude Code qual script rodar em cada momento, os 10 scripts ocupam 12 entradas, porque cada parte do lembrete da tabela de tarefas roda em dois momentos: quando a sessão começa e quando você envia uma mensagem.
 
 ### Os 71 agentes
 

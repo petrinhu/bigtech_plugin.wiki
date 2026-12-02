@@ -4,7 +4,7 @@ Esta página explica a skill `/bigtech:bigtech` de forma didática. Se algum ter
 
 ## O que é uma skill
 
-Uma **skill** é um atalho de fluxo pronto no Claude Code. Você digita uma barra, o prefixo `bigtech:` e o nome (`/bigtech:bigtech`), e ela executa vários passos automaticamente. Pense numa skill como um botão que dispara uma rotina inteira. O prefixo `bigtech:` é o nome do plugin; ele aparece antes do nome de todas as 16 skills.
+Uma **skill** é um atalho de fluxo pronto no Claude Code. Você digita uma barra, o prefixo `bigtech:` e o nome (`/bigtech:bigtech`), e ela executa vários passos automaticamente. Pense numa skill como um botão que dispara uma rotina inteira. O prefixo `bigtech:` é o nome do plugin; ele aparece antes do nome de todas as 15 skills.
 
 ## O que a /bigtech:bigtech faz
 
