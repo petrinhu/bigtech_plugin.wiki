@@ -26,10 +26,11 @@ Quando o assistente tenta salvar um arquivo, o guarda pensa assim, em ordem:
 
 1. Se você desligou o controle de TDD na sessão (variável `TDD_GUARD=off`), ele libera sem verificar.
 2. Se o projeto **não** tem o arquivo de configuração `.claude/tdd-guard.json`, ele libera (fica inerte). Sem esse arquivo, o hook não atua em projeto nenhum. Se o arquivo existe mas está inválido, ele avisa que o guarda não está ativo, em vez de desligar calado. Esse aviso, como todo aviso do guarda que libera a edição, sai em dois canais: você vê o texto em português na tela, e o assistente recebe o mesmo sentido. Desde a versão 2.3.10, a cópia do assistente vem em inglês, e o detalhe técnico que o plugin escreve entre parênteses, como o motivo de o arquivo ser inválido, sai em inglês nos dois canais; uma mensagem de erro do sistema operacional sai no idioma do sistema. A mensagem de bloqueio não muda: continua em português, e quem a lê é o assistente.
-3. Se o arquivo editado fica fora da pasta do projeto, ele não o avalia.
-4. Ele olha o tipo do arquivo. Se for um arquivo de **teste**, ou um arquivo que você isentou, libera sempre: escrever teste nunca é bloqueado.
-5. Se você avisou que está apenas reorganizando o código (variável `TDD_PHASE=refactor`), ele libera.
-6. Para um arquivo de **produção**, ele consulta o último resultado de testes:
+3. Se o arquivo é válido, mas você ainda não aprovou a configuração do projeto, ou ela mudou desde a aprovação, ele também libera (fica inerte) e avisa uma vez por sessão. O comando que a configuração executa e a linha para aprovar aparecem só na sua tela, não na cópia do assistente (veja o [passo 4 da página do tdd-runner](Hook-tdd-runner#como-ele-funciona-em-palavras-simples)).
+4. Se o arquivo editado fica fora da pasta do projeto, ele não o avalia.
+5. Ele olha o tipo do arquivo. Se for um arquivo de **teste**, ou um arquivo que você isentou, libera sempre: escrever teste nunca é bloqueado.
+6. Se você avisou que está apenas reorganizando o código (variável `TDD_PHASE=refactor`), ele libera.
+7. Para um arquivo de **produção**, ele consulta o último resultado de testes:
    - Se nunca rodou teste, **bloqueia** e pede um teste que falhe primeiro.
    - Se há um teste vermelho (falhando), **libera**: é a hora de escrever o código que faz ele passar.
    - Se está tudo verde (nenhum teste falhando), **bloqueia** e pede um novo teste que falhe.
@@ -40,7 +41,7 @@ Quando o guarda bloqueia, a mensagem diz ao assistente para escrever primeiro um
 
 ## Opt-in: ele só atua se você quiser
 
-Este hook é **opt-in** (adesão voluntária). Ele só funciona em projetos que têm o arquivo de configuração `.claude/tdd-guard.json` na raiz. Sem esse arquivo, ele fica completamente parado e nenhum projeto é afetado. Você ativa criando esse arquivo, que diz qual é o comando de teste do projeto.
+Este hook é **opt-in** (adesão voluntária). Ele só funciona em projetos que têm o arquivo de configuração `.claude/tdd-guard.json` na raiz. Sem esse arquivo, ele fica completamente parado e nenhum projeto é afetado. Você ativa criando esse arquivo, que diz qual é o comando de teste do projeto, e aprovando a configuração uma vez, num terminal (veja o [passo 4 da página do tdd-runner](Hook-tdd-runner#como-ele-funciona-em-palavras-simples)).
 
 ## Válvulas de escape (controles seus)
 
