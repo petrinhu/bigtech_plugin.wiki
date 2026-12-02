@@ -42,7 +42,7 @@ A virtual specialist with a defined role (for example, a backend engineer or a p
 When the main assistant calls a specialist agent to do part of the work, that specialist acts as a "subagent": it receives the task, carries it out, and returns the result. The main assistant coordinates.
 
 ### Skill (command skill)
-A ready-made flow shortcut that you trigger by typing a slash, the `bigtech:` prefix, and a name, for example `/bigtech:bigtech`. The skill runs several steps automatically. The plugin brings 16 skills, in four groups: orchestration, agent shortcuts, a case orchestrator, and operational tools. The list is on the [Home](Home) page.
+A ready-made flow shortcut that you trigger by typing a slash, the `bigtech:` prefix, and a name, for example `/bigtech:bigtech`. The skill runs several steps automatically. The plugin brings 15 skills, in four groups: orchestration, agent shortcuts, a case orchestrator, and operational tools. The list is on the [Home](Home) page.
 
 ### Hook (automatic hook)
 A small program that fires on its own at a specific moment, without you asking. For example: when a session starts, or right after a file is saved. The hooks enforce quality and governance rules automatically. The plugin brings 9 hooks; one of them has two parts, so there are 10 hook scripts in total.
@@ -261,7 +261,7 @@ Um especialista virtual com um cargo definido (por exemplo, engenheiro de backen
 Quando o assistente principal aciona um agente especialista para fazer uma parte do trabalho, esse especialista atua como um "subagente": ele recebe a tarefa, executa e devolve o resultado. O assistente principal coordena.
 
 ### Skill (habilidade de comando)
-Um atalho de fluxo pronto que você dispara digitando uma barra, o prefixo `bigtech:` e um nome, por exemplo `/bigtech:bigtech`. A skill executa vários passos automaticamente. O plugin traz 16 skills, em quatro grupos: orquestração, atalhos de agente, um orquestrador de caso e ferramentas operacionais. A lista está na [Home](Home).
+Um atalho de fluxo pronto que você dispara digitando uma barra, o prefixo `bigtech:` e um nome, por exemplo `/bigtech:bigtech`. A skill executa vários passos automaticamente. O plugin traz 15 skills, em quatro grupos: orquestração, atalhos de agente, um orquestrador de caso e ferramentas operacionais. A lista está na [Home](Home).
 
 ### Hook (gancho automático)
 Um pequeno programa que dispara sozinho em um momento específico, sem você pedir. Por exemplo: ao iniciar uma sessão, ou logo depois de salvar um arquivo. Os hooks aplicam regras de qualidade e governança de forma automática. O plugin traz 9 hooks; um deles tem duas partes, então são 10 scripts de hook ao todo.

@@ -2,7 +2,7 @@
 
 *English below · Português abaixo*
 
-This page teaches you how to install the **bigtech** plugin (version 2.1.0) into Claude Code, step by step, without assuming prior knowledge. If a term does not make sense, check the [Glossary](Glossario).
+This page teaches you how to install the **bigtech** plugin (version 2.3.8) into Claude Code, step by step, without assuming prior knowledge. If a term does not make sense, check the [Glossary](Glossario).
 
 ## Before you start
 
@@ -130,7 +130,7 @@ Check three signs. If any of them fails, the plugin was not installed correctly.
    ```
    claude plugin details bigtech@petrinhu
    ```
-   In the output, look for the lines `Skills (16)` and `Agents (71)`.
+   In the output, look for the lines `Skills (15)` and `Agents (71)`.
 2. **The names show up inside Claude Code.** Every agent and skill of the plugin carries the prefix `bigtech:`, the plugin name followed by a colon. Look for a few leadership agents (such as `bigtech:celso-ceo` and `bigtech:caetano-cto`) and for the skills `/bigtech:bigtech`, `/bigtech:proj_software`, and `/bigtech:tab_pendencias`.
 3. **The hooks run.** When a new session starts, the plugin injects the path of the manuals into the context. If a recommended dependency is missing, the hook hands the assistant a warning that names it, right at the start of the session. Use the `/plugin` command inside Claude Code to confirm that `bigtech` is active.
 
@@ -274,7 +274,7 @@ Next step: learn the day-to-day [Usage](Uso). Back to the [Home](Home).
 
 *English above · Português abaixo*
 
-Esta página ensina a instalar o plugin **bigtech** (versão 2.1.0) no Claude Code, passo a passo, sem assumir conhecimento prévio. Se um termo não fizer sentido, consulte o [Glossário](Glossario).
+Esta página ensina a instalar o plugin **bigtech** (versão 2.3.8) no Claude Code, passo a passo, sem assumir conhecimento prévio. Se um termo não fizer sentido, consulte o [Glossário](Glossario).
 
 ## Antes de começar
 
@@ -402,7 +402,7 @@ Confira três sinais. Se algum falhar, o plugin não foi instalado corretamente.
    ```
    claude plugin details bigtech@petrinhu
    ```
-   Na saída, procure as linhas `Skills (16)` e `Agents (71)`.
+   Na saída, procure as linhas `Skills (15)` e `Agents (71)`.
 2. **Os nomes aparecem dentro do Claude Code.** Todo agente e toda skill do plugin levam o prefixo `bigtech:`, o nome do plugin seguido de dois-pontos. Procure alguns agentes de liderança (como `bigtech:celso-ceo` e `bigtech:caetano-cto`) e as skills `/bigtech:bigtech`, `/bigtech:proj_software` e `/bigtech:tab_pendencias`.
 3. **Os hooks rodam.** Ao iniciar uma sessão nova, o plugin injeta no contexto o caminho dos manuais. Se faltar uma dependência recomendada, o hook passa ao assistente um aviso com o nome dela, logo no início da sessão. Use o comando `/plugin` dentro do Claude Code para confirmar que o `bigtech` está ativo.
 

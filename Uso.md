@@ -6,11 +6,11 @@ This page teaches you how to use the **bigtech** plugin day to day, with simple 
 
 ## The general idea
 
-You do not need to memorize anything. The plugin has **16 skills** (ready-made flows), and you trigger one by typing, inside Claude Code, a slash, the prefix `bigtech:`, and the skill name. For example: `/bigtech:bigtech`. The prefix is the plugin name; it keeps the plugin's skills apart from skills with the same name that come from elsewhere.
+You do not need to memorize anything. The plugin has **15 skills** (ready-made flows), and you trigger one by typing, inside Claude Code, a slash, the prefix `bigtech:`, and the skill name. For example: `/bigtech:bigtech`. The prefix is the plugin name; it keeps the plugin's skills apart from skills with the same name that come from elsewhere.
 
 You can also just describe what you want in plain language. Each skill carries a description with the phrases that call for it, and Claude reads those descriptions to pick the right skill.
 
-The 16 skills come in four groups:
+The 15 skills come in four groups:
 
 | Skill | What it is for | Example of a request |
 |---|---|---|
@@ -32,7 +32,6 @@ The 16 skills come in four groups:
 | **Operational tools** | | |
 | `/bigtech:watchcode` | Watches for real crashes while the agents write code | "watch for crashes while you code" |
 | `/bigtech:manter_ligado` | Keeps the connection alive with the lid closed | "I am putting the laptop in my backpack" |
-| `/bigtech:olhe_agentes` | Checks every 5 minutes whether the agents have stopped | "turn on the agent monitor" |
 | `/bigtech:eficacia` | More useful work for less spend: watches the sessions and queues the questions while you are away | "I am going to sleep", "open a manager session" |
 
 Each skill has its own page with more detail; the full list is on the [Home](Home) page.
@@ -165,11 +164,11 @@ Esta página ensina a usar o plugin **bigtech** no dia a dia, com exemplos simpl
 
 ## A ideia geral
 
-Você não precisa decorar nada. O plugin tem **16 skills** (fluxos prontos), e você aciona uma digitando, dentro do Claude Code, uma barra, o prefixo `bigtech:` e o nome da skill. Por exemplo: `/bigtech:bigtech`. O prefixo é o nome do plugin; ele separa as skills do plugin de skills de mesmo nome que venham de outro lugar.
+Você não precisa decorar nada. O plugin tem **15 skills** (fluxos prontos), e você aciona uma digitando, dentro do Claude Code, uma barra, o prefixo `bigtech:` e o nome da skill. Por exemplo: `/bigtech:bigtech`. O prefixo é o nome do plugin; ele separa as skills do plugin de skills de mesmo nome que venham de outro lugar.
 
 Também dá para apenas descrever o que você quer em português. Cada skill traz uma descrição com as frases que pedem por ela, e o Claude lê essas descrições para escolher a skill certa.
 
-As 16 skills vêm em quatro grupos:
+As 15 skills vêm em quatro grupos:
 
 | Skill | Para que serve | Exemplo de pedido |
 |---|---|---|
@@ -191,7 +190,6 @@ As 16 skills vêm em quatro grupos:
 | **Ferramentas operacionais** | | |
 | `/bigtech:watchcode` | Vigia crashes reais enquanto os agentes programam | "vigia os crashes enquanto você coda" |
 | `/bigtech:manter_ligado` | Mantém a conexão viva com a tampa fechada | "vou pôr o laptop na mochila" |
-| `/bigtech:olhe_agentes` | Confere a cada 5 minutos se os agentes pararam | "ligue o monitor dos agentes" |
 | `/bigtech:eficacia` | Mais trabalho útil pelo menor gasto: vigia as sessões e enfileira as perguntas enquanto você está fora | "vou dormir", "abra uma sessão de gerência" |
 
 Cada skill tem sua própria página com mais detalhes; a lista completa está na [Home](Home).

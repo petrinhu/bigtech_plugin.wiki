@@ -2,7 +2,7 @@
 
 *English below · Português abaixo*
 
-> **Current version: 2.1.0.** The release notes are in the [CHANGELOG](https://github.com/petrinhu/bigtech_plugin/blob/main/CHANGELOG.md). The plugin lives only on GitHub: [github.com/petrinhu/bigtech_plugin](https://github.com/petrinhu/bigtech_plugin). The project **porte** (size band) is `early | scale | bigtech`, with `early` as the floor; the word "solo" is an old alias that becomes `early`.
+> **Current version: 2.3.8.** The release notes are in the [CHANGELOG](https://github.com/petrinhu/bigtech_plugin/blob/main/CHANGELOG.md). The plugin lives only on GitHub: [github.com/petrinhu/bigtech_plugin](https://github.com/petrinhu/bigtech_plugin). The project **porte** (size band) is `early | scale | bigtech`, with `early` as the floor; the word "solo" is an old alias that becomes `early`.
 
 Welcome to the wiki of **bigtech**, a plugin for Claude Code. This page is the entry point. If you have never used Claude Code, start with the section "What this is, in plain words" and follow the links in the index.
 
@@ -23,7 +23,7 @@ And there is an important safeguard: the plugin **measures the size of your proj
 The plugin bundles three kinds of piece. Each one has its own term, explained in the [Glossary](Glossario):
 
 - **71 agents**: specialists with one role each. 12 are leadership (the "C" level, the *C-level*) and 59 are operational (they do the hands-on work). Inside Claude Code, each one shows up with the prefix `bigtech:`, for example `bigtech:celso-ceo`.
-- **16 skills** (command skills): shortcuts that you type inside Claude Code to trigger ready-made flows. Every one starts with `/bigtech:` and the skill name, for example `/bigtech:bigtech` or `/bigtech:tab_pendencias`.
+- **15 skills** (command skills): shortcuts that you type inside Claude Code to trigger ready-made flows. Every one starts with `/bigtech:` and the skill name, for example `/bigtech:bigtech` or `/bigtech:tab_pendencias`.
 - **9 hooks** (automatic hooks): small programs that fire on their own at certain moments (for example, when a session starts or when a file is saved) to enforce quality rules.
 
 The plugin also carries its governance manuals in the `docs/house/` folder of the repository. They hold the rules of who decides what, the code standard, tests, deploy, and audits.
@@ -61,7 +61,7 @@ The plugin also carries its governance manuals in the `docs/house/` folder of th
 - [Usage](Uso): how to use it day to day, with examples.
 - [Agent page template](_TEMPLATE-agente): the format every agent page follows (reference for those who maintain the wiki).
 
-### The 16 skills (commands)
+### The 15 skills (commands)
 
 **Orchestration (they coordinate many agents)**
 
@@ -88,7 +88,6 @@ The plugin also carries its governance manuals in the `docs/house/` folder of th
 
 - [Skill: /bigtech:watchcode](Skill-watchcode): watches for real crashes while the agents write code (Linux with systemd only).
 - [Skill: /bigtech:manter_ligado](Skill-manter_ligado): keeps the connection alive with the lid closed and saves the sessions at 5% battery (Linux with systemd only).
-- [Skill: /bigtech:olhe_agentes](Skill-olhe_agentes): a monitor that checks every 5 minutes whether the agents have stopped.
 - [Skill: /bigtech:eficacia](Skill-eficacia): more useful work for less spend: a watcher with no AI model checks the sessions, and questions go to a queue while you are away (the timer runs only on Linux with systemd).
 
 ### The 9 hooks (automatic hooks)
@@ -232,7 +231,7 @@ The agents come in two categories. The **C-level leadership** (12) decides and c
 
 *English above · Português abaixo*
 
-> **Versão atual: 2.1.0.** As notas da versão estão no [CHANGELOG](https://github.com/petrinhu/bigtech_plugin/blob/main/CHANGELOG.md). O plugin mora só no GitHub: [github.com/petrinhu/bigtech_plugin](https://github.com/petrinhu/bigtech_plugin). O **porte** do projeto é `early | scale | bigtech`, com piso `early`; a palavra "solo" é um apelido antigo que vira `early`.
+> **Versão atual: 2.3.8.** As notas da versão estão no [CHANGELOG](https://github.com/petrinhu/bigtech_plugin/blob/main/CHANGELOG.md). O plugin mora só no GitHub: [github.com/petrinhu/bigtech_plugin](https://github.com/petrinhu/bigtech_plugin). O **porte** do projeto é `early | scale | bigtech`, com piso `early`; a palavra "solo" é um apelido antigo que vira `early`.
 
 Bem-vindo à wiki do **bigtech**, um plugin para o Claude Code. Esta página é a porta de entrada. Se você nunca usou o Claude Code, comece pela seção "O que é isto, em palavras simples" e siga pelos links do índice.
 
@@ -253,7 +252,7 @@ E tem um cuidado importante: o plugin **mede o tamanho do seu projeto** e só li
 O plugin junta três tipos de peça. Cada uma tem um termo próprio, explicado no [Glossário](Glossario):
 
 - **71 agentes** (em inglês, *agents*): especialistas com um cargo cada. 12 são da liderança (nível "C", os *C-level*) e 59 são operacionais (fazem o trabalho de mão na massa). Dentro do Claude Code, cada um aparece com o prefixo `bigtech:`, por exemplo `bigtech:celso-ceo`.
-- **16 skills** (habilidades de comando): atalhos que você digita dentro do Claude Code para acionar fluxos prontos. Todas começam com `/bigtech:` e o nome da skill, por exemplo `/bigtech:bigtech` ou `/bigtech:tab_pendencias`.
+- **15 skills** (habilidades de comando): atalhos que você digita dentro do Claude Code para acionar fluxos prontos. Todas começam com `/bigtech:` e o nome da skill, por exemplo `/bigtech:bigtech` ou `/bigtech:tab_pendencias`.
 - **9 hooks** (ganchos automáticos): pequenos programas que disparam sozinhos em certos momentos (por exemplo, ao iniciar uma sessão ou ao salvar um arquivo) para aplicar regras de qualidade.
 
 O plugin traz também os seus manuais de governança, na pasta `docs/house/` do repositório. Eles guardam as regras de quem decide o quê, o padrão de código, os testes, o deploy e as auditorias.
@@ -291,7 +290,7 @@ O plugin traz também os seus manuais de governança, na pasta `docs/house/` do 
 - [Uso](Uso): como usar no dia a dia, com exemplos.
 - [Modelo de página de agente](_TEMPLATE-agente): o formato que toda página de agente segue (referência para quem mantém a wiki).
 
-### As 16 skills (comandos)
+### As 15 skills (comandos)
 
 **Orquestração (coordenam vários agentes)**
 
@@ -318,7 +317,6 @@ O plugin traz também os seus manuais de governança, na pasta `docs/house/` do 
 
 - [Skill: /bigtech:watchcode](Skill-watchcode): vigia crashes reais enquanto os agentes programam (só Linux com systemd).
 - [Skill: /bigtech:manter_ligado](Skill-manter_ligado): mantém a conexão viva com a tampa fechada e salva as sessões com 5% de bateria (só Linux com systemd).
-- [Skill: /bigtech:olhe_agentes](Skill-olhe_agentes): um monitor que confere a cada 5 minutos se os agentes pararam.
 - [Skill: /bigtech:eficacia](Skill-eficacia): mais trabalho útil pelo menor gasto: um vigia sem IA confere as sessões, e as perguntas vão para uma fila enquanto você está fora (o timer só roda em Linux com systemd).
 
 ### Os 9 hooks (ganchos automáticos)
