@@ -106,10 +106,10 @@ Se a bandeira era a automática, o próprio vigia faz esse arquivamento quando v
 
 O [SECURITY.md](https://github.com/petrinhu/bigtech_plugin/blob/main/SECURITY.md) e o [PRIVACY.md](https://github.com/petrinhu/bigtech_plugin/blob/main/PRIVACY.md) trazem o detalhe.
 
-## Relação com o /bigtech:olhe_agentes
+## Relação com o modo --sessao
 
-O [/bigtech:olhe_agentes](Skill-olhe_agentes) é um monitor que vive dentro da sessão e gasta o uso da conta a cada passada. Com o timer da eficácia ligado, ele não arma o próprio ciclo de 5 minutos e sugere `/bigtech:eficacia --gerente`, para não haver dois ciclos ao mesmo tempo.
+O modo `--sessao` desta skill (`/bigtech:eficacia --sessao`) é um monitor que vive dentro da sessão e gasta o uso da conta a cada passada. Com o timer da eficácia ligado, ele não arma o próprio ciclo de 5 minutos e sugere `/bigtech:eficacia --gerente`, para não haver dois ciclos ao mesmo tempo.
 
 ---
 
-Veja também as outras ferramentas operacionais: [/bigtech:watchcode](Skill-watchcode), [/bigtech:manter_ligado](Skill-manter_ligado) e [/bigtech:olhe_agentes](Skill-olhe_agentes). Voltar para a [Home](Home).
+Veja também as outras ferramentas operacionais: [/bigtech:watchcode](Skill-watchcode), [/bigtech:manter_ligado](Skill-manter_ligado). Voltar para a [Home](Home).

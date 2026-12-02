@@ -45,4 +45,4 @@ A forma antiga, sem `--` (por exemplo, `on`), continua aceita.
 
 ---
 
-Veja também as outras ferramentas operacionais: [/bigtech:watchcode](Skill-watchcode), [/bigtech:olhe_agentes](Skill-olhe_agentes) e [/bigtech:eficacia](Skill-eficacia). Voltar para a [Home](Home).
+Veja também as outras ferramentas operacionais: [/bigtech:watchcode](Skill-watchcode), [/bigtech:eficacia --sessao](Skill-eficacia) e [/bigtech:eficacia](Skill-eficacia). Voltar para a [Home](Home).

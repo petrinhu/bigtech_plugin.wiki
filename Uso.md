@@ -113,7 +113,7 @@ The table is written to the `TODO.md` file at the root of the project. To keep i
 - **A medical-legal case:** `/bigtech:pericia-medica` picks the right medical specialist for the case, then hands the technical result to the lawyer.
 - **Watching the machine:** `/bigtech:watchcode --on` watches for crashes while the agents work; `/bigtech:watchcode --off` turns it off and gives a summary.
 - **Laptop in the backpack:** `/bigtech:manter_ligado --on` keeps the connection alive with the lid closed; `--off` gives back the normal power behavior.
-- **Agents that went quiet:** `/bigtech:olhe_agentes --on` checks every 5 minutes whether the agents have stopped and why.
+- **Agents that went quiet:** [`/bigtech:eficacia --sessao`](Skill-eficacia) checks every 5 minutes whether the agents have stopped and why.
 - **Sessions that stop and wait for you:** `/bigtech:eficacia --gerente` turns a session into the manager of the others; when you say "I am going to sleep", the questions go to a queue and the work goes on.
 
 The operational tools take their options with two dashes (`--on`, `--off`, `--status`); the old form, without the dashes, still works.
@@ -271,7 +271,7 @@ A tabela é gravada no arquivo `TODO.md` na raiz do projeto. Para mantê-la viva
 - **Um caso médico-jurídico:** a `/bigtech:pericia-medica` escolhe o especialista médico certo para o caso e depois entrega o resultado técnico ao advogado.
 - **Vigiar a máquina:** `/bigtech:watchcode --on` vigia crashes enquanto os agentes trabalham; `/bigtech:watchcode --off` desliga e dá um resumo.
 - **Laptop na mochila:** `/bigtech:manter_ligado --on` mantém a conexão viva com a tampa fechada; `--off` devolve o comportamento normal de energia.
-- **Agentes que ficaram calados:** `/bigtech:olhe_agentes --on` confere a cada 5 minutos se os agentes pararam e por quê.
+- **Agentes que ficaram calados:** [`/bigtech:eficacia --sessao`](Skill-eficacia) confere a cada 5 minutos se os agentes pararam e por quê.
 - **Sessões que param esperando você:** `/bigtech:eficacia --gerente` transforma uma sessão em gerente das outras; quando você diz "vou dormir", as perguntas vão para uma fila e o trabalho segue.
 
 As ferramentas operacionais recebem as opções com dois traços (`--on`, `--off`, `--status`); a forma antiga, sem os traços, continua aceita.

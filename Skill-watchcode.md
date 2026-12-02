@@ -59,4 +59,4 @@ Nem toda falha diz de onde veio. Quando o sistema mata um compilador, por exempl
 
 ---
 
-Veja também o líder que investiga os crashes, [Caetano (CTO)](Agente-caetano-cto), e as outras ferramentas operacionais, [/bigtech:manter_ligado](Skill-manter_ligado), [/bigtech:olhe_agentes](Skill-olhe_agentes) e [/bigtech:eficacia](Skill-eficacia). Voltar para a [Home](Home).
+Veja também o líder que investiga os crashes, [Caetano (CTO)](Agente-caetano-cto), e as outras ferramentas operacionais, [/bigtech:manter_ligado](Skill-manter_ligado), [/bigtech:eficacia --sessao](Skill-eficacia) e [/bigtech:eficacia](Skill-eficacia). Voltar para a [Home](Home).
