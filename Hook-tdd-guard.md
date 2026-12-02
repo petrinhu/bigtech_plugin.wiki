@@ -55,7 +55,7 @@ O guarda foi feito para errar do lado seguro. Se o resultado dos testes não pud
 
 ## Funciona em par com o tdd-runner
 
-O `tdd-guard` decide se libera olhando o **último resultado de testes**. Quem roda os testes e grava esse resultado é o hook companheiro [tdd-runner](Hook-tdd-runner). Os dois trabalham juntos: o runner roda e anota; o guard lê a anotação e decide.
+O `tdd-guard` decide se libera olhando o **último resultado de testes**. Quem roda os testes e grava esse resultado é o hook companheiro [tdd-runner](Hook-tdd-runner). Os dois trabalham juntos: o runner roda e anota; o guard lê a anotação e decide. O runner só roda os testes depois que você aprova a configuração do projeto, uma vez (veja o [passo 4 da página do tdd-runner](Hook-tdd-runner#como-ele-funciona-em-palavras-simples)); até lá, o guard fica inerte: libera as edições e avisa você uma vez por sessão.
 
 > Detalhe técnico: os dois hooks de TDD compartilham um arquivo auxiliar interno chamado `tdd_common.py`, que guarda a lógica comum (presets de tecnologia, classificação de arquivos, leitura e escrita do estado). Você não precisa mexer nele.
 

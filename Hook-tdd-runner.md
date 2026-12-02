@@ -48,9 +48,9 @@ Assim como o guard, este hook é **opt-in** (adesão voluntária). Ele só roda 
 
 ## Atenção: ele roda o comando que o projeto declara
 
-O comando de teste vem do arquivo `.claude/tdd-guard.json` do próprio projeto, e o runner o executa como um comando de shell. Isso tem a mesma confiança de rodar `make test` ou `npm test` no repositório. Por isso:
+O comando de teste vem do arquivo `.claude/tdd-guard.json` do próprio projeto, e o runner o executa como um comando de shell. Isso tem a mesma confiança de rodar `make test` ou `npm test` no repositório. O runner só roda esse comando depois que você aprova a configuração do projeto, uma vez (veja o [passo 4](#como-ele-funciona-em-palavras-simples)). Por isso:
 
-- ao abrir um projeto de terceiros que você não conhece, confira qual comando está configurado antes de editar arquivos;
+- ao abrir um projeto de terceiros que você não conhece, confira qual comando está configurado antes de aprovar;
 - prefira apontar o comando de teste para um executor isolado (um container ou uma sandbox) com limite de processos, e rode direto na sua máquina só onde as suas regras permitirem.
 
 O [SECURITY.md](https://github.com/petrinhu/bigtech_plugin/blob/main/SECURITY.md) do repositório traz o modelo de confiança completo.
