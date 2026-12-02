@@ -142,6 +142,18 @@ O que acontece:
 
 Depois, quando novas tarefas surgirem, use o `--add` (uma tarefa) ou o `--reorder` (muitas, ou uma mudança de prioridade) para reencaixar tudo na melhor ordem, sem perder o que já estava marcado como concluído.
 
+## Segurança ao consultar o git do projeto
+
+Algumas ferramentas da skill consultam o git (o programa que guarda a história do projeto). O `--audit`, por exemplo, confere se uma tarefa que a tabela descreve como "não pushado" (ainda não enviada ao servidor) ou "commit local" já foi enviada. Só que a configuração local de um repositório (o arquivo `config` dentro da pasta `.git`) pode mandar o git rodar outros programas. Num repositório que veio de outra pessoa, uma simples consulta poderia, assim, rodar um programa malicioso no seu computador.
+
+Desde a versão 2.3.13, antes de rodar o git, as ferramentas leem essa configuração como texto, sem executar nada, e só seguem quando todas as opções dela estão numa lista de opções conhecidas, como o nome e o e-mail do autor, o tratamento do fim de linha e o endereço do servidor remoto. Os programas da skill escritos em Python passam todas as consultas ao git por esse mesmo filtro, que também desliga, nessas consultas, os recursos do git que poderiam rodar outros programas. As suas configurações globais do git (as que valem para todos os seus projetos) continuam valendo.
+
+O que muda para você:
+
+- **Repositório com uma opção fora da lista:** o git não roda, e a ferramenta avisa "não verificável", com o nome da opção que barrou a consulta, em vez de seguir. O mesmo acontece, com o aviso de configuração ilegível, quando a configuração está escrita de um jeito que essa leitura simples não entende.
+- **Endereço do servidor remoto:** a conferência do que já foi enviado só consulta um endereço que começa com `https://` ou `ssh://`, ou que tem o formato `usuario@servidor:caminho`, e só quando o remoto tem um endereço só. Um remoto numa pasta do próprio computador, ou com outro tipo de endereço, não é consultado: essa conferência dá "não verificável", e o endereço, que pode conter uma senha, não aparece. A consulta ao servidor também roda sem as suas configurações globais do git e sem o programa que guarda as suas senhas, então um servidor `https://` que pede login também dá "não verificável".
+- **Checagem do travessão antes do commit** (a checagem opcional que barra o travessão longo e o curto em texto feito para o leitor): num repositório com uma opção fora da lista, ou que o próprio git recusa, ela se desliga e avisa "não verificável (...); gate desligado", sem barrar o commit.
+
 ## Os testes das ferramentas da skill
 
 A skill usa ferramentas próprias, pequenos programas que cuidam do frescor da tabela, da entrada de tarefas novas, da auditoria e da correção do `TODO.md`, entre outras tarefas. Desde a versão 2.3.11, os testes dessas ferramentas vêm dentro do plugin, na pasta `skills/tab_pendencias/tests`, e o [CI](Glossario) os roda junto com os outros testes do plugin: no Linux e no Windows e, a cada lançamento, também no Debian, no Fedora e no Arch. O teste de uma ferramenta que não veio para o plugin aparece como pulado (*skip*), com o motivo à vista.
