@@ -25,7 +25,7 @@ Em uma conversa longa, ou com vários plugins e instruções concorrendo, o assi
 
 O segundo caso resolve uma frustração comum: você pede "a constelação" em palavras, mas ela não é usada. O roteamento garante que o pedido caia na skill certa.
 
-Este hook só roteia para a `/bigtech:bigtech`. As outras skills, o Claude escolhe pela descrição de cada uma (veja o [Uso](Uso)).
+Este hook só roteia para a `/bigtech:bigtech`. A maioria das outras skills, o Claude escolhe pela descrição de cada uma (veja o [Uso](Uso)). Cinco delas só rodam quando você digita o comando: `/bigtech:dr-advogado`, `/bigtech:dr-medico-perito`, `/bigtech:dr-medico-psiquiatra`, `/bigtech:dr-medico-trabalho` e `/bigtech:learning-designer`.
 
 ## Como o roteamento reconhece a intenção
 

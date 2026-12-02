@@ -8,7 +8,9 @@ This page teaches you how to use the **bigtech** plugin day to day, with simple 
 
 You do not need to memorize anything. The plugin has **15 skills** (ready-made flows), and you trigger one by typing, inside Claude Code, a slash, the prefix `bigtech:`, and the skill name. For example: `/bigtech:bigtech`. The prefix is the plugin name; it keeps the plugin's skills apart from skills with the same name that come from elsewhere.
 
-You can also just describe what you want in plain language. Each skill carries a description with the phrases that call for it, and Claude reads those descriptions to pick the right skill.
+For most skills, you can also just describe what you want in plain language. Each of those skills carries a description with the phrases that call for it, and Claude reads those descriptions to pick the right skill.
+
+Five skills are the exception: `/bigtech:dr-advogado`, `/bigtech:dr-medico-perito`, `/bigtech:dr-medico-psiquiatra`, `/bigtech:dr-medico-trabalho`, and `/bigtech:learning-designer`. Since version 2.3.0, Claude does not trigger them on its own; they run only when you type the command yourself, for example `/bigtech:dr-advogado "summarize this lawsuit"`.
 
 The 15 skills come in four groups:
 
@@ -120,13 +122,13 @@ The operational tools take their options with two dashes (`--on`, `--off`, `--st
 
 ## Speaking in plain language, without a command
 
-You are not required to remember the commands. You can simply write what you want, for example:
+For most skills, you are not required to remember the commands. You can simply write what you want, for example:
 
 - "I want to assemble the team for this project." Claude picks `/bigtech:bigtech`.
 - "I am going to create a sign-up system." Claude picks `/bigtech:proj_software`.
 - "What is still left to do here?" Claude picks `/bigtech:tab_pendencias`.
 
-This works because every skill describes the requests it serves. For requests about assembling or managing the team, the [bigtech-reinforce](Hook-bigtech-reinforce) hook also reinforces the way to `/bigtech:bigtech`.
+This works because most skills show Claude a description of the requests they serve. The five exceptions named at the start of this page (the four medical-expert and legal shortcuts, and `/bigtech:learning-designer`) run only when you type the command. For requests about assembling or managing the team, the [bigtech-reinforce](Hook-bigtech-reinforce) hook also reinforces the way to `/bigtech:bigtech`.
 
 ## You are the one in charge
 
@@ -166,7 +168,9 @@ Esta página ensina a usar o plugin **bigtech** no dia a dia, com exemplos simpl
 
 Você não precisa decorar nada. O plugin tem **15 skills** (fluxos prontos), e você aciona uma digitando, dentro do Claude Code, uma barra, o prefixo `bigtech:` e o nome da skill. Por exemplo: `/bigtech:bigtech`. O prefixo é o nome do plugin; ele separa as skills do plugin de skills de mesmo nome que venham de outro lugar.
 
-Também dá para apenas descrever o que você quer em português. Cada skill traz uma descrição com as frases que pedem por ela, e o Claude lê essas descrições para escolher a skill certa.
+Para a maioria das skills, também dá para apenas descrever o que você quer em português. Cada uma delas traz uma descrição com as frases que pedem por ela, e o Claude lê essas descrições para escolher a skill certa.
+
+Cinco skills são a exceção: `/bigtech:dr-advogado`, `/bigtech:dr-medico-perito`, `/bigtech:dr-medico-psiquiatra`, `/bigtech:dr-medico-trabalho` e `/bigtech:learning-designer`. Desde a versão 2.3.0, o Claude não as aciona sozinho; elas só rodam quando você mesmo digita o comando, por exemplo `/bigtech:dr-advogado "resuma este processo"`.
 
 As 15 skills vêm em quatro grupos:
 
@@ -278,13 +282,13 @@ As ferramentas operacionais recebem as opções com dois traços (`--on`, `--off
 
 ## Falando em português, sem comando
 
-Você não é obrigado a lembrar dos comandos. Pode simplesmente escrever o que quer, por exemplo:
+Para a maioria das skills, você não é obrigado a lembrar dos comandos. Pode simplesmente escrever o que quer, por exemplo:
 
 - "Quero montar o time para este projeto." O Claude escolhe a `/bigtech:bigtech`.
 - "Vou criar um sistema de cadastro." O Claude escolhe a `/bigtech:proj_software`.
 - "O que ainda falta fazer aqui?" O Claude escolhe a `/bigtech:tab_pendencias`.
 
-Isso funciona porque cada skill descreve os pedidos que atende. Nos pedidos de montar ou gerenciar a equipe, o hook [bigtech-reinforce](Hook-bigtech-reinforce) também reforça o caminho até a `/bigtech:bigtech`.
+Isso funciona porque a maioria das skills mostra ao Claude uma descrição dos pedidos que atende. As cinco exceções citadas no começo desta página (os quatro atalhos de perícia médica e jurídico e a `/bigtech:learning-designer`) só rodam quando você digita o comando. Nos pedidos de montar ou gerenciar a equipe, o hook [bigtech-reinforce](Hook-bigtech-reinforce) também reforça o caminho até a `/bigtech:bigtech`.
 
 ## Quem manda é você
 

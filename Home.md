@@ -30,7 +30,7 @@ The plugin also carries its governance manuals in the `docs/house/` folder of th
 
 ## What changed from version 2.3.4 to 2.3.9
 
-These are small fix versions: only the last number of the version goes up. The number of agents, skills, and hooks, the moments when the hooks fire, the commands, and the phrases that call each skill stay the same. The versions between 2.1.0 and 2.3.4 are described in the [CHANGELOG](https://github.com/petrinhu/bigtech_plugin/blob/main/CHANGELOG.md).
+These are small fix versions: only the last number of the version goes up. The number of agents, skills, and hooks, the moments when the hooks fire, the commands, and the phrases that call the skills stay the same. The versions between 2.1.0 and 2.3.4 are described in the [CHANGELOG](https://github.com/petrinhu/bigtech_plugin/blob/main/CHANGELOG.md).
 
 - **Instructions in English (2.3.4 to 2.3.7):** the text that tells each agent how to work (its "body") moved to English. Since 2.3.6, the agents, the skills, and the manuals are all written in English inside the plugin. The agents and the skills still answer you in Brazilian Portuguese, and you can keep writing to them in Portuguese.
 - **The long-dash check (2.3.8):** an optional check, part of the tools of [/bigtech:tab_pendencias](Skill-tab_pendencias), runs before each commit (each saved point in the history of the project) and blocks the long dashes (the em dash and the en dash) in text made for readers, such as pages and README files. Each project can now add files to that rule in a `.no_mdash.json` file at its root. The check also comes inside the plugin, so it no longer depends on a file from outside it.
@@ -269,7 +269,7 @@ O plugin traz também os seus manuais de governança, na pasta `docs/house/` do 
 
 ## O que mudou da versão 2.3.4 à 2.3.9
 
-São versões pequenas de correção: só o último número da versão sobe. O número de agentes, de skills e de hooks, os momentos em que os hooks disparam, os comandos e as frases que acionam cada skill continuam iguais. As versões entre a 2.1.0 e a 2.3.4 estão descritas no [CHANGELOG](https://github.com/petrinhu/bigtech_plugin/blob/main/CHANGELOG.md).
+São versões pequenas de correção: só o último número da versão sobe. O número de agentes, de skills e de hooks, os momentos em que os hooks disparam, os comandos e as frases que acionam as skills continuam iguais. As versões entre a 2.1.0 e a 2.3.4 estão descritas no [CHANGELOG](https://github.com/petrinhu/bigtech_plugin/blob/main/CHANGELOG.md).
 
 - **Instruções em inglês (2.3.4 a 2.3.7):** o texto que diz a cada agente como trabalhar (o "corpo" dele) passou para inglês. Desde a 2.3.6, os agentes, as skills e os manuais estão todos escritos em inglês dentro do plugin. Os agentes e as skills continuam respondendo a você em português, e você pode seguir escrevendo para eles em português.
 - **A checagem do travessão (2.3.8):** uma checagem opcional, parte das ferramentas da [/bigtech:tab_pendencias](Skill-tab_pendencias), roda antes de cada commit (cada ponto salvo na história do projeto) e barra os travessões (o longo e o curto) em texto feito para leitores, como páginas e arquivos README. Agora cada projeto pode incluir mais arquivos nessa regra num arquivo `.no_mdash.json` na raiz. A checagem também passa a vir dentro do plugin, então não depende mais de um arquivo de fora dele.
