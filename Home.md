@@ -28,6 +28,15 @@ The plugin bundles three kinds of piece. Each one has its own term, explained in
 
 The plugin also carries its governance manuals in the `docs/house/` folder of the repository. They hold the rules of who decides what, the code standard, tests, deploy, and audits.
 
+## What changed in version 2.3.10
+
+A small fix version: only the last number of the version goes up. The number of agents, skills, and hooks, and the moments when the hooks fire, stay the same. The details are in the pages linked below.
+
+- **The ANPD deadline, narrowed:** the [compliance-legal](Agente-compliance-legal), [Cláudio (CLO)](Agente-claudio-clo), and [Narciso (CISO)](Agente-narciso-ciso) agents, and the release pipeline manual in `docs/house/`, now say that the 3 business days for telling the ANPD (the Brazilian data protection authority) about a security incident apply only when the incident may cause relevant risk or damage to the people the data belongs to, the data subjects (Resolution CD/ANPD 15/2024, articles 4 to 6). In that case, the data subjects are also told within the same 3 business days (article 9). This narrows the 2.3.9 note below.
+- **The watcher reads more session states:** the watcher of [/bigtech:eficacia](Skill-eficacia) has two new states: Executando, for a session that is running a command, and Desconhecida (unknown), for a busy session that has no conversation file and no recent status change. It also warns you when a date it reads is in the future, or when it cannot use its own records.
+- **Task table signals in English:** the signals of the [tab-pendencias-reminder](Hook-tab-pendencias-reminder) hook reach the assistant in English and state, as an order, the action it must take.
+- **TDD warnings in English for the assistant:** the warnings of the [tdd-guard](Hook-tdd-guard) and [tdd-runner](Hook-tdd-runner) hooks that do not block still show on your screen in Portuguese, and the copy the assistant gets now comes in English, with the same meaning. The technical detail the plugin writes in parentheses is in English on both.
+
 ## What changed from version 2.3.4 to 2.3.9
 
 These are small fix versions: only the last number of the version goes up. The number of agents, skills, and hooks, the moments when the hooks fire, the commands, and the phrases that call the skills stay the same. The versions between 2.1.0 and 2.3.4 are described in the [CHANGELOG](https://github.com/petrinhu/bigtech_plugin/blob/main/CHANGELOG.md).
@@ -267,6 +276,15 @@ O plugin junta três tipos de peça. Cada uma tem um termo próprio, explicado n
 - **9 hooks** (ganchos automáticos): pequenos programas que disparam sozinhos em certos momentos (por exemplo, ao iniciar uma sessão ou ao salvar um arquivo) para aplicar regras de qualidade.
 
 O plugin traz também os seus manuais de governança, na pasta `docs/house/` do repositório. Eles guardam as regras de quem decide o quê, o padrão de código, os testes, o deploy e as auditorias.
+
+## O que mudou na versão 2.3.10
+
+Uma versão pequena de correção: só o último número da versão sobe. O número de agentes, de skills e de hooks e os momentos em que os hooks disparam continuam iguais. O detalhe está nas páginas indicadas abaixo.
+
+- **O prazo da ANPD, delimitado:** os agentes [compliance-legal](Agente-compliance-legal), [Cláudio (CLO)](Agente-claudio-clo) e [Narciso (CISO)](Agente-narciso-ciso), e o manual do pipeline de lançamento, em `docs/house/`, passam a dizer que os 3 dias úteis para comunicar um incidente de segurança à ANPD (a autoridade brasileira de proteção de dados) valem só quando o incidente pode trazer risco ou dano relevante aos titulares, as pessoas a quem os dados pertencem (Resolução CD/ANPD 15/2024, arts. 4 a 6). Nesse caso, os titulares também são avisados no mesmo prazo de 3 dias úteis (art. 9). Isso delimita a nota da 2.3.9, mais abaixo.
+- **O vigia lê mais estados da sessão:** o vigia da [/bigtech:eficacia](Skill-eficacia) ganha dois estados novos: Executando, para a sessão que está rodando um comando, e Desconhecida, para a sessão ocupada que não tem o arquivo da conversa nem mudança recente de status. Ele também avisa você quando uma data que ele lê está no futuro, ou quando não consegue usar o próprio registro.
+- **Sinais da tabela em inglês:** os sinais do hook [tab-pendencias-reminder](Hook-tab-pendencias-reminder) chegam ao assistente em inglês e dizem, em forma de ordem, a ação que ele deve tomar.
+- **Avisos de TDD em inglês para o assistente:** os avisos dos hooks [tdd-guard](Hook-tdd-guard) e [tdd-runner](Hook-tdd-runner) que não bloqueiam continuam aparecendo na sua tela em português, e a cópia que o assistente recebe passa a vir em inglês, com o mesmo sentido. O detalhe técnico que o plugin escreve entre parênteses sai em inglês nos dois.
 
 ## O que mudou da versão 2.3.4 à 2.3.9
 

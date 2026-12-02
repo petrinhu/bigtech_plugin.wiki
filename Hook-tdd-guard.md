@@ -25,7 +25,7 @@ Sem disciplina, é comum escrever o código primeiro e os testes depois (ou nunc
 Quando o assistente tenta salvar um arquivo, o guarda pensa assim, em ordem:
 
 1. Se você desligou o controle de TDD na sessão (variável `TDD_GUARD=off`), ele libera sem verificar.
-2. Se o projeto **não** tem o arquivo de configuração `.claude/tdd-guard.json`, ele libera (fica inerte). Sem esse arquivo, o hook não atua em projeto nenhum. Se o arquivo existe mas está inválido, ele avisa que o guarda não está ativo, em vez de desligar calado.
+2. Se o projeto **não** tem o arquivo de configuração `.claude/tdd-guard.json`, ele libera (fica inerte). Sem esse arquivo, o hook não atua em projeto nenhum. Se o arquivo existe mas está inválido, ele avisa que o guarda não está ativo, em vez de desligar calado. Esse aviso, como todo aviso do guarda que libera a edição, sai em dois canais: você vê o texto em português na tela, e o assistente recebe o mesmo sentido. Desde a versão 2.3.10, a cópia do assistente vem em inglês, e o detalhe técnico que o plugin escreve entre parênteses, como o motivo de o arquivo ser inválido, sai em inglês nos dois canais; uma mensagem de erro do sistema operacional sai no idioma do sistema. A mensagem de bloqueio não muda: continua em português, e quem a lê é o assistente.
 3. Se o arquivo editado fica fora da pasta do projeto, ele não o avalia.
 4. Ele olha o tipo do arquivo. Se for um arquivo de **teste**, ou um arquivo que você isentou, libera sempre: escrever teste nunca é bloqueado.
 5. Se você avisou que está apenas reorganizando o código (variável `TDD_PHASE=refactor`), ele libera.

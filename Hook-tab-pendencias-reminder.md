@@ -18,20 +18,22 @@ Este hook tem **duas partes**, em dois arquivos com o mesmo nome, `tab_pendencia
 
 Esta parte mora dentro da própria skill `tab_pendencias`. Ela lê o estado do projeto e emite **sinais**, cada um no momento certo.
 
+Os sinais são para o assistente: o hook os põe no contexto dele, sem mandar mensagem para a sua tela. Desde a versão 2.3.10, o texto de cada sinal chega ao assistente em inglês e diz, em forma de ordem, a ação que ele deve tomar. O que outros programas leem fica igual, sem tradução: o nome de cada sinal (que começa com `TAB_`), os comandos e as opções (como `--create` e `--drain`), a palavra INBOX e o status "Pendente verificação".
+
 ### No início da sessão (SessionStart)
 
-- **Criar a tabela:** o projeto é um repositório git e ainda não tem `TODO.md` na raiz. O aviso sugere rodar `/bigtech:tab_pendencias --create`.
-- **Atualizar o status:** há tarefas pendentes ou em andamento, e a tabela não é tocada há pelo menos 5 commits ou 3 dias.
-- **Triar a INBOX:** a caixa de entrada da tabela tem itens que já dá para classificar, ou itens parados há tempo demais. O aviso sugere o `--drain`.
-- **Decisão sua envelhecida:** um item da INBOX que espera uma decisão sua ficou velho. O aviso pede que as opções sejam apresentadas a você.
-- **Verificação acumulada:** há 5 ou mais tarefas em "pendente de verificação", ou há pelo menos uma e a tabela não é tocada há 7 dias ou mais. É hora de conferir o CI do ramo (a verificação automática do repositório) e marcar como concluídas as tarefas que ficaram verdes.
-- **Recuperar uma entrada interrompida:** uma inclusão de tarefa ficou pela metade e precisa ser concluída antes da próxima.
+- **Criar a tabela:** o projeto é um repositório git e ainda não tem `TODO.md` na raiz. O aviso manda rodar `/bigtech:tab_pendencias --create`.
+- **Atualizar o status:** há tarefas pendentes ou em andamento, e a tabela não é tocada há pelo menos 5 commits ou 3 dias. O aviso manda rodar o `todo_sync.py`, uma ferramenta da skill que atualiza o status, gasta pouco e nunca reordena a tabela.
+- **Triar a INBOX:** a caixa de entrada da tabela tem itens que já dá para classificar, itens parados há tempo demais ou anotações de outra sessão na pasta `inbox/`. O aviso manda rodar o `--drain` no próximo ponto seguro, sem reordenar a tabela inteira só porque o tempo passou.
+- **Decisão sua envelhecida:** um item da INBOX que espera uma decisão sua ficou velho. O aviso manda apresentar a você de 2 a 3 opções, com os prós e os contras de cada uma, numa pergunta, e rodar de novo a inclusão da tarefa depois da sua decisão.
+- **Verificação acumulada:** há 5 ou mais tarefas em "pendente de verificação", ou há pelo menos uma e a tabela não é tocada há 7 dias ou mais. O aviso manda conferir o CI do ramo (a verificação automática do repositório) e marcar como concluídas as tarefas que ficaram verdes.
+- **Recuperar uma entrada interrompida:** uma inclusão de tarefa ficou pela metade. O aviso manda rodar a recuperação, que pode ser repetida sem estragar nada, antes de uma nova inclusão.
 
 Um "commit" é um ponto salvo na história do projeto pelo **git**, a ferramenta que registra a história das mudanças.
 
 ### A cada mensagem sua (UserPromptSubmit)
 
-- **Entradas de outra sessão:** outra sessão deixou anotações novas na pasta `inbox/` do projeto, e a conversa principal deve integrá-las. Um mesmo aviso não se repete na mesma sessão, a menos que o fato mude.
+- **Entradas de outra sessão:** outra sessão deixou anotações novas na pasta `inbox/` do projeto. O aviso manda integrá-las à tabela na conversa principal. Um mesmo aviso não se repete na mesma sessão, a menos que o fato mude.
 
 ### Como ajustar os limiares
 

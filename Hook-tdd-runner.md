@@ -47,7 +47,9 @@ O [SECURITY.md](https://github.com/petrinhu/bigtech_plugin/blob/main/SECURITY.md
 
 ## Ele nunca trava o seu trabalho
 
-O runner foi feito para **nunca interromper** o fluxo do Claude Code. Ele sempre termina sem erro, mesmo quando os testes falham (afinal, teste falhando é justamente o que o TDD espera no início). Se o comando de teste não puder rodar (por exemplo, o programa de teste não está instalado, ou demorou demais), ele apenas anota "não rodou" e segue, sem bloquear. Esse comportamento seguro se chama *fail-open* (veja o [Glossário](Glossario)).
+O runner foi feito para **nunca interromper** o fluxo do Claude Code. Ele sempre termina sem erro, mesmo quando os testes falham (afinal, teste falhando é justamente o que o TDD espera no início). Se o comando de teste não puder rodar (por exemplo, o programa de teste não está instalado, ou demorou demais), ele anota "não rodou", avisa e segue, sem bloquear. Esse comportamento seguro se chama *fail-open* (veja o [Glossário](Glossario)).
+
+Os avisos do runner (testes que não rodaram, configuração inválida ou erro interno) saem em dois canais: você vê o texto em português na tela, e o assistente recebe o mesmo sentido. Desde a versão 2.3.10, a cópia do assistente vem em inglês, e o detalhe técnico que o plugin escreve entre parênteses, como `timeout` quando o teste demorou demais, sai em inglês nos dois canais; uma mensagem de erro do sistema operacional sai no idioma do sistema.
 
 ## Presets prontos por tecnologia
 

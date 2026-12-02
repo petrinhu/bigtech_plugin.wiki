@@ -44,7 +44,7 @@ A forma antiga, sem `--` (por exemplo, `/bigtech:eficacia gerente`), continua ac
 
 **Eficácia = Disponibilidade × Produtividade**
 
-- **Disponibilidade:** a fração do tempo em que a sessão estava trabalhando, e não parada. O vigia mede.
+- **Disponibilidade:** a fração das passadas do vigia em que a sessão estava ocupada, executando um comando ou ociosa há pouco tempo. As passadas em parada ordenada ou em estado desconhecido ficam fora da conta, e a sessão ociosa além do limite conta como não disponível. O vigia mede.
 - **Produtividade:** as entregas aceitas divididas pelo gasto. O gasto vem do percentual de uso da sua conta, que só você vê; por isso a skill pergunta esse número a você.
 
 Um **token** é um pedaço de texto que o modelo lê ou escreve. É a unidade em que o uso da conta é contado.
@@ -54,14 +54,21 @@ Um **token** é um pedaço de texto que o modelo lê ou escreve. É a unidade em
 A cada passada, o vigia põe cada sessão num destes estados:
 
 - **Ocupada:** trabalhando normalmente.
-- **Esperando:** parada à espera de uma resposta sua. Depois de 10 minutos, vira um desvio.
-- **Travada:** a conversa da sessão não muda há mais de 15 minutos.
+- **Executando:** a sessão está rodando um comando. O Claude Code marca a sessão com o status `shell`, que o vigia lê como um comando em execução. Enquanto o comando roda, é normal a conversa não mudar, então o vigia não alarma; se ela ficar parada por mais de 60 minutos, a sessão vira Travada.
+- **Esperando:** parada à espera de uma resposta sua. Depois de mais de 10 minutos, vira um desvio.
+- **Ociosa:** parada, sem trabalho em andamento. Depois de mais de 10 minutos assim, vira um desvio.
+- **Desconhecida:** o Claude Code diz que a sessão está ocupada, mas ela não tem o arquivo da conversa, e o status dela não muda há mais de 15 minutos (ou não tem data). Um turno longo sem o arquivo da conversa não se distingue de um travamento, então o vigia não alarma. Se o status mudou nos últimos 15 minutos, a sessão conta como Ocupada.
+- **Travada:** a conversa da sessão não muda há mais de 15 minutos (ou há mais de 60, se a sessão está executando um comando).
 - **Morta:** uma sessão que você disse que deveria estar rodando e não está.
 - **Parada ordenada:** uma pausa que você mandou. Nunca conta como problema.
 
+Como o vigia mede o tempo: a hora do status é a última mudança de status que o Claude Code grava no arquivo da sessão (o campo `statusUpdatedAt`) ou, se ela faltar, a última vez em que o arquivo da sessão mudou. Esperando e Ociosa contam desde a hora do status. Travada conta desde a última vez em que a conversa mudou; numa sessão executando um comando sem o arquivo da conversa, conta desde a hora do status. Em Esperando, Ociosa e Executando, quando não há nenhuma data em que confiar, o vigia conta desde a primeira vez em que viu a sessão naquele status, e a contagem recomeça quando o status, ou a hora em que ele foi gravado, muda. Se ele não consegue usar o próprio registro dessa primeira vez (o arquivo de registro é um link simbólico, ou a gravação falhou), ele avisa o desvio `ESTADO` em vez de ficar calado.
+
+O vigia também confere o relógio. Se uma das datas que ele lê está mais de 60 segundos no futuro (sinal de relógio desajustado), ele descarta essa data, usa a outra fonte que houver e avisa o desvio `RELOGIO`. Esse desvio não é avisado para uma sessão em parada ordenada.
+
 Quando um problema aparece (um "desvio"), o vigia manda um aviso ao seu celular pelo KDE Connect (um aplicativo que liga o celular ao computador pela rede de casa) ou, sem celular pareado, uma notificação na área de trabalho. Enquanto o mesmo desvio continua, ele não é avisado de novo.
 
-Os limites de 10 e 15 minutos e a lista de sessões que devem estar rodando ficam num arquivo opcional de configuração, `~/.config/bigtech/eficacia.json`.
+Os limites e a lista de sessões que devem estar rodando (o campo `esperadas`) ficam num arquivo opcional de configuração, `~/.config/bigtech/eficacia.json`. Cada limite que o arquivo não define fica no valor padrão: 10 minutos de espera (`limiar_espera_min`), 15 minutos de sessão travada (`limiar_travada_min`), 10 minutos de ociosidade (`limiar_ociosa_min`) e 60 minutos de comando parado (`limiar_shell_min`). A folga de 60 segundos do relógio é fixa.
 
 ## "Vou dormir": a trava "líder dormindo"
 
