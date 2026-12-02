@@ -82,7 +82,7 @@ Quando você sai, a sessão não deve passar horas parada numa pergunta. Para is
 Enquanto a bandeira existir, três hooks (ganchos automáticos) do plugin mudam de comportamento em **todas as sessões** do seu usuário:
 
 - **Antes de uma pergunta:** a pergunta é negada e vai para uma fila, com as opções. A sessão leva a dúvida técnica a um líder C-level do assunto ou, se a decisão for só sua, troca de trabalho.
-- **Num pedido de permissão:** o pedido é negado e anotado na mesma fila, e a sessão troca de trabalho.
+- **Num pedido de permissão:** o pedido é negado, um resumo dele é anotado na mesma fila e a sessão troca de trabalho.
 - **No fim do turno:** quando a sessão tenta parar, o hook a manda seguir. Primeiro, ela pega um item do `TODO.md` que não dependa da sua resposta. Se não houver e a escolha for reversível (dá para desfazer), ela segue a opção recomendada num ramo separado, sem juntar ao principal, para você aprovar ou descartar depois. Se nada sobrar, ela para. O hook faz isso uma vez só: se a sessão tentar parar de novo, ele deixa, para não prendê-la num laço.
 
 Sem a bandeira, os três ficam em silêncio e tudo funciona como sempre.
@@ -106,7 +106,12 @@ Se a bandeira era a automática, o próprio vigia faz esse arquivamento quando v
 ## Segurança e o que fica na máquina
 
 - O vigia não usa modelo de IA nem internet. Ele lê os arquivos de sessão do Claude Code e a hora em que cada conversa mudou pela última vez. No `--status`, ele lê as conversas das últimas 24 horas só para contar tokens e o histórico do `git` só para contar commits.
-- O estado fica numa pasta do seu usuário, `~/.local/state/bigtech-eficacia/`, que só o seu usuário pode abrir. A fila guarda o texto das perguntas e o comando inteiro dos pedidos de permissão barrados: trate-a como privada.
+- O estado fica numa pasta do seu usuário, `~/.local/state/bigtech-eficacia/`, que só o seu usuário pode abrir. O arquivo da fila também fica restrito ao seu usuário; se ele não pode ficar assim (é um link simbólico ou a troca de permissão falha), a entrada não é gravada.
+- A fila guarda o texto das perguntas como ele veio. De cada pedido de permissão barrado, ela guarda só um resumo, nunca o texto dos argumentos de um comando:
+  - num comando, o programa, o subcomando quando ele tem só letras minúsculas e hífens (até 20 caracteres), quantos argumentos sobram e a marca "composto" quando o comando junta vários (com `&&`, `||`, `;`, `|`, crase, `$(` ou quebra de linha). As variáveis definidas no começo (`NOME=valor`) ficam de fora; se o comando começa por `sudo`, `env`, `nohup`, `time`, `command`, `exec` ou `nice`, esse nome entra, sem as opções dele; e um nome de programa fora do padrão simples, ou com cara de chave secreta, vira `?`. Por exemplo, `git push origin main` vira `Bash: git push (+2 args)`;
+  - numa ferramenta que recebe um caminho de arquivo, esse caminho, com até 200 caracteres;
+  - nas outras ferramentas, só os nomes dos campos do pedido.
+- O comando inteiro fica na conversa da sessão que o cabeçalho da entrada indica. Mesmo assim, trate a fila como privada: as perguntas ficam inteiras, e um caminho de arquivo, ou um nome de programa ou subcomando que seja ele mesmo um segredo, ainda pode aparecer nela.
 - Só o aviso ao celular sai da máquina: ele leva o nome da sessão e vai ao celular que você pareou pelo KDE Connect.
 - Antes de gravar ou mostrar qualquer texto, a skill tira dele os caracteres de controle, para um texto malicioso não bagunçar o seu terminal.
 - O timer só é instalado com o seu sim e continua instalado mesmo se você desinstalar o plugin. Antes de desinstalar, peça à skill para removê-lo (o comando é `vigia.sh remover`).

@@ -27,6 +27,7 @@ Depois de um arquivo ser salvo, o runner faz o seguinte:
 1. Descobre a raiz do projeto (a pasta principal).
 2. Confere se o arquivo editado está **dentro da pasta da sessão atual**. Editar um arquivo de um projeto vizinho não dispara o comando de teste da sua sessão.
 3. Olha o tipo do arquivo. Se não for de produção nem de teste, não faz nada (nada relevante mudou).
+   <!-- TOFU-2310 -->
 4. Roda o comando de teste do projeto. Se houver um comando rápido configurado (um subconjunto dos testes), ele usa esse, para ser mais ágil.
 5. Grava o resultado num arquivo de estado: se passou ou falhou, quantos testes passaram, e as últimas linhas da saída.
 

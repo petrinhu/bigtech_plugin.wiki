@@ -2,7 +2,7 @@
 
 *English below · Português abaixo*
 
-> **Current version: 2.3.9.** The release notes are in the [CHANGELOG](https://github.com/petrinhu/bigtech_plugin/blob/main/CHANGELOG.md). The plugin lives only on GitHub: [github.com/petrinhu/bigtech_plugin](https://github.com/petrinhu/bigtech_plugin). The project **porte** (size band) is `early | scale | bigtech`, with `early` as the floor; the word "solo" is an old alias that becomes `early`.
+> **Current version: 2.3.10.** The release notes are in the [CHANGELOG](https://github.com/petrinhu/bigtech_plugin/blob/main/CHANGELOG.md). The plugin lives only on GitHub: [github.com/petrinhu/bigtech_plugin](https://github.com/petrinhu/bigtech_plugin). The project **porte** (size band) is `early | scale | bigtech`, with `early` as the floor; the word "solo" is an old alias that becomes `early`.
 
 Welcome to the wiki of **bigtech**, a plugin for Claude Code. This page is the entry point. If you have never used Claude Code, start with the section "What this is, in plain words" and follow the links in the index.
 
@@ -34,8 +34,10 @@ A small fix version: only the last number of the version goes up. The number of 
 
 - **The ANPD deadline, narrowed:** the [compliance-legal](Agente-compliance-legal), [Cláudio (CLO)](Agente-claudio-clo), and [Narciso (CISO)](Agente-narciso-ciso) agents, and the release pipeline manual in `docs/house/`, now say that the 3 business days for telling the ANPD (the Brazilian data protection authority) about a security incident apply only when the incident may cause relevant risk or damage to the people the data belongs to, the data subjects (Resolution CD/ANPD 15/2024, articles 4 to 6). In that case, the data subjects are also told within the same 3 business days (article 9). This narrows the 2.3.9 note below.
 - **The watcher reads more session states:** the watcher of [/bigtech:eficacia](Skill-eficacia) has two new states: Executando, for a session that is running a command, and Desconhecida (unknown), for a busy session that has no conversation file and no recent status change. It also warns you when a date it reads is in the future, or when it cannot use its own records.
+- **A queue with less in it:** while you are away, the queue of [/bigtech:eficacia](Skill-eficacia) keeps only a summary of each blocked command (the program, a simple subcommand, how many arguments follow, and whether it chains several commands), never the text of its arguments. The full command stays in the session's conversation.
 - **Task table signals in English:** the signals of the [tab-pendencias-reminder](Hook-tab-pendencias-reminder) hook reach the assistant in English and state, as an order, the action it must take.
 - **TDD warnings in English for the assistant:** the warnings of the [tdd-guard](Hook-tdd-guard) and [tdd-runner](Hook-tdd-runner) hooks that do not block still show on your screen in Portuguese, and the copy the assistant gets now comes in English, with the same meaning. The technical detail the plugin writes in parentheses is in English on both.
+- **The long-dash check says what it left out:** when the check scans no file in a commit, it now lists the files it left out and the reason for each, up to 20 lines and then a count of the rest (+N). It shows only names and reasons, never the content of the files, and its result and its count line do not change. The check is part of the tools of [/bigtech:tab_pendencias](Skill-tab_pendencias).
 
 ## What changed from version 2.3.4 to 2.3.9
 
@@ -251,7 +253,7 @@ The agents come in two categories. The **C-level leadership** (12) decides and c
 
 *English above · Português abaixo*
 
-> **Versão atual: 2.3.9.** As notas da versão estão no [CHANGELOG](https://github.com/petrinhu/bigtech_plugin/blob/main/CHANGELOG.md). O plugin mora só no GitHub: [github.com/petrinhu/bigtech_plugin](https://github.com/petrinhu/bigtech_plugin). O **porte** do projeto é `early | scale | bigtech`, com piso `early`; a palavra "solo" é um apelido antigo que vira `early`.
+> **Versão atual: 2.3.10.** As notas da versão estão no [CHANGELOG](https://github.com/petrinhu/bigtech_plugin/blob/main/CHANGELOG.md). O plugin mora só no GitHub: [github.com/petrinhu/bigtech_plugin](https://github.com/petrinhu/bigtech_plugin). O **porte** do projeto é `early | scale | bigtech`, com piso `early`; a palavra "solo" é um apelido antigo que vira `early`.
 
 Bem-vindo à wiki do **bigtech**, um plugin para o Claude Code. Esta página é a porta de entrada. Se você nunca usou o Claude Code, comece pela seção "O que é isto, em palavras simples" e siga pelos links do índice.
 
@@ -283,8 +285,10 @@ Uma versão pequena de correção: só o último número da versão sobe. O núm
 
 - **O prazo da ANPD, delimitado:** os agentes [compliance-legal](Agente-compliance-legal), [Cláudio (CLO)](Agente-claudio-clo) e [Narciso (CISO)](Agente-narciso-ciso), e o manual do pipeline de lançamento, em `docs/house/`, passam a dizer que os 3 dias úteis para comunicar um incidente de segurança à ANPD (a autoridade brasileira de proteção de dados) valem só quando o incidente pode trazer risco ou dano relevante aos titulares, as pessoas a quem os dados pertencem (Resolução CD/ANPD 15/2024, arts. 4 a 6). Nesse caso, os titulares também são avisados no mesmo prazo de 3 dias úteis (art. 9). Isso delimita a nota da 2.3.9, mais abaixo.
 - **O vigia lê mais estados da sessão:** o vigia da [/bigtech:eficacia](Skill-eficacia) ganha dois estados novos: Executando, para a sessão que está rodando um comando, e Desconhecida, para a sessão ocupada que não tem o arquivo da conversa nem mudança recente de status. Ele também avisa você quando uma data que ele lê está no futuro, ou quando não consegue usar o próprio registro.
+- **Uma fila com menos dados:** enquanto você está fora, a fila da [/bigtech:eficacia](Skill-eficacia) guarda só um resumo de cada comando barrado (o programa, um subcomando simples, quantos argumentos vêm depois e se ele junta vários comandos), nunca o texto dos argumentos. O comando inteiro fica na conversa da sessão.
 - **Sinais da tabela em inglês:** os sinais do hook [tab-pendencias-reminder](Hook-tab-pendencias-reminder) chegam ao assistente em inglês e dizem, em forma de ordem, a ação que ele deve tomar.
 - **Avisos de TDD em inglês para o assistente:** os avisos dos hooks [tdd-guard](Hook-tdd-guard) e [tdd-runner](Hook-tdd-runner) que não bloqueiam continuam aparecendo na sua tela em português, e a cópia que o assistente recebe passa a vir em inglês, com o mesmo sentido. O detalhe técnico que o plugin escreve entre parênteses sai em inglês nos dois.
+- **A checagem do travessão diz o que deixou de fora:** quando a checagem não examina nenhum arquivo do commit, ela passa a listar os arquivos que deixou de fora e o motivo de cada um, até 20 linhas e depois a contagem do resto (+N). Ela mostra só os nomes e os motivos, nunca o conteúdo dos arquivos, e o resultado dela e a linha de contagem não mudam. A checagem faz parte das ferramentas da [/bigtech:tab_pendencias](Skill-tab_pendencias).
 
 ## O que mudou da versão 2.3.4 à 2.3.9
 
