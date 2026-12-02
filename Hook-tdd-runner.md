@@ -42,6 +42,8 @@ Depois de um arquivo ser salvo, o runner faz o seguinte:
 
 O resultado fica guardado em uma pasta de estado dentro da sua própria configuração do Claude Code, separada por projeto.
 
+Desde a versão 2.3.13, duas execuções ao mesmo tempo no mesmo projeto (por exemplo, com duas sessões abertas nele) não dividem mais um arquivo temporário ao gravar o resultado, então o resultado gravado sai sempre inteiro: o da execução que terminou por último. No Windows, duas mudanças nas aprovações ao mesmo tempo (como aprovar e revogar) passam a esperar uma pela outra, como já acontecia no Linux e no macOS, e uma revogação não volta mais atrás; se a outra mudança não termina em 10 segundos, a nova dá erro e não grava nada. Também no Windows, quando outro programa está com o arquivo do resultado ou o das aprovações aberto naquele instante, a gravação tenta de novo algumas vezes, por pouco tempo, em vez de falhar logo.
+
 ## Opt-in: ele só atua se você quiser
 
 Assim como o guard, este hook é **opt-in** (adesão voluntária). Ele só roda em projetos que têm o arquivo `.claude/tdd-guard.json` na raiz, que diz qual é o comando de teste. Sem esse arquivo, o runner fica inerte e nenhum projeto é afetado.
