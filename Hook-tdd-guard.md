@@ -43,6 +43,8 @@ Quando o guarda bloqueia, a mensagem diz ao assistente para escrever primeiro um
 
 Este hook é **opt-in** (adesão voluntária). Ele só funciona em projetos que têm o arquivo de configuração `.claude/tdd-guard.json` na raiz. Sem esse arquivo, ele fica completamente parado e nenhum projeto é afetado. Você ativa criando esse arquivo, que diz qual é o comando de teste do projeto, e aprovando a configuração uma vez, num terminal (veja o [passo 4 da página do tdd-runner](Hook-tdd-runner#como-ele-funciona-em-palavras-simples)).
 
+Desde a versão 2.3.11, as skills [/bigtech:proj_software](Skill-proj_software) e [/bigtech:proj_jogo](Skill-proj_jogo) criam esse arquivo quando o projeto já tem código de produto, nunca numa pasta vazia. O arquivo traz o preset da linguagem detectada, um comando de teste explícito e a lista do que o guarda deixa de fora naquele tipo de projeto, e um arquivo que já existe nunca é sobrescrito. Criar o arquivo não liga o guarda: a skill não aprova a configuração por você, e sim mostra a linha exata para você rodar no seu terminal. Até você aprovar, o guarda fica inerte.
+
 ## Válvulas de escape (controles seus)
 
 - **Desligar na sessão atual:** no terminal, antes de abrir o Claude Code, defina `TDD_GUARD=off`. O hook fica inerte até o fim da sessão.

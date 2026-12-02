@@ -46,6 +46,8 @@ O resultado fica guardado em uma pasta de estado dentro da sua própria configur
 
 Assim como o guard, este hook é **opt-in** (adesão voluntária). Ele só roda em projetos que têm o arquivo `.claude/tdd-guard.json` na raiz, que diz qual é o comando de teste. Sem esse arquivo, o runner fica inerte e nenhum projeto é afetado.
 
+Desde a versão 2.3.11, as skills [/bigtech:proj_software](Skill-proj_software) e [/bigtech:proj_jogo](Skill-proj_jogo) criam esse arquivo quando o projeto já tem código de produto, sem sobrescrever um arquivo que já existe (veja a página do [tdd-guard](Hook-tdd-guard)). Mesmo assim, o runner só roda o comando depois da sua aprovação (veja o [passo 4](#como-ele-funciona-em-palavras-simples)).
+
 ## Atenção: ele roda o comando que o projeto declara
 
 O comando de teste vem do arquivo `.claude/tdd-guard.json` do próprio projeto, e o runner o executa como um comando de shell. Isso tem a mesma confiança de rodar `make test` ou `npm test` no repositório. O runner só roda esse comando depois que você aprova a configuração do projeto, uma vez (veja o [passo 4](#como-ele-funciona-em-palavras-simples)). Por isso:
@@ -64,6 +66,8 @@ Os avisos do runner (testes que não rodaram, configuração inválida ou erro i
 ## Presets prontos por tecnologia
 
 Para facilitar, o TDD vem com **presets** (configurações prontas), de modo que você não precisa escrever o comando de teste na mão. Há presets para Python (pytest), PHP (PHPUnit), Node (Vitest e Jest), Go, C++ (CTest) e .NET. Você escolhe o preset no arquivo de configuração e o comando certo já vem definido. Se quiser, pode sobrescrever com um comando próprio.
+
+**C e C++:** o preset de CTest só roda os testes, sem compilar; sem uma compilação antes, os testes passariam sempre e o guard bloquearia todo código novo. Por isso, desde a versão 2.3.11, o comando de teste que as skills escrevem para C e C++ compila o projeto antes de rodar os testes. A compilação passa pela fila `pesado` de trabalho pesado, que vem da sua própria configuração do Claude Code, não do plugin (veja [Trabalho pesado, um de cada vez](Skill-proj_software#trabalho-pesado-um-de-cada-vez)), e acontece só numa pasta privada do seu usuário. Antes de compilar, o comando confere que as pastas dele são pastas de verdade (não links simbólicos), são suas e não podem ser alteradas por outros usuários; assim, outro usuário do mesmo computador não consegue plantar ali um arquivo de build que rode código em seu nome. Sem a fila, com a fila ocupada, quando a compilação passa do tempo máximo da fila ou quando a conferência de uma pasta falha, o comando não compila nem roda teste e sai com o código 126: o runner anota que os testes não rodaram, e o guard libera a edição com aviso (*fail-open*).
 
 ## Funciona em par com o tdd-guard
 

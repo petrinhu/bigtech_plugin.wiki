@@ -203,7 +203,7 @@ Lei Geral de Proteção de Dados (General Data Protection Law), the Brazilian la
 ## Dependencies and compatibility
 
 ### Recommended dependency
-A plugin that bigtech needs to work at full strength. There are three: `superpowers` (brainstorming, the written plan, and the test-first cycle), `playwright` (browser control), and `frontend-design` (the up-to-date interface design skill). Without them, bigtech is heavily compromised. The full bundle installs all three, and the session-start hook warns you about any that is missing.
+A plugin that bigtech needs to work at full strength. There are three: `superpowers` (brainstorming, the written plan, and the test-first cycle), `playwright` (browser control), and `frontend-design` (the up-to-date interface design skill). They are not required: without them, bigtech works, but with fewer features. The full bundle installs all three, and the session-start hook warns you about any that is missing.
 
 ### caveman
 Another Claude Code plugin that may conflict with bigtech. caveman compresses and shortens communication, which can interfere with bigtech's mode reinforcement and routing. The session-start hook warns you when both are active; whether to keep both is your decision. See [Installation](Instalacao).
@@ -422,7 +422,7 @@ Lei Geral de Proteção de Dados, a lei brasileira que regula como dados pessoai
 ## Dependências e compatibilidade
 
 ### Dependência recomendada
-Um plugin de que o bigtech precisa para funcionar com força total. São três: o `superpowers` (brainstorming, plano escrito e ciclo de testes antes do código), o `playwright` (controle do navegador) e o `frontend-design` (a versão atualizada da skill de design de interface). Sem elas, o bigtech fica muito comprometido. O pacote completo instala as três, e o hook de início de sessão avisa de qualquer uma que falte.
+Um plugin de que o bigtech precisa para funcionar com força total. São três: o `superpowers` (brainstorming, plano escrito e ciclo de testes antes do código), o `playwright` (controle do navegador) e o `frontend-design` (a versão atualizada da skill de design de interface). Elas não são obrigatórias: sem elas, o bigtech funciona, mas com menos recursos. O pacote completo instala as três, e o hook de início de sessão avisa de qualquer uma que falte.
 
 ### caveman
 Outro plugin do Claude Code que pode conflitar com o bigtech. O caveman comprime e encurta a comunicação, o que pode atrapalhar o reforço de modo e o roteamento do bigtech. O hook de início de sessão avisa quando os dois estão ativos; manter os dois é decisão sua. Veja a [Instalação](Instalacao).

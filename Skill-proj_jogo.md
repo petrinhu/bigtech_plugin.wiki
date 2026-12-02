@@ -61,6 +61,14 @@ Quando o jogo tem história, a skill separa dois especialistas: o [Designer de N
 
 Como na skill de software, a segurança entra cedo e na medida do tamanho: um protótipo offline quase não precisa; um jogo com contas, compras dentro do jogo ou multijogador precisa de cuidado contra trapaça e fraude desde o desenho.
 
+## O guarda de TDD
+
+Como a [/bigtech:proj_software](Skill-proj_software), desde a versão 2.3.11 a skill arma o [guarda de TDD](Hook-tdd-guard) quando o projeto já tem código de produto, nunca numa pasta vazia. Ela cria o arquivo de configuração do guarda com o preset da linguagem detectada, um comando de teste explícito e a lista do que o guarda deixa de fora naquele tipo de projeto, sem sobrescrever um arquivo que já existe. Se a linguagem não tem preset, ela pergunta se você escreve o comando de teste à mão (a opção recomendada) ou deixa o projeto sem o guarda. A aprovação da configuração é sua: a skill mostra a linha exata para você rodar no seu terminal, e até lá o guarda fica inativo. Aqui também, o TDD vale só para a lógica do produto (regras do domínio, endpoints e correção de bugs), em ciclos curtos de red, green, refactor. O passo a passo está na página da [/bigtech:proj_software](Skill-proj_software).
+
+## Trabalho pesado, um de cada vez
+
+A compilação da engine, a suíte de testes, o teste que abre janela e o container seguem a mesma regra da [/bigtech:proj_software](Skill-proj_software#trabalho-pesado-um-de-cada-vez): onde existe a fila `pesado`, que vem da sua própria configuração do Claude Code e não do plugin, todo trabalho pesado passa por ela, um por vez no computador. Sem a fila, cada trabalho só ganha um tempo máximo e a menor prioridade, e nada põe em fila os trabalhos pesados de agentes e sessões diferentes.
+
 ## Relação com as outras skills
 
 - A [/bigtech:bigtech](Skill-bigtech) monta a equipe de liderança e manda os projetos de jogo para esta skill.

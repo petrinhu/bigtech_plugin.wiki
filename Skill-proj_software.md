@@ -67,6 +67,25 @@ Um cuidado especial: a skill aplica segurança em **todas as fases**, não só n
 
 O código de comportamento segue o TDD: primeiro um teste que falha, depois o código que o faz passar (veja o [Glossário](Glossario)). A exceção precisa ser declarada, como num protótipo que será jogado fora. A cobertura de testes é consequência desse hábito, não uma meta numérica.
 
+### O guarda de TDD, armado pela skill
+
+Desde a versão 2.3.11, a skill arma o [guarda de TDD](Hook-tdd-guard) quando o projeto já tem código de produto: por exemplo, no fim da montagem inicial, depois que existem o primeiro código de produção e o teste dele. Nunca numa pasta vazia.
+
+1. Ela cria o arquivo `.claude/tdd-guard.json` com o preset da linguagem detectada, um comando de teste explícito e a lista do que o guarda deixa de fora naquele tipo de projeto: interface declarativa, adaptadores que só repassam chamadas ao sistema operacional, protótipos descartáveis, scripts avulsos, configuração e build, e assets. Um arquivo que já existe nunca é sobrescrito.
+2. Se a linguagem ainda não foi detectada porque o projeto não tem código de produto, ela tenta de novo mais tarde, sem perguntar. Se o projeto já tem código de produto e a linguagem não tem preset, ela pergunta se você escreve o comando de teste à mão (a opção recomendada) ou deixa o projeto sem o guarda. Ela não inventa um preset.
+3. Ela não aprova a configuração por você: mostra a linha exata para você rodar no seu próprio terminal. Até a sua aprovação, o guarda fica inativo (veja o [passo 4 da página do tdd-runner](Hook-tdd-runner#como-ele-funciona-em-palavras-simples)).
+4. O arquivo entra no primeiro commit do projeto.
+
+Aqui, TDD quer dizer comportamento primeiro, em ciclos curtos de red, green, refactor, só para a lógica do produto: regras do domínio, endpoints e correção de bugs. Os caminhos deixados de fora ficam escritos no arquivo; para ampliar essa lista, o motivo vai escrito junto. Em C e C++, o comando de teste compila numa pasta privada e passa pela fila de trabalho pesado; veja os [presets do tdd-runner](Hook-tdd-runner#presets-prontos-por-tecnologia).
+
+## Trabalho pesado, um de cada vez
+
+Compilação, suíte de testes, teste no navegador e container são **trabalho pesado**: disputam o processador e a memória do computador. Desde a versão 2.3.11, onde existe a fila `pesado`, todo trabalho pesado passa por ela, um por vez no computador, na ordem de chegada, para todos os projetos e sessões. A fila não vem com o plugin: ela vem da sua própria configuração do Claude Code. Ela já deixa núcleos do processador livres para o sistema e aplica o teto de memória e de processos e a menor prioridade, então nada é somado por cima. A exceção é a publicação de uma versão: ela roda fora da fila, com prioridade normal, para não esperar atrás dos trabalhos que chegaram antes.
+
+Sem a fila, nada põe em fila os trabalhos pesados de agentes e sessões diferentes. O que sobra é limitar cada trabalho, com um tempo máximo (`timeout`) e a menor prioridade (`nice`). Cada agente roda os próprios trabalhos pesados um depois do outro, e quem orquestra dá trabalho pesado a um agente por vez.
+
+Nos dois casos, a publicação de uma versão vem primeiro; a espera é sem laço (o agente espera o fim do trabalho, sem perguntar a cada instante se acabou); o teste sem janela roda no próprio computador, dentro desses limites; e o teste que abre janela roda isolado, sem mexer na sua tela, no teclado ou no foco. A skill passa essa regra na ordem de serviço de quem roda trabalho pesado.
+
 ## Exemplo simples, passo a passo
 
 Você digita:

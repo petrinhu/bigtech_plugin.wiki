@@ -2,7 +2,7 @@
 
 *English below · Português abaixo*
 
-This page teaches you how to install the **bigtech** plugin (version 2.3.10) into Claude Code, step by step, without assuming prior knowledge. If a term does not make sense, check the [Glossary](Glossario).
+This page teaches you how to install the **bigtech** plugin (version 2.3.11) into Claude Code, step by step, without assuming prior knowledge. If a term does not make sense, check the [Glossary](Glossario).
 
 ## Before you start
 
@@ -75,9 +75,9 @@ Whichever option you choose, the goal is the same: `python3 --version` must prin
 
 ## Step 1: install the full bundle
 
-The plugin lives on GitHub: [github.com/petrinhu/bigtech_plugin](https://github.com/petrinhu/bigtech_plugin). It comes in two forms: the full bundle, `bigtech-completo`, which brings bigtech plus the recommended plugins, and the core alone, `bigtech`. Read the warning below before you choose.
+The plugin lives on GitHub: [github.com/petrinhu/bigtech_plugin](https://github.com/petrinhu/bigtech_plugin). It comes in two forms: the full bundle, `bigtech-completo`, which brings bigtech plus the recommended plugins, and the core alone, `bigtech`. Read the note below before you choose.
 
-**Warning: without the recommended dependencies, bigtech is heavily compromised.** Install the full bundle, `bigtech-completo`, which brings everything at once. If you decline the dependencies, know what stops working:
+**The recommended dependencies are not required:** bigtech works without them, but with fewer features. To get them all, install the full bundle, `bigtech-completo`, which brings everything at once. If you decline the dependencies, know what stops working:
 
 - **Without `superpowers`:** `/bigtech:proj_software` and `visual-design-director`, when they run in the main conversation (not inside an agent), lose the brainstorming (a conversation to settle an unclear request), the written plan, and the test-first cycle (TDD). Engineering agents keep working, just without that reference.
 - **Without `playwright`:** the session cannot control a browser (open a page, click, take a screenshot). `accessibility-specialist` loses browser checks. `playwright` downloads the `@playwright/mcp` package from the internet every time its server starts.
@@ -107,7 +107,7 @@ The bundle does not bring PubMed. The three medical agents use the PubMed connec
 claude plugin install bigtech@petrinhu
 ```
 
-You still need the second line above (the `petrinhu` marketplace) before this command. With the core alone, you lose what the warning above describes, and bigtech reminds you of the missing dependencies at the start of each session.
+You still need the second line above (the `petrinhu` marketplace) before this command. With the core alone, you lose what the note above describes, and bigtech reminds you of the missing dependencies at the start of each session.
 
 ### Limits you should know
 
@@ -274,7 +274,7 @@ Next step: learn the day-to-day [Usage](Uso). Back to the [Home](Home).
 
 *English above · Português abaixo*
 
-Esta página ensina a instalar o plugin **bigtech** (versão 2.3.10) no Claude Code, passo a passo, sem assumir conhecimento prévio. Se um termo não fizer sentido, consulte o [Glossário](Glossario).
+Esta página ensina a instalar o plugin **bigtech** (versão 2.3.11) no Claude Code, passo a passo, sem assumir conhecimento prévio. Se um termo não fizer sentido, consulte o [Glossário](Glossario).
 
 ## Antes de começar
 
@@ -349,7 +349,7 @@ Qualquer que seja a opção, o objetivo é o mesmo: `python3 --version` precisa 
 
 O plugin mora no GitHub: [github.com/petrinhu/bigtech_plugin](https://github.com/petrinhu/bigtech_plugin). Ele vem de duas formas: o pacote completo, `bigtech-completo`, que traz o bigtech mais os plugins recomendados, e o núcleo sozinho, `bigtech`. Leia o aviso abaixo antes de escolher.
 
-**Aviso: sem as dependências recomendadas o bigtech fica muito comprometido.** Instale o pacote completo, `bigtech-completo`, que traz tudo de uma vez. Se você recusar as dependências, saiba o que deixa de funcionar:
+**As dependências recomendadas não são obrigatórias:** o bigtech funciona sem elas, mas com menos recursos. Para ter todas, instale o pacote completo, `bigtech-completo`, que traz tudo de uma vez. Se você recusar as dependências, saiba o que deixa de funcionar:
 
 - **Sem `superpowers`:** o `/bigtech:proj_software` e o `visual-design-director`, quando rodam na conversa principal (não num agent), perdem o brainstorming (a conversa para fechar um pedido ambíguo), o plano escrito e o ciclo de testes antes do código (TDD). Os agents de engenharia continuam funcionando, só sem essa referência.
 - **Sem `playwright`:** a sessão não controla o navegador (abrir página, clicar, tirar captura de tela). O `accessibility-specialist` perde a verificação no navegador. O `playwright` baixa o pacote `@playwright/mcp` da internet toda vez que o servidor dele inicia.

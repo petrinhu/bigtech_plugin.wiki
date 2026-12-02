@@ -12,9 +12,9 @@ O `bigtech-session-init` **prepara a sessão** logo quando você abre o Claude C
 
 1. **Carrega o caminho dos manuais** (docs-bootstrap). Ele descobre onde estão os manuais de governança do plugin (a pasta `docs/house/`) e os princípios (a pasta `docs/principles/`), e injeta esses caminhos no contexto, junto com a regra de "leia o manual antes de decidir". Assim o assistente sabe onde encontrar as regras. Ele lembra também que as suas instruções (o seu CLAUDE.md e as regras que ele cita) valem mais que os manuais do plugin, quando os dois divergem.
 2. **Avisa sobre um possível conflito.** Ele verifica se o plugin `caveman` está ativo. Se estiver, avisa que ele pode interferir no reforço de modo do bigtech. Manter ou desativar o `caveman` é decisão sua.
-3. **Avisa das dependências recomendadas que faltam.** Ele confere se o `playwright`, o `superpowers` e o `frontend-design` estão ativos. Se faltar algum, ele acrescenta ao contexto da sessão um aviso forte, que nomeia só os que faltam. Por exemplo:
+3. **Avisa das dependências recomendadas que faltam.** Ele confere se o `playwright`, o `superpowers` e o `frontend-design` estão ativos. Se faltar algum, ele acrescenta ao contexto da sessão um aviso, que nomeia só os que faltam. Desde a versão 2.3.11, o aviso é mais brando: diz que essas dependências são recomendadas, não obrigatórias, que o bigtech funciona sem elas, com menos recursos, e que o pacote `bigtech-completo` traz todas. Por exemplo (o texto original é em inglês):
 
-   > Falta playwright. Sem as dependências recomendadas o bigtech fica muito comprometido. Instale o pacote bigtech-completo.
+   > Falta playwright. As dependências recomendadas não são obrigatórias: o bigtech funciona sem elas, mas com menos recursos. Para ter todas, instale o pacote bigtech-completo.
 
    Quando nada falta, ele não diz nada sobre dependências. O aviso se repete em toda sessão enquanto faltar alguma.
 
@@ -35,7 +35,7 @@ Ele dispara no evento **SessionStart**, ou seja, no **início de cada sessão** 
 
 ## Por que ele existe
 
-O plugin tem manuais de governança (regras de quem decide o que, padrões de código, testes e deploy). Para o assistente segui-los, ele precisa saber onde eles estão **antes** de começar a trabalhar. Esse hook resolve isso de forma automática, no início da sessão. Sem ele, os manuais não entrariam em contexto e o plugin não operaria no modo correto. E, como o plugin fica muito comprometido sem as dependências recomendadas, ele também é quem avisa você disso a cada sessão.
+O plugin tem manuais de governança (regras de quem decide o que, padrões de código, testes e deploy). Para o assistente segui-los, ele precisa saber onde eles estão **antes** de começar a trabalhar. Esse hook resolve isso de forma automática, no início da sessão. Sem ele, os manuais não entrariam em contexto e o plugin não operaria no modo correto. E, como o plugin funciona com menos recursos sem as dependências recomendadas, ele também é quem avisa você disso a cada sessão.
 
 ## O que é o docs-bootstrap
 

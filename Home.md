@@ -2,7 +2,7 @@
 
 *English below · Português abaixo*
 
-> **Current version: 2.3.10.** The release notes are in the [CHANGELOG](https://github.com/petrinhu/bigtech_plugin/blob/main/CHANGELOG.md). The plugin lives only on GitHub: [github.com/petrinhu/bigtech_plugin](https://github.com/petrinhu/bigtech_plugin). The project **porte** (size band) is `early | scale | bigtech`, with `early` as the floor; the word "solo" is an old alias that becomes `early`.
+> **Current version: 2.3.11.** The release notes are in the [CHANGELOG](https://github.com/petrinhu/bigtech_plugin/blob/main/CHANGELOG.md). The plugin lives only on GitHub: [github.com/petrinhu/bigtech_plugin](https://github.com/petrinhu/bigtech_plugin). The project **porte** (size band) is `early | scale | bigtech`, with `early` as the floor; the word "solo" is an old alias that becomes `early`.
 
 Welcome to the wiki of **bigtech**, a plugin for Claude Code. This page is the entry point. If you have never used Claude Code, start with the section "What this is, in plain words" and follow the links in the index.
 
@@ -27,6 +27,17 @@ The plugin bundles three kinds of piece. Each one has its own term, explained in
 - **9 hooks** (automatic hooks): small programs that fire on their own at certain moments (for example, when a session starts or when a file is saved) to enforce quality rules.
 
 The plugin also carries its governance manuals in the `docs/house/` folder of the repository. They hold the rules of who decides what, the code standard, tests, deploy, and audits.
+
+## What changed in version 2.3.11
+
+A small fix version: only the last number of the version goes up. The number of agents, skills, and hooks, the moments when the hooks fire, the commands, and the phrases that call the skills stay the same. The details are in the pages linked below.
+
+- **The TDD guard, armed by the plugin:** [/bigtech:proj_software](Skill-proj_software) and [/bigtech:proj_jogo](Skill-proj_jogo) now create the settings file of the [tdd-guard](Hook-tdd-guard) hook once the project has product code, never in an empty folder. The file gets the preset of the language they detect, an explicit test command, and the list of paths the guard leaves out for that kind of project, and a file that already exists is never overwritten. The guard acts only after you approve the settings, once, in a terminal; the skill does not approve them for you, it shows you the line to run. When the language has no preset, the skill asks whether you write the test command by hand or leave the project without the guard.
+- **C and C++ tests, built in a safe place:** for C and C++, the test command that the plugin writes builds the project before it runs the tests. The build goes through the `pesado` queue (see the next item) and happens only in a private folder of your user. Before building, the command checks that its folders are real folders (not symbolic links), belong to you, and cannot be changed by other users, so that another user of the same computer cannot plant a build file there to run code in your name. Without the queue, with the queue busy, when the build goes past the time limit of the queue, or when a folder check fails, the command builds nothing and runs no test, and the guard only warns you. See [tdd-runner](Hook-tdd-runner).
+- **Heavy work, one job at a time:** the skills and the agents now send heavy work (builds, test suites, browser tests, and containers) through the `pesado` queue, where it exists. The queue runs one heavy job at a time on the computer, for every project and session. It does not come with the plugin: it comes from your own Claude Code configuration. Without it, each job only gets a time limit and the lowest priority, and nothing stops the heavy jobs of different sessions from running at the same time. See [/bigtech:proj_software](Skill-proj_software).
+- **A milder dependency warning:** when a recommended plugin is missing, the [bigtech-session-init](Hook-bigtech-session-init) hook now says that the recommended plugins are not required: bigtech works without them, with fewer features, and the full bundle, `bigtech-completo`, brings them all. The [Installation](Instalacao) page now says the same. This softens the 2.0.0 note below.
+- **The tests of the task table tools, inside the plugin:** the tests of the tools of [/bigtech:tab_pendencias](Skill-tab_pendencias) now come inside the plugin, and the CI runs them on Linux and on Windows and, at each release, also on Debian, Fedora, and Arch. A test whose tool did not come into the plugin shows as skipped, with the reason in sight.
+- **Other fixes:** [/bigtech:watchcode](Skill-watchcode) cuts the free text of a kernel message at 300 characters without splitting an escape (the code that JSON uses to write a special character), so it no longer writes an invalid line in its findings file; its test suite now runs in the CI, on Linux only. In the English text of the [dr-medico-perito](Agente-dr-medico-perito) agent, "imprudência" is now "imprudence", the faithful cognate; the Portuguese text does not change.
 
 ## What changed in version 2.3.10
 
@@ -254,7 +265,7 @@ The agents come in two categories. The **C-level leadership** (12) decides and c
 
 *English above · Português abaixo*
 
-> **Versão atual: 2.3.10.** As notas da versão estão no [CHANGELOG](https://github.com/petrinhu/bigtech_plugin/blob/main/CHANGELOG.md). O plugin mora só no GitHub: [github.com/petrinhu/bigtech_plugin](https://github.com/petrinhu/bigtech_plugin). O **porte** do projeto é `early | scale | bigtech`, com piso `early`; a palavra "solo" é um apelido antigo que vira `early`.
+> **Versão atual: 2.3.11.** As notas da versão estão no [CHANGELOG](https://github.com/petrinhu/bigtech_plugin/blob/main/CHANGELOG.md). O plugin mora só no GitHub: [github.com/petrinhu/bigtech_plugin](https://github.com/petrinhu/bigtech_plugin). O **porte** do projeto é `early | scale | bigtech`, com piso `early`; a palavra "solo" é um apelido antigo que vira `early`.
 
 Bem-vindo à wiki do **bigtech**, um plugin para o Claude Code. Esta página é a porta de entrada. Se você nunca usou o Claude Code, comece pela seção "O que é isto, em palavras simples" e siga pelos links do índice.
 
@@ -279,6 +290,17 @@ O plugin junta três tipos de peça. Cada uma tem um termo próprio, explicado n
 - **9 hooks** (ganchos automáticos): pequenos programas que disparam sozinhos em certos momentos (por exemplo, ao iniciar uma sessão ou ao salvar um arquivo) para aplicar regras de qualidade.
 
 O plugin traz também os seus manuais de governança, na pasta `docs/house/` do repositório. Eles guardam as regras de quem decide o quê, o padrão de código, os testes, o deploy e as auditorias.
+
+## O que mudou na versão 2.3.11
+
+Uma versão pequena de correção: só o último número da versão sobe. O número de agentes, de skills e de hooks, os momentos em que os hooks disparam, os comandos e as frases que acionam as skills continuam iguais. O detalhe está nas páginas indicadas abaixo.
+
+- **O guarda de TDD, armado pelo plugin:** a [/bigtech:proj_software](Skill-proj_software) e a [/bigtech:proj_jogo](Skill-proj_jogo) passam a criar o arquivo de configuração do hook [tdd-guard](Hook-tdd-guard) quando o projeto já tem código de produto, nunca numa pasta vazia. O arquivo traz o preset da linguagem detectada, um comando de teste explícito e a lista do que o guarda deixa de fora naquele tipo de projeto, e um arquivo que já existe nunca é sobrescrito. O guarda só passa a agir depois que você aprova a configuração, uma vez, num terminal; a skill não aprova por você, e sim mostra a linha para você rodar. Quando a linguagem não tem preset, a skill pergunta se você escreve o comando de teste à mão ou deixa o projeto sem o guarda.
+- **Testes de C e C++ compilados num lugar seguro:** em C e C++, o comando de teste que o plugin escreve compila o projeto antes de rodar os testes. A compilação passa pela fila `pesado` (veja o item seguinte) e acontece só numa pasta privada do seu usuário. Antes de compilar, o comando confere que as pastas dele são pastas de verdade (não links simbólicos), são suas e não podem ser alteradas por outros usuários, para que outro usuário do mesmo computador não consiga plantar ali um arquivo de build que rode código em seu nome. Sem a fila, com a fila ocupada, quando a compilação passa do tempo máximo da fila ou quando a conferência de uma pasta falha, o comando não compila nem roda teste, e o guarda só avisa você. Veja o [tdd-runner](Hook-tdd-runner).
+- **Trabalho pesado, um de cada vez:** as skills e os agentes passam a mandar o trabalho pesado (compilação, suíte de testes, teste no navegador e container) pela fila `pesado`, onde ela existe. A fila roda um trabalho pesado por vez no computador, para todos os projetos e sessões. Ela não vem com o plugin: vem da sua própria configuração do Claude Code. Sem ela, cada trabalho só ganha um tempo máximo e a menor prioridade, e nada impede que os trabalhos pesados de sessões diferentes rodem ao mesmo tempo. Veja a [/bigtech:proj_software](Skill-proj_software).
+- **Um aviso de dependências mais brando:** quando falta um plugin recomendado, o hook [bigtech-session-init](Hook-bigtech-session-init) passa a dizer que os plugins recomendados não são obrigatórios: o bigtech funciona sem eles, com menos recursos, e o pacote completo, `bigtech-completo`, traz todos. A página de [Instalação](Instalacao) passa a dizer o mesmo. Isso abranda a nota da 2.0.0, mais abaixo.
+- **Os testes das ferramentas da tabela, dentro do plugin:** os testes das ferramentas da [/bigtech:tab_pendencias](Skill-tab_pendencias) passam a vir dentro do plugin, e o CI os roda no Linux e no Windows e, a cada lançamento, também no Debian, no Fedora e no Arch. O teste de uma ferramenta que não veio para o plugin aparece como pulado, com o motivo à vista.
+- **Outras correções:** a [/bigtech:watchcode](Skill-watchcode) corta em 300 caracteres o texto livre de uma mensagem do kernel sem partir um escape (o código que o JSON usa para escrever um caractere especial), então não grava mais uma linha inválida no arquivo de achados; a suíte de testes dela passa a rodar no CI, só no Linux. No texto em inglês do agente [dr-medico-perito](Agente-dr-medico-perito), "imprudência" passa a "imprudence", o cognato fiel; o texto em português não muda.
 
 ## O que mudou na versão 2.3.10
 

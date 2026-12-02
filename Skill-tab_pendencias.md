@@ -142,6 +142,12 @@ O que acontece:
 
 Depois, quando novas tarefas surgirem, use o `--add` (uma tarefa) ou o `--reorder` (muitas, ou uma mudança de prioridade) para reencaixar tudo na melhor ordem, sem perder o que já estava marcado como concluído.
 
+## Os testes das ferramentas da skill
+
+A skill usa ferramentas próprias, pequenos programas que cuidam do frescor da tabela, da entrada de tarefas novas, da auditoria e da correção do `TODO.md`, entre outras tarefas. Desde a versão 2.3.11, os testes dessas ferramentas vêm dentro do plugin, na pasta `skills/tab_pendencias/tests`, e o [CI](Glossario) os roda junto com os outros testes do plugin: no Linux e no Windows e, a cada lançamento, também no Debian, no Fedora e no Arch. O teste de uma ferramenta que não veio para o plugin aparece como pulado (*skip*), com o motivo à vista.
+
+Esses testes conferem o próprio plugin. Eles não entram na tabela do seu projeto e não mudam a regra de "Testes e auditoria: só o necessário", mais acima.
+
 ## Relação com as outras skills
 
 - A [/bigtech:bigtech](Skill-bigtech) e a [/bigtech:proj_software](Skill-proj_software) usam a `/bigtech:tab_pendencias` como a tabela oficial de planejamento do projeto.
