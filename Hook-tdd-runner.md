@@ -27,9 +27,18 @@ Depois de um arquivo ser salvo, o runner faz o seguinte:
 1. Descobre a raiz do projeto (a pasta principal).
 2. Confere se o arquivo editado está **dentro da pasta da sessão atual**. Editar um arquivo de um projeto vizinho não dispara o comando de teste da sua sessão.
 3. Olha o tipo do arquivo. Se não for de produção nem de teste, não faz nada (nada relevante mudou).
-   <!-- TOFU-2310 -->
-4. Roda o comando de teste do projeto. Se houver um comando rápido configurado (um subconjunto dos testes), ele usa esse, para ser mais ágil.
-5. Grava o resultado num arquivo de estado: se passou ou falhou, quantos testes passaram, e as últimas linhas da saída.
+4. Antes de rodar qualquer comando, confere se você **aprovou a configuração de TDD** deste projeto. Sem a sua aprovação, ele não roda nada, porque o comando de teste vem de um arquivo do próprio projeto. Você aprova uma vez por projeto.
+   - **O aviso:** na primeira edição num projeto ainda não aprovado, a sua tela mostra, uma vez por sessão, que os testes não rodaram e que o guard está inativo. O aviso traz a raiz do projeto, o comando que a configuração executa e a linha para aprovar.
+   - **Como aprovar:** copie a linha do aviso, que já traz os caminhos completos, inclusive o do Python que roda o hook, e rode essa linha num terminal interativo. Ela tem esta forma:
+     ```bash
+     <python-do-hook> <pasta-do-plugin>/hooks/tdd_trust.py approve <raiz-do-projeto>
+     ```
+     O `approve` mostra a raiz, os comandos de teste e o tempo máximo, e só grava a aprovação depois que você digita a raiz exatamente como ela aparece.
+   - **O que pede uma aprovação nova:** uma mudança em qualquer campo da configuração, ou no comando que ela manda rodar; o comando do preset de Python, por exemplo, muda junto com o Python que roda o hook. Até você aprovar de novo, o runner não roda nada e o aviso volta.
+   - **A aprovação é consentimento, não controle de acesso:** ela impede que um projeto clonado rode um comando sozinho, mas não impede o próprio assistente, que, com a ferramenta Bash, consegue aprovar e já poderia rodar qualquer comando. Quem limita o assistente são as permissões do Claude Code. A aprovação cobre a configuração, não os arquivos que o comando roda, como o `conftest.py` ou o `Makefile`.
+   - **Tempo máximo:** 120 segundos por padrão, ou o valor de `timeout_sec` na configuração, com teto de 170 segundos. Um valor acima de 170, ou `null`, roda com 170 segundos e gera um aviso; zero ou um valor negativo deixa a configuração inválida.
+5. Roda o comando de teste do projeto. Se houver um comando rápido configurado (um subconjunto dos testes), ele usa esse, para ser mais ágil.
+6. Grava o resultado num arquivo de estado: se passou ou falhou, quantos testes passaram, e as últimas linhas da saída.
 
 O resultado fica guardado em uma pasta de estado dentro da sua própria configuração do Claude Code, separada por projeto.
 
