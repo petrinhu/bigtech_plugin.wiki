@@ -28,6 +28,14 @@ The plugin bundles three kinds of piece. Each one has its own term, explained in
 
 The plugin also carries its governance manuals in the `docs/house/` folder of the repository. They hold the rules of who decides what, the code standard, tests, deploy, and audits.
 
+## What changed in version 2.3.14
+
+A security fix version: only the last number of the version goes up. The number of agents, skills, and hooks, the moments when the hooks fire, the commands, and the phrases that call the skills stay the same. The details are in the pages linked below.
+
+- **Upgrade note:** the plugin now needs Python 3.11 or newer; check with `python3 --version` (see [Installation](Instalacao)). If you copied the freshness hook of [/bigtech:tab_pendencias](Skill-tab_pendencias) into a project, copy its files again: there are five now.
+- **Safe with a project folder from someone else:** a project that arrives as a zip, a tar, or a copied folder brings the `.git` folder of whoever prepared it. The tools of [/bigtech:tab_pendencias](Skill-tab_pendencias) no longer follow a link (a file that only points to another) planted there, and git runs in a temporary folder of the plugin, without the settings and hooks of that repository. A repository that the plugin cannot read safely is reported as not verifiable: the tools stop, say why, and change nothing.
+- **What you may notice:** `--audit` no longer checks the copy of the project on the remote server; the optional long-dash check blocks the commit when it cannot find git (before, it let the commit through) or cannot read the repository safely; and, on Windows, the tools use only folders inside your user profile. The [/bigtech:tab_pendencias](Skill-tab_pendencias) page explains each message and what to do.
+
 ## What changed in version 2.3.12
 
 A small fix version: only the last number of the version goes up. The number of agents, skills, and hooks, the moments when the hooks fire, the commands, and the phrases that call the skills stay the same. The details are in the pages linked below.
@@ -300,6 +308,14 @@ O plugin junta três tipos de peça. Cada uma tem um termo próprio, explicado n
 - **9 hooks** (ganchos automáticos): pequenos programas que disparam sozinhos em certos momentos (por exemplo, ao iniciar uma sessão ou ao salvar um arquivo) para aplicar regras de qualidade.
 
 O plugin traz também os seus manuais de governança, na pasta `docs/house/` do repositório. Eles guardam as regras de quem decide o quê, o padrão de código, os testes, o deploy e as auditorias.
+
+## O que mudou na versão 2.3.14
+
+Uma versão de correção de segurança: só o último número da versão sobe. O número de agentes, de skills e de hooks, os momentos em que os hooks disparam, os comandos e as frases que acionam as skills continuam iguais. O detalhe está nas páginas indicadas abaixo.
+
+- **Nota de atualização:** o plugin passa a precisar do Python 3.11 ou mais novo; confira com `python3 --version` (veja a [Instalação](Instalacao)). Se você copiou o hook de frescor da [/bigtech:tab_pendencias](Skill-tab_pendencias) para um projeto, copie os arquivos dele de novo: agora são cinco.
+- **Seguro com pasta de projeto vinda de outra pessoa:** um projeto que chega como zip, tar ou pasta copiada traz a pasta `.git` de quem o preparou. As ferramentas da [/bigtech:tab_pendencias](Skill-tab_pendencias) não seguem mais um link (um arquivo que só aponta para outro) plantado ali, e o git roda numa pasta temporária do plugin, sem a configuração e os hooks daquele repositório. Um repositório que o plugin não lê com segurança passa a ser dito não verificável: as ferramentas param, dizem o motivo e não mudam nada.
+- **O que você pode notar:** o `--audit` não confere mais a cópia do projeto no servidor remoto; a checagem opcional do travessão barra o commit quando não acha o git (antes, deixava passar) ou não consegue ler o repositório com segurança; e, no Windows, as ferramentas só usam pastas dentro do seu perfil de usuário. A página da [/bigtech:tab_pendencias](Skill-tab_pendencias) explica cada mensagem e o que fazer.
 
 ## O que mudou na versão 2.3.12
 

@@ -152,6 +152,7 @@ A partir da versão 2.3.14:
 
 - Todo arquivo que a skill lê ou grava passa por um único módulo, que nunca segue link simbólico e confere o arquivo depois de aberto, e não antes. Ele também recusa um FIFO (um arquivo especial que fica parado à espera de que outro programa o leia) e um hard link (o mesmo arquivo com mais de um nome) onde esperava um arquivo comum.
 - O git roda numa pasta-sombra: uma pasta temporária que o plugin cria só para aquela consulta, com uma configuração mínima escrita por ele, e apaga logo depois. Dali o git lê só os dados do projeto, como a história e os arquivos registrados. A configuração e os hooks do repositório nunca são lidos, nem as suas configurações globais do git.
+- O git é procurado só nas pastas do PATH escritas com o caminho completo; a pasta atual e a do projeto não contam. Assim, no Windows, um `git.exe` deixado dentro do projeto não roda no lugar do git de verdade.
 - O plugin precisa do Python 3.11 ou mais novo (veja a [Instalação](Instalacao)).
 
 ### O que muda para você
@@ -167,7 +168,7 @@ Antes de tudo, pergunte: esta pasta veio de outra pessoa, como um zip, um tar, u
 
 As mensagens das ferramentas saem sem acentos, do jeito mostrado abaixo. Há quatro situações diferentes.
 
-**1. O aviso COSMÉTICO "não verificável" do `--audit`.** É a conferência com o remoto que deixou de rodar (veja acima). Não há nada a fazer.
+**1. O aviso COSMÉTICO "não verificável" do `--audit`.** É a conferência com o remoto que deixou de rodar (veja acima). Não há nada a fazer. Se o aviso for `CHK-21 nao verificavel (muitos)`, num projeto sem git, a busca por tabelas de checklist fora do `TODO.md` parou num teto da varredura (10 mil pastas, 1 milhão de entradas ou 50 mil arquivos `.md`) e não rodou; o resto da auditoria vale.
 
 **2. O repositório inteiro foi recusado.** O `todo_sync`, o `todo_health`, o `--audit` e o `--fix` param com esta linha e não gravam nada:
 
@@ -175,13 +176,14 @@ As mensagens das ferramentas saem sem acentos, do jeito mostrado abaixo. Há qua
 Repositorio git nao pode ser verificado com seguranca: nao verificavel: <motivo>.
 ```
 
-Nesse repositório, o aviso de frescor depois do commit e os avisos de começo de sessão não aparecem. No `--audit`, um problema que só aparece na hora de rodar o git, como o `info/grafts`, vira um achado `CHK-21 nao verificavel`, e o resto da auditoria segue. O motivo indica o que fazer:
+Nesse repositório, o aviso de frescor depois do commit e os avisos de começo de sessão não aparecem; no lugar deles, a cada mensagem sua, o assistente recebe a nota `tab_pendencias: repositorio nao verificavel (<motivo>); sinais deste repo suspensos nesta sessao.`. No `--audit`, um problema que só aparece na hora de rodar o git, como o `info/grafts`, vira um achado `CHK-21 nao verificavel`, e o resto da auditoria segue. O motivo indica o que fazer:
 
 | Motivo na mensagem | O que fazer |
 |---|---|
 | `refs em reftable` | Converta as referências para o formato comum: `git refs migrate --ref-format=files`. |
 | `objetos fora do repo` | Rode `git repack -a -d` e apague `.git/objects/info/alternates` (e `http-alternates`, se existir). Num clone novo, use `git clone --dissociate`. |
 | `objects/ tem entrada recusada (hard_link)` | No Linux e no macOS, só quando os objetos são de outro usuário. Rode `git repack -a -d` ou clone de novo com `git clone --no-local`. |
+| `objects/ (muitos)` | A pasta de objetos do git passou do teto da varredura, que é de 1 milhão de entradas. Junte os objetos soltos num pacote com `git repack -a -d`. |
 | `info/grafts` | Converta o arquivo antigo que reescreve a história: `git replace --convert-graft-file`. |
 | `split index com index.skipHash` | Rode os comandos que a própria mensagem mostra. |
 | `GIT_INDEX_FILE fora dos nomes do gitdir` | Desfaça a variável `GIT_INDEX_FILE` (ou abra um terminal novo) e rode de novo. |
@@ -207,7 +209,7 @@ Durante a sessão, o assistente também pode receber um aviso como `tab_pendenci
 no_mdash_staged: FAILED. repositorio nao verificavel (<motivo>). ...
 ```
 
-Resolva o motivo como na tabela da situação 2. Se ela barrar todo commit, em qualquer repositório, com um erro do Python, confira se o `python3 --version` mostra 3.11 ou mais novo.
+Resolva o motivo como na tabela da situação 2. Ela também barra o commit quando não acha o git numa pasta do PATH escrita com o caminho completo (`no_mdash_staged: FAILED. git nao encontrado por caminho absoluto no PATH ...`); até a versão 2.3.13, sem o git, ela deixava passar. E barra quando o `.no_mdash.json` do projeto é recusado, por exemplo por ser um link (aí vem junto a linha `RECUSADO` da situação 3). Fora de um repositório git, ela deixa passar, com um aviso. Se ela barrar todo commit, em qualquer repositório, com um erro do Python, confira se o `python3 --version` mostra 3.11 ou mais novo.
 
 ## Os testes das ferramentas da skill
 

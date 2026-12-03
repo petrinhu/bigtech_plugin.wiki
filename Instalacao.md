@@ -2,7 +2,7 @@
 
 *English below · Português abaixo*
 
-This page teaches you how to install the **bigtech** plugin (version 2.3.12) into Claude Code, step by step, without assuming prior knowledge. If a term does not make sense, check the [Glossary](Glossario).
+This page teaches you how to install the **bigtech** plugin (version 2.3.14) into Claude Code, step by step, without assuming prior knowledge. If a term does not make sense, check the [Glossary](Glossario).
 
 ## Before you start
 
@@ -15,7 +15,7 @@ There are two kinds of command on this page:
 
 ## Step 0: prerequisites per operating system
 
-Before installing, the plugin needs one thing on your machine: **Python 3**, reachable by the name `python3`.
+Before installing, the plugin needs one thing on your machine: **Python 3.11 or newer**, reachable by the name `python3`.
 
 Why? The plugin uses small helper programs called **hooks** (they run automatically at moments like the start of a session). These hooks are written in the **Python** language, and the plugin starts them by calling the command `python3`. If your computer does not understand that command, the hooks do not run and the plugin stays inert (it installs, but does nothing). "Reachable on the PATH" means: when you type `python3` in the terminal, the system finds and runs it. The **PATH** is the list of folders the system searches for commands.
 
@@ -38,23 +38,19 @@ sudo pacman -S python         # Arch, Manjaro
 sudo zypper install python3   # openSUSE
 ```
 
-`sudo` asks for your password because installing system software needs administrator permission. After it finishes, run `python3 --version` again to confirm.
+`sudo` asks for your password because installing system software needs administrator permission. After it finishes, run `python3 --version` again: it must show 3.11 or newer. If it shows an older one, see [Python 3.11 or newer](#python-311-or-newer) below.
 
 ### macOS
 
-macOS does not always ship a `python3`. The two common ways to get it:
+macOS does not always ship a `python3`, and the one that comes with the Xcode Command Line Tools (Apple's developer toolkit) is still Python 3.9, older than the 3.11 the plugin needs. Get a newer one in one of two ways:
 
-- **Xcode Command Line Tools** (Apple's developer toolkit; no full Xcode needed). In the terminal:
-  ```bash
-  xcode-select --install
-  ```
-  A dialog opens; accept and wait for it to finish.
 - **Homebrew** (a popular package manager for macOS). If you already have `brew`:
   ```bash
   brew install python
   ```
+- **The installer from python.org.** Download the macOS installer from [python.org/downloads](https://www.python.org/downloads/) and run it.
 
-Then run `python3 --version` to confirm it is reachable.
+Then open a **new** terminal and run `python3 --version`: it must show 3.11 or newer.
 
 ### Windows (native)
 
@@ -71,7 +67,7 @@ This is the case that needs the most attention. The plugin calls the command `py
   After copying, open a **new** terminal and check `python3 --version`. (If you prefer, you can instead create your own alias; the shim is just the simplest path.)
 - **Option C: WSL (Windows Subsystem for Linux).** WSL runs a real Linux inside Windows. If you run Claude Code from WSL, follow the **Linux** instructions above; everything works exactly as on Linux. This is the smoothest option if you are comfortable with WSL.
 
-Whichever option you choose, the goal is the same: `python3 --version` must print a version.
+Whichever option you choose, the goal is the same: `python3 --version` must print 3.11 or newer.
 
 ### Python 3.11 or newer
 
@@ -312,6 +308,8 @@ If you installed from a local copy, update the copy instead: run `git pull` insi
 
 If you turned on the `eficacia` timer: after you update the plugin, the eficacia status (`/bigtech:eficacia --status`) warns you if the timer's copy is out of date; then run `vigia.sh instalar` again (see the next section).
 
+If you copied the freshness hook of [/bigtech:tab_pendencias](Skill-tab_pendencias) into a project (the recipe that copies its files to the `.githooks/` folder), copy its files again after you update to 2.3.14 or newer. They are five now, and an old copy keeps running without the protections of 2.3.14.
+
 ## Optional: turn on the eficacia timer (Linux with systemd only)
 
 The [eficacia](Skill-eficacia) skill has a **timer**: a small program that the system runs every 5 minutes, without any AI model, to check your Claude Code sessions. The timer needs Linux with `systemd --user` (the part of systemd that runs programs for your own user, without administrator permission). Turning it on is optional.
@@ -337,7 +335,7 @@ After you update the plugin, the eficacia status (`/bigtech:eficacia --status`) 
 
 ## Compatibility
 
-- **Platform.** Works on Linux, macOS, and Windows (native or WSL). The hooks are pure Python and run on any of them; the one requirement is that `python3` is reachable (see [Step 0](#step-0-prerequisites-per-operating-system)).
+- **Platform.** Works on Linux, macOS, and Windows (native or WSL). The hooks are pure Python and run on any of them; the one requirement is that `python3` is reachable, in version 3.11 or newer (see [Step 0](#step-0-prerequisites-per-operating-system)).
 - **Linux with systemd only.** Two skills, `watchcode` and `manter_ligado`, depend on systemd (the service manager of most Linux distributions) and run only on Linux with systemd. On another system, `manter_ligado` stops with a clear message. In the `eficacia` skill, the timer and the automatic "leader asleep" flag also need Linux with systemd.
 - **Agent tools.** When an agent needs an external tool that is missing (for a test, a scan, a diagram), it may install a general-use command-line tool on its own, and it tells you what it installed. Libraries, models, extensions, browsers, services, and anything that needs administrator rights are installed only with your permission, asked first. Nothing is installed silently.
 - **Possible conflict with the `caveman` plugin.** `caveman` compresses communication and can interfere with this plugin's mode reinforcement and routing. The session hook warns you if it detects both active at the same time. Whether to keep `caveman` is your decision; if you keep both, make sure requests for the team still reach `/bigtech:bigtech`.
@@ -359,7 +357,7 @@ Next step: learn the day-to-day [Usage](Uso). Back to the [Home](Home).
 
 *English above · Português abaixo*
 
-Esta página ensina a instalar o plugin **bigtech** (versão 2.3.12) no Claude Code, passo a passo, sem assumir conhecimento prévio. Se um termo não fizer sentido, consulte o [Glossário](Glossario).
+Esta página ensina a instalar o plugin **bigtech** (versão 2.3.14) no Claude Code, passo a passo, sem assumir conhecimento prévio. Se um termo não fizer sentido, consulte o [Glossário](Glossario).
 
 ## Antes de começar
 
@@ -372,7 +370,7 @@ Há dois tipos de comando nesta página:
 
 ## Passo 0: pré-requisitos por sistema operacional
 
-Antes de instalar, o plugin precisa de uma coisa na sua máquina: o **Python 3**, alcançável pelo nome `python3`.
+Antes de instalar, o plugin precisa de uma coisa na sua máquina: o **Python 3.11 ou mais novo**, alcançável pelo nome `python3`.
 
 Por quê? O plugin usa pequenos programas auxiliares chamados **hooks** (eles rodam sozinhos em momentos como o início de uma sessão). Esses hooks são escritos na linguagem **Python**, e o plugin os inicia chamando o comando `python3`. Se o seu computador não entende esse comando, os hooks não rodam e o plugin fica inerte (ele instala, mas não faz nada). "Alcançável no PATH" quer dizer: quando você digita `python3` no terminal, o sistema encontra e executa. O **PATH** é a lista de pastas onde o sistema procura os comandos.
 
@@ -395,23 +393,19 @@ sudo pacman -S python         # Arch, Manjaro
 sudo zypper install python3   # openSUSE
 ```
 
-O `sudo` pede a sua senha porque instalar software de sistema precisa de permissão de administrador. Quando terminar, rode `python3 --version` de novo para confirmar.
+O `sudo` pede a sua senha porque instalar software de sistema precisa de permissão de administrador. Quando terminar, rode `python3 --version` de novo: ele precisa mostrar 3.11 ou mais novo. Se mostrar um mais antigo, veja [Python 3.11 ou mais novo](#python-311-ou-mais-novo), mais abaixo.
 
 ### macOS
 
-O macOS nem sempre traz um `python3`. As duas formas comuns de obter:
+O macOS nem sempre traz um `python3`, e o que vem com as Xcode Command Line Tools (o kit de desenvolvedor da Apple) ainda é o Python 3.9, mais antigo que o 3.11 de que o plugin precisa. Obtenha um mais novo de uma destas duas formas:
 
-- **Xcode Command Line Tools** (o kit de desenvolvedor da Apple; não precisa do Xcode completo). No terminal:
-  ```bash
-  xcode-select --install
-  ```
-  Abre uma janela; aceite e espere terminar.
 - **Homebrew** (um gerenciador de pacotes popular no macOS). Se você já tem o `brew`:
   ```bash
   brew install python
   ```
+- **O instalador do python.org.** Baixe o instalador para macOS em [python.org/downloads](https://www.python.org/downloads/) e rode-o.
 
-Depois rode `python3 --version` para confirmar que está alcançável.
+Depois abra um terminal **novo** e rode `python3 --version`: ele precisa mostrar 3.11 ou mais novo.
 
 ### Windows (nativo)
 
@@ -428,7 +422,7 @@ Este é o caso que mais pede atenção. O plugin chama o comando `python3`, e no
   Depois de copiar, abra um terminal **novo** e verifique `python3 --version`. (Se preferir, você pode em vez disso criar o seu próprio alias; o shim é só o caminho mais simples.)
 - **Opção C: WSL (Subsistema do Windows para Linux).** O WSL roda um Linux de verdade dentro do Windows. Se você roda o Claude Code pelo WSL, siga as instruções de **Linux** acima; tudo funciona exatamente como no Linux. É a opção mais tranquila se você se sente à vontade com o WSL.
 
-Qualquer que seja a opção, o objetivo é o mesmo: `python3 --version` precisa imprimir uma versão.
+Qualquer que seja a opção, o objetivo é o mesmo: `python3 --version` precisa mostrar 3.11 ou mais novo.
 
 ### Python 3.11 ou mais novo
 
@@ -669,6 +663,8 @@ Se você instalou a partir de uma cópia local, atualize a cópia: rode `git pul
 
 Se você ligou o timer da `eficacia`: depois de atualizar o plugin, o status da eficacia (`/bigtech:eficacia --status`) avisa se a cópia do timer ficou velha; aí rode `vigia.sh instalar` de novo (veja a próxima seção).
 
+Se você copiou o hook de frescor da [/bigtech:tab_pendencias](Skill-tab_pendencias) para um projeto (a receita que copia os arquivos dele para a pasta `.githooks/`), copie os arquivos de novo depois de atualizar para a 2.3.14 ou mais nova. Agora são cinco, e uma cópia antiga continua rodando sem as proteções da 2.3.14.
+
 ## Opcional: ligar o timer da eficacia (só Linux com systemd)
 
 A skill [eficacia](Skill-eficacia) tem um **timer**: um pequeno programa que o sistema roda a cada 5 minutos, sem nenhum modelo de IA, para conferir as suas sessões do Claude Code. O timer exige Linux com `systemd --user` (a parte do systemd que roda programas para o seu próprio usuário, sem permissão de administrador). Ligá-lo é opcional.
@@ -694,7 +690,7 @@ Depois de atualizar o plugin, o status da eficacia (`/bigtech:eficacia --status`
 
 ## Compatibilidade
 
-- **Plataforma.** Funciona em Linux, macOS e Windows (nativo ou WSL). Os hooks são Python puro e rodam em qualquer um deles; a única exigência é que o `python3` esteja alcançável (veja o [Passo 0](#passo-0-pré-requisitos-por-sistema-operacional)).
+- **Plataforma.** Funciona em Linux, macOS e Windows (nativo ou WSL). Os hooks são Python puro e rodam em qualquer um deles; a única exigência é que o `python3` esteja alcançável, na versão 3.11 ou mais nova (veja o [Passo 0](#passo-0-pré-requisitos-por-sistema-operacional)).
 - **Só Linux com systemd.** Duas skills, `watchcode` e `manter_ligado`, dependem do systemd (o gerenciador de serviços da maioria das distribuições Linux) e só rodam em Linux com systemd. Em outro sistema, o `manter_ligado` para com uma mensagem clara. Na skill `eficacia`, o timer e a bandeira automática "líder dormindo" também exigem Linux com systemd.
 - **Ferramentas dos agentes.** Quando um agente precisa de uma ferramenta externa que falta (para um teste, um scan, um diagrama), ele pode instalar sozinho uma ferramenta de linha de comando de uso geral, e avisa o que instalou. Bibliotecas, modelos, extensões, navegadores, serviços e tudo o que precisa de direitos de administrador só são instalados com a sua permissão, perguntada antes. Nada é instalado em silêncio.
 - **Possível conflito com o plugin `caveman`.** O `caveman` comprime a comunicação e pode interferir no reforço de modo e no roteamento deste plugin. O hook de sessão avisa caso detecte os dois ativos ao mesmo tempo. Manter ou desativar o `caveman` é decisão sua; se mantiver os dois, garanta que os pedidos da equipe ainda cheguem à `/bigtech:bigtech`.
