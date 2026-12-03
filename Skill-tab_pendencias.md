@@ -142,6 +142,73 @@ O que acontece:
 
 Depois, quando novas tarefas surgirem, use o `--add` (uma tarefa) ou o `--reorder` (muitas, ou uma mudança de prioridade) para reencaixar tudo na melhor ordem, sem perder o que já estava marcado como concluído.
 
+## Segurança com repositório vindo de outra pessoa
+
+Um repositório git guarda na pasta `.git` a história do projeto e também configurações e hooks (pequenos programas que o git roda sozinho em certos momentos). Quando um projeto chega a você como zip, tar ou pasta copiada, a pasta `.git` vem inteira, do jeito que a outra pessoa a deixou. O próprio manual do git avisa que não é seguro rodar o git dentro de uma pasta `.git` vinda de fonte não confiável. Um `git clone` comum é diferente: ele monta uma pasta `.git` nova e não traz a configuração, os hooks nem os outros arquivos de dentro do `.git` de origem.
+
+Até a versão 2.3.13, um `.git` preparado por outra pessoa podia fazer a skill gravar fora do projeto. Um link simbólico (um arquivo que só aponta para outro) plantado no lugar certo fazia a trava de escrita da tabela esvaziar um arquivo seu, fazia o registro das tarefas que estão entrando na tabela gravar numa pasta escolhida por quem preparou o projeto e fazia o registro do hook de frescor acrescentar uma linha a um arquivo seu. A skill também rodava o git dentro do projeto, então a configuração e os hooks daquele `.git` podiam fazer o git rodar um programa.
+
+A partir da versão 2.3.14:
+
+- Todo arquivo que a skill lê ou grava passa por um único módulo, que nunca segue link simbólico e confere o arquivo depois de aberto, e não antes. Ele também recusa um FIFO (um arquivo especial que fica parado à espera de que outro programa o leia) e um hard link (o mesmo arquivo com mais de um nome) onde esperava um arquivo comum.
+- O git roda numa pasta-sombra: uma pasta temporária que o plugin cria só para aquela consulta, com uma configuração mínima escrita por ele, e apaga logo depois. Dali o git lê só os dados do projeto, como a história e os arquivos registrados. A configuração e os hooks do repositório nunca são lidos, nem as suas configurações globais do git.
+- O plugin precisa do Python 3.11 ou mais novo (veja a [Instalação](Instalacao)).
+
+### O que muda para você
+
+- **Conferência com o remoto:** o `--audit` não confere mais, no remoto (a cópia do projeto guardada num servidor, como o GitHub), as tarefas descritas como "não pushado", "commit local" ou "está na branch X", porque o endereço do remoto fica na configuração do repositório. Vale para qualquer repositório, inclusive os seus. Essas tarefas aparecem como um aviso leve (COSMÉTICO) "não verificável", mesmo quando a descrição ainda é verdade. A exceção é uma tarefa "não pushado" ou "commit local" que cita entre crases um arquivo já idêntico no branch principal local: ela continua aparecendo como "possivelmente OBSOLETA".
+- **Repositório que o plugin não lê com segurança:** a skill para e diz o motivo, em vez de seguir em frente. Isso acontece, por exemplo, com as referências no formato reftable, com objetos guardados fora do repositório (um clone feito com `--shared` ou `--reference`), com um `.git` que é link ou com um repositório de outro usuário do computador. Um submódulo comum e uma segunda pasta de trabalho criada com `git worktree add` continuam funcionando.
+- **Hook de frescor copiado para o projeto:** se você seguiu a receita que copia os arquivos para `.githooks/`, copie de novo. Agora são cinco: `todo_freshness.py`, `todo_lib.py`, `git_cru.py`, `es_confinada.py` e `es_confinada_win.py`. Se faltar algum, aparece um erro depois de cada commit. Uma cópia antiga continua rodando do jeito da 2.3.13, sem as proteções novas.
+- **No Windows:** a skill só usa pastas temporárias e de estado dentro da sua pasta de usuário (o perfil), que por padrão só você, o sistema e os administradores podem abrir.
+
+### Se aparecer "não verificável" ou "RECUSADO"
+
+Antes de tudo, pergunte: esta pasta veio de outra pessoa, como um zip, um tar, uma pasta copiada ou uma pasta compartilhada? Se veio, não tente consertar o `.git` dela. Faça um `git clone` novo a partir do endereço original e trabalhe no clone.
+
+As mensagens das ferramentas saem sem acentos, do jeito mostrado abaixo. Há quatro situações diferentes.
+
+**1. O aviso COSMÉTICO "não verificável" do `--audit`.** É a conferência com o remoto que deixou de rodar (veja acima). Não há nada a fazer.
+
+**2. O repositório inteiro foi recusado.** O `todo_sync`, o `todo_health`, o `--audit` e o `--fix` param com esta linha e não gravam nada:
+
+```text
+Repositorio git nao pode ser verificado com seguranca: nao verificavel: <motivo>.
+```
+
+Nesse repositório, o aviso de frescor depois do commit e os avisos de começo de sessão não aparecem. No `--audit`, um problema que só aparece na hora de rodar o git, como o `info/grafts`, vira um achado `CHK-21 nao verificavel`, e o resto da auditoria segue. O motivo indica o que fazer:
+
+| Motivo na mensagem | O que fazer |
+|---|---|
+| `refs em reftable` | Converta as referências para o formato comum: `git refs migrate --ref-format=files`. |
+| `objetos fora do repo` | Rode `git repack -a -d` e apague `.git/objects/info/alternates` (e `http-alternates`, se existir). Num clone novo, use `git clone --dissociate`. |
+| `objects/ tem entrada recusada (hard_link)` | No Linux e no macOS, só quando os objetos são de outro usuário. Rode `git repack -a -d` ou clone de novo com `git clone --no-local`. |
+| `info/grafts` | Converta o arquivo antigo que reescreve a história: `git replace --convert-graft-file`. |
+| `split index com index.skipHash` | Rode os comandos que a própria mensagem mostra. |
+| `GIT_INDEX_FILE fora dos nomes do gitdir` | Desfaça a variável `GIT_INDEX_FILE` (ou abra um terminal novo) e rode de novo. |
+| `dono` | O repositório é de outro usuário do computador. Trabalhe num clone seu. |
+| `extensao` | O repositório usa um recurso do git que o plugin não conhece. Trabalhe num clone comum. |
+
+**3. Um arquivo foi recusado.** Esta linha fala de um arquivo, não do repositório inteiro, e nunca diz "não verificável":
+
+```text
+tab_pendencias: RECUSADO <raiz>:<caminho> (<motivo>). Nada foi lido nem gravado nesse caminho. <o que fazer>
+```
+
+Ela aparece quando o `TODO.md`, uma configuração da skill ou um arquivo que a skill usa para controle é um link simbólico, um FIFO ou um hard link, é de outro usuário ou é grande demais. Nada foi lido nem gravado ali, e o arquivo para onde um link aponta fica intacto. O fim da linha diz o que fazer; para um link, por exemplo: "Substitua o link por um arquivo comum; o tab_pendencias nao segue links dentro do repositorio." Para um hard link, ela mostra o comando que separa os dois nomes. Se o motivo for `modo`:
+
+- no Linux e no macOS, uma pasta de estado da skill está aberta para o grupo ou para outros usuários. O nome dela aparece na mensagem, depois de `estado:`, e ela fica na pasta da variável `XDG_RUNTIME_DIR` ou, sem essa variável, em `~/.cache`. Rode `chmod 700` nessa pasta;
+- no Windows, uma pasta temporária ou de estado está fora da sua pasta de usuário, em geral porque a variável `TEMP` aponta para fora dela (como `C:\Temp`). Volte a `TEMP` para o padrão, dentro do seu perfil.
+
+Durante a sessão, o assistente também pode receber um aviso como `tab_pendencias: TODO.md recusado (link); sinais deste repo suspensos nesta sessao.`: os avisos de pendências daquele projeto param até a próxima sessão.
+
+**4. A checagem do travessão barrou o commit.** É a checagem opcional antes do commit (a que barra o travessão longo e o curto em texto feito para o leitor). Num repositório não verificável, ela barra o commit e diz o motivo, em vez de deixá-lo passar sem conferir:
+
+```text
+no_mdash_staged: FAILED. repositorio nao verificavel (<motivo>). ...
+```
+
+Resolva o motivo como na tabela da situação 2. Se ela barrar todo commit, em qualquer repositório, com um erro do Python, confira se o `python3 --version` mostra 3.11 ou mais novo.
+
 ## Os testes das ferramentas da skill
 
 A skill usa ferramentas próprias, pequenos programas que cuidam do frescor da tabela, da entrada de tarefas novas, da auditoria e da correção do `TODO.md`, entre outras tarefas. Desde a versão 2.3.11, os testes dessas ferramentas vêm dentro do plugin, na pasta `skills/tab_pendencias/tests`, e o [CI](Glossario) os roda junto com os outros testes do plugin: no Linux e no Windows e, a cada lançamento, também no Debian, no Fedora e no Arch. O teste de uma ferramenta que não veio para o plugin aparece como pulado (*skip*), com o motivo à vista.

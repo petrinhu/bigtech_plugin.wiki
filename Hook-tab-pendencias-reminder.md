@@ -47,6 +47,10 @@ verification_aging_min_count = 5
 verification_aging_min_days = 7
 ```
 
+### Quando os sinais param
+
+Desde a versão 2.3.14, o hook lê os arquivos do projeto sem seguir link simbólico (um arquivo que só aponta para outro). Se o `TODO.md`, o `.tab_pendencias.ini` ou o `.tab-staleness.json` for um link, um FIFO (um arquivo especial que fica parado à espera de que outro programa o leia) ou um hard link (o mesmo arquivo com mais de um nome), o assistente recebe um aviso como `tab_pendencias: TODO.md recusado (link); sinais deste repo suspensos nesta sessao.`, com o nome do arquivo e o motivo, e os sinais daquele projeto param até a próxima sessão. Num repositório que o plugin não lê com segurança, os sinais não aparecem. Com um Python mais antigo que o 3.11, o hook avisa `tab_pendencias: modulo de E/S ausente; hook inativo.` e fica parado; a causa, aí, é a versão do Python. O que fazer em cada caso está na página da [Skill: /bigtech:tab_pendencias](Skill-tab_pendencias), na seção sobre segurança.
+
 ## Parte 2: o lembrete de sessão longa
 
 Esta parte mora na pasta de hooks do plugin e faz só o que o motor de sinais não faz: medir o tempo da sessão.

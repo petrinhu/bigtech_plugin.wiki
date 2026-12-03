@@ -25,7 +25,7 @@ First, check whether you already have it. In the **regular terminal** (not insid
 python3 --version
 ```
 
-If it prints something like `Python 3.12.3`, you are done; skip to Step 1. If it says "command not found" (or similar), follow the part below for your system.
+If it prints `Python 3.11` or newer, such as `Python 3.12.3`, you are done; skip to Step 1. Since version 2.3.14 the plugin needs Python 3.11 or newer. With an older one, such as the default `python3` of Ubuntu 22.04 (3.10) or Debian 11 (3.9), the `tab_pendencias` reminder stays off and tells the assistant `tab_pendencias: modulo de E/S ausente; hook inativo.`, and the optional dash check before a commit blocks every commit. If it says "command not found" (or similar), or shows a version older than 3.11, follow the part below for your system, and make sure that `python3 --version` shows 3.11 or newer at the end.
 
 ### Linux
 
@@ -72,6 +72,91 @@ This is the case that needs the most attention. The plugin calls the command `py
 - **Option C: WSL (Windows Subsystem for Linux).** WSL runs a real Linux inside Windows. If you run Claude Code from WSL, follow the **Linux** instructions above; everything works exactly as on Linux. This is the smoothest option if you are comfortable with WSL.
 
 Whichever option you choose, the goal is the same: `python3 --version` must print a version.
+
+### Python 3.11 or newer
+
+Since version 2.3.14, the plugin needs Python 3.11 or newer. Hooks spawn as `python3`, so the `python3` found on your PATH is the one that must be 3.11 or newer.
+
+Check in the regular terminal (not inside Claude Code):
+
+```bash
+python3 --version
+```
+
+If it prints `Python 3.11` or newer, such as `Python 3.12.3`, you are done. If it prints an older version, as on Ubuntu 22.04 (3.10) or Debian 11 (3.9), install 3.11 alongside the system Python: on Ubuntu 22.04, through the deadsnakes PPA or uv; on Debian 11, through uv or pyenv.
+
+Do not replace the system `/usr/bin/python3` (for example, with `update-alternatives`): Ubuntu's and Debian's own tools depend on the default Python. The routes below change `python3` for your user only.
+
+#### Ubuntu 22.04 with the deadsnakes PPA
+
+```bash
+sudo add-apt-repository ppa:deadsnakes/ppa
+sudo apt update
+sudo apt install python3.11
+```
+
+The PPA installs the `python3.11` command and leaves `python3` alone, still at 3.10. For the hooks to find 3.11 under the name `python3`, create a link in your user's program folder (this step is not on the PPA page):
+
+```bash
+mkdir -p ~/.local/bin
+ln -s /usr/bin/python3.11 ~/.local/bin/python3
+```
+
+Ubuntu's default `~/.profile` puts `~/.local/bin` at the front of the PATH when you log in, if the folder already exists. If you just created it, log out of Ubuntu and log back in.
+
+#### Ubuntu 22.04 or Debian 11 with uv
+
+uv downloads an already built Python, without `sudo`. Install uv:
+
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+Without `curl`, use `wget -qO- https://astral.sh/uv/install.sh | sh`. Then open a new terminal and install 3.11:
+
+```bash
+uv python install 3.11 --default
+```
+
+`--default` puts the `python3` and `python` commands in `~/.local/bin`, in addition to `python3.11`; without it, you only get `python3.11`. The uv documentation marks this option as experimental, and uv may show a warning about it. If `~/.local/bin` is not on your PATH, run `uv python update-shell` and open another terminal.
+
+#### Debian 11 with pyenv
+
+pyenv builds Python from source. First, install the build dependencies (the list already includes `curl` and `git`, which the pyenv installer uses):
+
+```bash
+sudo apt update; sudo apt install make build-essential libssl-dev zlib1g-dev \
+libbz2-dev libreadline-dev libsqlite3-dev curl git \
+libncursesw5-dev xz-utils tk-dev libxml2-dev libxmlsec1-dev libffi-dev liblzma-dev libzstd-dev
+```
+
+Install pyenv, set up your shell and restart it:
+
+```bash
+curl -fsSL https://pyenv.run | bash
+~/.pyenv/bin/pyenv init --install
+exec "$SHELL"
+```
+
+Install 3.11 and make it your user's default:
+
+```bash
+pyenv install 3.11
+pyenv global 3.11
+```
+
+#### Final check
+
+Open a new terminal and run `python3 --version` again: it should print something like `Python 3.11.18`. If Claude Code was open, close it and start it again from that terminal, so the hooks use the new `python3`.
+
+#### Sources
+
+Commands checked against the official pages on 2026-12-03.
+
+- [deadsnakes PPA on Launchpad](https://launchpad.net/~deadsnakes/+archive/ubuntu/ppa)
+- [Ubuntu 22.04 default `~/.profile`](https://git.launchpad.net/ubuntu/+source/bash/plain/debian/skel.profile?h=ubuntu/jammy)
+- uv: [installation](https://docs.astral.sh/uv/getting-started/installation/), [installing Python](https://docs.astral.sh/uv/guides/install-python/) and [`python3` and `python` executables](https://docs.astral.sh/uv/concepts/python-versions/#installing-python-executables)
+- pyenv: [installation and shell setup](https://github.com/pyenv/pyenv#installation), [version prefix](https://github.com/pyenv/pyenv#prefix-auto-resolution-to-the-latest-version) and [build dependencies](https://github.com/pyenv/pyenv/wiki#suggested-build-environment)
 
 ## Step 1: install the full bundle
 
@@ -297,7 +382,7 @@ Primeiro, confira se você já tem. No **terminal comum** (não dentro do Claude
 python3 --version
 ```
 
-Se aparecer algo como `Python 3.12.3`, está pronto; pule para o Passo 1. Se disser "command not found" (ou parecido), siga a parte abaixo do seu sistema.
+Se aparecer `Python 3.11` ou mais novo, como `Python 3.12.3`, está pronto; pule para o Passo 1. Desde a versão 2.3.14, o plugin precisa do Python 3.11 ou mais novo. Com um mais antigo, como o `python3` padrão do Ubuntu 22.04 (3.10) ou do Debian 11 (3.9), o aviso do `tab_pendencias` fica desligado e diz ao assistente `tab_pendencias: modulo de E/S ausente; hook inativo.`, e a checagem opcional do travessão antes do commit barra todo commit. Se disser "command not found" (ou parecido), ou mostrar uma versão mais antiga que a 3.11, siga a parte abaixo do seu sistema e confira, no fim, se o `python3 --version` mostra 3.11 ou mais novo.
 
 ### Linux
 
@@ -344,6 +429,91 @@ Este é o caso que mais pede atenção. O plugin chama o comando `python3`, e no
 - **Opção C: WSL (Subsistema do Windows para Linux).** O WSL roda um Linux de verdade dentro do Windows. Se você roda o Claude Code pelo WSL, siga as instruções de **Linux** acima; tudo funciona exatamente como no Linux. É a opção mais tranquila se você se sente à vontade com o WSL.
 
 Qualquer que seja a opção, o objetivo é o mesmo: `python3 --version` precisa imprimir uma versão.
+
+### Python 3.11 ou mais novo
+
+Desde a versão 2.3.14, o plugin precisa do Python 3.11 ou mais novo. Os hooks são invocados como `python3`, então é o `python3` encontrado no PATH que precisa ser 3.11 ou mais novo.
+
+Confira no terminal comum (fora do Claude Code):
+
+```bash
+python3 --version
+```
+
+Se aparecer `Python 3.11` ou mais novo, como `Python 3.12.3`, está pronto. Se aparecer uma versão mais antiga, como no Ubuntu 22.04 (3.10) ou no Debian 11 (3.9), instale o 3.11 ao lado do Python do sistema: no Ubuntu 22.04, pelo PPA deadsnakes ou pelo uv; no Debian 11, pelo uv ou pelo pyenv.
+
+Não troque o `/usr/bin/python3` do sistema (por exemplo, com `update-alternatives`): ferramentas do próprio Ubuntu e do Debian dependem do Python padrão. Os caminhos abaixo mudam o `python3` só para o seu usuário.
+
+#### Ubuntu 22.04 com o PPA deadsnakes
+
+```bash
+sudo add-apt-repository ppa:deadsnakes/ppa
+sudo apt update
+sudo apt install python3.11
+```
+
+O PPA instala o comando `python3.11` e não mexe no `python3`, que continua no 3.10. Para os hooks acharem o 3.11 pelo nome `python3`, crie um link na pasta de programas do seu usuário (este passo não está na página do PPA):
+
+```bash
+mkdir -p ~/.local/bin
+ln -s /usr/bin/python3.11 ~/.local/bin/python3
+```
+
+O `~/.profile` padrão do Ubuntu põe `~/.local/bin` no começo do PATH quando você entra na sessão, se a pasta já existir. Se você acabou de criá-la, encerre a sessão do Ubuntu e entre de novo.
+
+#### Ubuntu 22.04 ou Debian 11 com o uv
+
+O uv baixa um Python já compilado, sem `sudo`. Instale o uv:
+
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+Sem `curl`, use `wget -qO- https://astral.sh/uv/install.sh | sh`. Depois, abra um terminal novo e instale o 3.11:
+
+```bash
+uv python install 3.11 --default
+```
+
+O `--default` põe em `~/.local/bin` os comandos `python3` e `python`, além do `python3.11`; sem ele, você só ganha o `python3.11`. A documentação do uv marca essa opção como experimental, e o uv pode mostrar um aviso disso. Se `~/.local/bin` não estiver no PATH, rode `uv python update-shell` e abra outro terminal.
+
+#### Debian 11 com o pyenv
+
+O pyenv compila o Python a partir do código-fonte. Primeiro, instale as dependências de compilação (a lista já traz o `curl` e o `git`, que o instalador do pyenv usa):
+
+```bash
+sudo apt update; sudo apt install make build-essential libssl-dev zlib1g-dev \
+libbz2-dev libreadline-dev libsqlite3-dev curl git \
+libncursesw5-dev xz-utils tk-dev libxml2-dev libxmlsec1-dev libffi-dev liblzma-dev libzstd-dev
+```
+
+Instale o pyenv, configure o shell e reinicie-o:
+
+```bash
+curl -fsSL https://pyenv.run | bash
+~/.pyenv/bin/pyenv init --install
+exec "$SHELL"
+```
+
+Instale o 3.11 e deixe-o como padrão do seu usuário:
+
+```bash
+pyenv install 3.11
+pyenv global 3.11
+```
+
+#### Conferir no fim
+
+Abra um terminal novo e rode `python3 --version` de novo: deve aparecer algo como `Python 3.11.18`. Se o Claude Code estava aberto, feche-o e abra de novo a partir desse terminal, para os hooks usarem o `python3` novo.
+
+#### Fontes
+
+Comandos conferidos nas páginas oficiais em 03/12/2026.
+
+- [PPA deadsnakes no Launchpad](https://launchpad.net/~deadsnakes/+archive/ubuntu/ppa)
+- [`~/.profile` padrão do Ubuntu 22.04](https://git.launchpad.net/ubuntu/+source/bash/plain/debian/skel.profile?h=ubuntu/jammy)
+- uv: [instalação](https://docs.astral.sh/uv/getting-started/installation/), [instalar Python](https://docs.astral.sh/uv/guides/install-python/) e [comandos `python3` e `python`](https://docs.astral.sh/uv/concepts/python-versions/#installing-python-executables)
+- pyenv: [instalação e configuração do shell](https://github.com/pyenv/pyenv#installation), [versão pelo prefixo](https://github.com/pyenv/pyenv#prefix-auto-resolution-to-the-latest-version) e [dependências de compilação](https://github.com/pyenv/pyenv/wiki#suggested-build-environment)
 
 ## Passo 1: instalar o pacote completo
 
