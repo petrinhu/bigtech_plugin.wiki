@@ -2,7 +2,7 @@
 
 *English below · Português abaixo*
 
-> **Current version: 2.3.14.** The release notes are in the [CHANGELOG](https://github.com/petrinhu/bigtech_plugin/blob/main/CHANGELOG.md). The plugin lives only on GitHub: [github.com/petrinhu/bigtech_plugin](https://github.com/petrinhu/bigtech_plugin). The project **porte** (size band) is `early | scale | bigtech`, with `early` as the floor; the word "solo" is an old alias that becomes `early`.
+> **Current version: 2.3.15.** The release notes are in the [CHANGELOG](https://github.com/petrinhu/bigtech_plugin/blob/main/CHANGELOG.md). The plugin lives only on GitHub: [github.com/petrinhu/bigtech_plugin](https://github.com/petrinhu/bigtech_plugin). The project **porte** (size band) is `early | scale | bigtech`, with `early` as the floor; the word "solo" is an old alias that becomes `early`.
 
 Welcome to the wiki of **bigtech**, a plugin for Claude Code. This page is the entry point. If you have never used Claude Code, start with the section "What this is, in plain words" and follow the links in the index.
 
@@ -27,6 +27,14 @@ The plugin bundles three kinds of piece. Each one has its own term, explained in
 - **9 hooks** (automatic hooks): small programs that fire on their own at certain moments (for example, when a session starts or when a file is saved) to enforce quality rules.
 
 The plugin also carries its governance manuals in the `docs/house/` folder of the repository. They hold the rules of who decides what, the code standard, tests, deploy, and audits.
+
+## What changed in version 2.3.15
+
+A small fix version: only the last number of the version goes up. The moments when the hooks fire, the commands, and the phrases that call the skills stay the same. Three of the four fixes are to `--drain` in [/bigtech:tab_pendencias](Skill-tab_pendencias), the option that handles the INBOX section of `TODO.md`, the list of findings that are not in the table yet. Update the plugin; the details are in the [CHANGELOG](https://github.com/petrinhu/bigtech_plugin/blob/main/CHANGELOG.md).
+
+- **Mixed judgments in one file now go through:** with `--drain --apply`, you pass in the `--judgments-json` option a JSON file (a text format that a script reads directly) with one decision, called a judgment, for each INBOX line that has none yet: `integrate` or `split` turn the line into one or more tasks of the table, and `keep` leaves it in the INBOX, marked with a `[triage ...]` block. When the same file had `integrate` or `split` and also `keep`, the drain always failed with `classifiable_inbox_present`; now it goes through.
+- **INBOX lines read the right way, and the new `judgment_keys` line:** the `[triage ...]` block now also counts at the start of the line. A line without an ID (the short code that names each task, such as `LEG-9` in `LEG-9: text`) that is kept with `keep` no longer loses the text before its first `:`. In a line without an ID that has a `:` in its text, the judgment key, the name that points to the line in the JSON file, is now the whole text of the line, no longer the part before the `:`. Copy the key from the new `judgment_keys:` line of the drain report, which lists all the keys in full, as a JSON list.
+- **`todo_audit.py --todo` without a traceback:** in a repository that exists but that the plugin cannot check safely (see 2.3.14 below), `todo_audit.py` called with `--todo` used to end with a Python traceback (the long list of error lines that Python prints when a program crashes). Now it shows the same short line as without `--todo`, `Repositorio git nao pode ser verificado com seguranca: <motivo>.`, and ends with the same exit code 1 (the number that signals an error).
 
 ## What changed in version 2.3.14
 
@@ -283,7 +291,7 @@ The agents come in two categories. The **C-level leadership** (12) decides and c
 
 *English above · Português abaixo*
 
-> **Versão atual: 2.3.14.** As notas da versão estão no [CHANGELOG](https://github.com/petrinhu/bigtech_plugin/blob/main/CHANGELOG.md). O plugin mora só no GitHub: [github.com/petrinhu/bigtech_plugin](https://github.com/petrinhu/bigtech_plugin). O **porte** do projeto é `early | scale | bigtech`, com piso `early`; a palavra "solo" é um apelido antigo que vira `early`.
+> **Versão atual: 2.3.15.** As notas da versão estão no [CHANGELOG](https://github.com/petrinhu/bigtech_plugin/blob/main/CHANGELOG.md). O plugin mora só no GitHub: [github.com/petrinhu/bigtech_plugin](https://github.com/petrinhu/bigtech_plugin). O **porte** do projeto é `early | scale | bigtech`, com piso `early`; a palavra "solo" é um apelido antigo que vira `early`.
 
 Bem-vindo à wiki do **bigtech**, um plugin para o Claude Code. Esta página é a porta de entrada. Se você nunca usou o Claude Code, comece pela seção "O que é isto, em palavras simples" e siga pelos links do índice.
 
@@ -308,6 +316,14 @@ O plugin junta três tipos de peça. Cada uma tem um termo próprio, explicado n
 - **9 hooks** (ganchos automáticos): pequenos programas que disparam sozinhos em certos momentos (por exemplo, ao iniciar uma sessão ou ao salvar um arquivo) para aplicar regras de qualidade.
 
 O plugin traz também os seus manuais de governança, na pasta `docs/house/` do repositório. Eles guardam as regras de quem decide o quê, o padrão de código, os testes, o deploy e as auditorias.
+
+## O que mudou na versão 2.3.15
+
+Uma versão pequena de correção: só o último número da versão sobe. Os momentos em que os hooks disparam, os comandos e as frases que acionam as skills continuam iguais. Três das quatro correções estão no `--drain` da [/bigtech:tab_pendencias](Skill-tab_pendencias), a opção que trata a seção INBOX do `TODO.md`, a lista de descobertas que ainda não entraram na tabela. Atualize o plugin; o detalhe está no [CHANGELOG](https://github.com/petrinhu/bigtech_plugin/blob/main/CHANGELOG.md).
+
+- **Julgamentos misturados no mesmo arquivo passam:** com `--drain --apply`, você passa na opção `--judgments-json` um arquivo JSON (um formato de texto que um script lê direto) com uma decisão, chamada julgamento, para cada linha da INBOX que ainda não tem uma: `integrate` ou `split` transformam a linha em uma ou mais tarefas da tabela, e `keep` a deixa na INBOX, marcada com um bloco `[triage ...]`. Quando o mesmo arquivo tinha `integrate` ou `split` e também `keep`, o drain falhava sempre com `classifiable_inbox_present`; agora passa.
+- **Linhas da INBOX lidas do jeito certo e a nova linha `judgment_keys`:** o bloco `[triage ...]` passa a valer também no começo da linha. Uma linha sem ID (o código curto que identifica cada tarefa, como `LEG-9` em `LEG-9: texto`) mantida com `keep` não perde mais o texto antes do primeiro `:`. Numa linha sem ID que tem `:` no texto, a chave do julgamento, que é o nome que aponta a linha no arquivo JSON, passa a ser o texto inteiro da linha, e não mais o trecho antes do `:`. Copie a chave da nova linha `judgment_keys:` do relatório do drain, que traz todas as chaves completas numa lista em JSON.
+- **`todo_audit.py --todo` sem traceback:** num repositório que existe, mas que o plugin não consegue verificar com segurança (veja a 2.3.14, mais abaixo), o `todo_audit.py` chamado com `--todo` terminava com um traceback do Python (a lista longa de linhas de erro que o Python mostra quando um programa quebra). Agora ele mostra a mesma linha curta do caso sem `--todo`, `Repositorio git nao pode ser verificado com seguranca: <motivo>.`, e sai com o mesmo código 1 (o número que indica erro).
 
 ## O que mudou na versão 2.3.14
 
