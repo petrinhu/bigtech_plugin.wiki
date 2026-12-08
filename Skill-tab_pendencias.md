@@ -44,7 +44,7 @@ O que cada opção faz:
 - `--reorder`: recalcula a ordem quando novas tarefas entram ou as dependências mudam.
 - `--add_tests_audit`: acrescenta, só quando você pede, os itens de teste e de auditoria que você escolher (veja "Testes e auditoria: só o necessário", mais abaixo).
 - `--add`: acrescenta uma tarefa nova. O agente julga o impacto, e a skill grava a tarefa no lugar certo da tabela, ou na INBOX quando ela é ambígua ou depende de uma decisão sua.
-- `--drain`: esvazia a INBOX, integrando à tabela os itens que já dá para classificar. O que depende de decisão sua fica lá, à espera.
+- `--drain`: esvazia a INBOX, integrando à tabela os itens que já dá para classificar. O que depende de decisão sua fica lá, à espera (veja "Como o `--drain` trata a INBOX", mais abaixo).
 - `--audit`: confere a estrutura do `TODO.md` e lista os defeitos que achar. Não muda nada no arquivo.
 - `--fix`: corrige só os defeitos mecânicos que o `--audit` encontrou (por exemplo, um trecho duplicado), um tipo de cada vez e com a sua confirmação. Nunca muda o status de uma tarefa nem reordena.
 
@@ -96,6 +96,22 @@ Ou seja, assim que você termina de implementar, marque `🔍 Pendente verifica�
 **4. Reordenar é a parte cara, use com critério.** Recalcular a ordem das linhas (`/bigtech:tab_pendencias --reorder`) exige julgamento e pode acionar o time de agentes em tabelas grandes. Por isso, reordene só quando uma prioridade real mudar: surgiu uma dependência nova, a INBOX acumulou itens, ou apareceu algo urgente. No dia a dia, os passos 1 a 3 mantêm a tabela viva sem esse custo.
 
 O plugin ajuda a lembrar desses hábitos: o [Hook: tab-pendencias-reminder](Hook-tab-pendencias-reminder) avisa quando a tabela falta ou parece defasada.
+
+### Como o `--drain` trata a INBOX
+
+A INBOX guarda as descobertas que ainda não entraram na tabela. O `--drain --apply` é o modo que grava as mudanças no `TODO.md`. Nele, você passa num arquivo JSON (um formato de texto que um programa lê direto), indicado na opção `--judgments-json`, uma decisão para cada linha da INBOX que ainda não tem uma. Essa decisão se chama **julgamento**: `integrate` ou `split` transformam a linha em uma ou mais tarefas da tabela, e `keep` a deixa na INBOX, marcada com um bloco `[triage ...]`, o sinal de que a linha já passou pela triagem. No arquivo, cada julgamento leva uma **chave**, o nome que aponta a linha da INBOX a que ele se refere.
+
+A partir da versão 2.3.15:
+
+- **Julgamentos misturados funcionam:** o mesmo arquivo pode ter `integrate` ou `split` e também `keep`. Até a versão 2.3.14, essa mistura fazia o drain falhar sempre, com o erro `classifiable_inbox_present`.
+- **O bloco `[triage ...]` vale também no começo da linha:** até a versão 2.3.14, ele só era procurado depois do primeiro `:` da linha. Ele continua valendo logo depois do ID (o código curto da tarefa, como `LEG-9` em `LEG-9: texto`), e um `:` no meio do texto não muda nada.
+- **Numa linha sem ID, a chave é o texto inteiro da linha:** o trecho antes do primeiro `:` só conta como ID quando é uma palavra sem espaço e sem sinais como crase, colchete ou barra. Até a versão 2.3.14, numa linha sem ID com `:` no texto, a chave era o trecho antes do `:`, e essa linha, mantida com `keep`, perdia esse trecho.
+- **Chaves completas no relatório:** o relatório do drain, o texto que ele mostra ao rodar, lista cada linha sem decisão com a chave dela e a descrição cortada em 60 caracteres. Agora ele traz também a linha `judgment_keys: [...]`, com todas as chaves completas numa lista em JSON. Copie as chaves dali para o seu arquivo de julgamentos.
+
+Continua como antes:
+
+- **O resultado pode ser parcial, mas nada se perde:** se uma gravação falhar no meio, o drain para com erro. O que já foi gravado fica gravado, e as linhas que faltaram, inclusive as julgadas com `keep`, continuam na INBOX sem decisão. Para tentar de novo, corrija o julgamento, faça commit do `TODO.md` e rode outra vez, porque o `--apply` recusa um `TODO.md` com mudança ainda não commitada.
+- **O `--json` lê os julgamentos da entrada padrão:** com o `--drain`, a opção `--json` continua querendo dizer ler os julgamentos da entrada padrão (stdin), o canal por onde o comando recebe texto direto, sem precisar de um arquivo. Não existe opção que mostre o relatório em JSON: a parte feita para um programa ler é a linha `judgment_keys:`.
 
 ## Testes e auditoria: só o necessário
 
