@@ -2,7 +2,7 @@
 
 *English below · Português abaixo*
 
-> **Current version: 2.3.15.** The release notes are in the [CHANGELOG](https://github.com/petrinhu/bigtech_plugin/blob/main/CHANGELOG.md). The plugin lives only on GitHub: [github.com/petrinhu/bigtech_plugin](https://github.com/petrinhu/bigtech_plugin). The project **porte** (size band) is `early | scale | bigtech`, with `early` as the floor; the word "solo" is an old alias that becomes `early`.
+> **Current version: 2.4.0.** The release notes are in the [CHANGELOG](https://github.com/petrinhu/bigtech_plugin/blob/main/CHANGELOG.md). The plugin lives only on GitHub: [github.com/petrinhu/bigtech_plugin](https://github.com/petrinhu/bigtech_plugin). The project **porte** (size band) is `early | scale | bigtech`, with `early` as the floor; the word "solo" is an old alias that becomes `early`.
 
 Welcome to the wiki of **bigtech**, a plugin for Claude Code. This page is the entry point. If you have never used Claude Code, start with the section "What this is, in plain words" and follow the links in the index.
 
@@ -23,10 +23,20 @@ And there is an important safeguard: the plugin **measures the size of your proj
 The plugin bundles three kinds of piece. Each one has its own term, explained in the [Glossary](Glossario):
 
 - **71 agents**: specialists with one role each. 12 are leadership (the "C" level, the *C-level*) and 59 are operational (they do the hands-on work). Inside Claude Code, each one shows up with the prefix `bigtech:`, for example `bigtech:celso-ceo`.
-- **15 skills** (command skills): shortcuts that you type inside Claude Code to trigger ready-made flows. Every one starts with `/bigtech:` and the skill name, for example `/bigtech:bigtech` or `/bigtech:tab_pendencias`.
-- **9 hooks** (automatic hooks): small programs that fire on their own at certain moments (for example, when a session starts or when a file is saved) to enforce quality rules.
+- **16 skills** (command skills): shortcuts that you type inside Claude Code to trigger ready-made flows. Every one starts with `/bigtech:` and the skill name, for example `/bigtech:bigtech` or `/bigtech:tab_pendencias`.
+- **11 hooks** (automatic hooks): small programs that fire on their own at certain moments (for example, when a session starts or when a file is saved) to enforce quality rules.
 
 The plugin also carries its governance manuals in the `docs/house/` folder of the repository. They hold the rules of who decides what, the code standard, tests, deploy, and audits.
+
+## What changed in version 2.4.0
+
+A version with new features: the middle number of the version goes up, because it brings a new skill and two new hooks. Update the plugin; the details are in the [CHANGELOG](https://github.com/petrinhu/bigtech_plugin/blob/main/CHANGELOG.md).
+
+- **A new skill, `/bigtech:autopilot`:** a switch for autonomous work in the current project, with or without git, that only you turn on, by typing the command at the start of a prompt (`/bigtech:autopilot` or `/autopilot`). Claude never triggers it on its own. Its options are `--on` (on with no time limit, until `--off`), `--sleep` (asleep for 10 hours: the session does not stop to ask you, and its questions wait in a queue), `--wake` or `--awake` (back to on, with the queue delivered), `--yolo` (8 hours with six irreversible classes; highly NOT recommended), `--off`, and `--status`. While the flag is active, a banner line shows its state at every prompt. It runs only on Linux, WSL included, and macOS. See [Commands and parameters](Comandos).
+- **A guard that only denies:** a new hook runs before every tool call and only denies. It blocks what an agent could use to turn the flag on by itself, change the plugin, or switch it off, and it grants nothing: without gates that read the flag (hooks of your own, outside the plugin, that grant permissions), every permission prompt still appears. Even with no flag, it denies terminal control, such as `tmux send-keys`, an interactive `claude` started by an agent, and a Bash command over 64 KiB that carries a protected name or runs a shell, an interpreter, or a similar program. The check that the order came from you, typed, is a best effort, not a proof; the risk that remains is declared in the CHANGELOG, under Security.
+- **The due-queue notice:** when `--wake`, or `--on` from sleep, wakes the project, the hook's note brings the line `Fila devida` (queue due), and the skill delivers the queue before it moves on.
+- **The sleep now comes from the autopilot:** the sleep of [/bigtech:eficacia](Skill-eficacia) now comes from `/bigtech:autopilot --sleep` and holds only for the sessions of that project. `vigia.sh dormir`, `vigia.sh acordar`, and the automatic flag that turned the sleep on when the screen stayed locked are gone, and the eficacia skill no longer answers to the phrases "going to sleep" ("vou dormir") and "queue the questions and keep going" ("enfileire as perguntas e siga"). The timer stays, for the watch on the sessions.
+- **Upgrade note:** a sleep turned on with the old `vigia.sh dormir` stops counting, so type `/bigtech:autopilot --sleep`; the items already in the queue come out at `/bigtech:autopilot --wake`. If you use the eficacia timer, run `vigia.sh instalar` again from the new version's folder, because the old copy still follows the locked screen and can archive the queue when you unlock it.
 
 ## What changed in version 2.3.15
 
@@ -119,9 +129,10 @@ These are small fix versions: only the last number of the version goes up. The n
 - [Glossary](Glossario): the meaning of each technical term, explained from scratch.
 - [Installation](Instalacao): how to install the plugin, step by step.
 - [Usage](Uso): how to use it day to day, with examples.
+- [Commands and parameters](Comandos): every command of the plugin, with its parameters and examples.
 - [Agent page template](_TEMPLATE-agente): the format every agent page follows (reference for those who maintain the wiki).
 
-### The 15 skills (commands)
+### The 16 skills (commands)
 
 **Orchestration (they coordinate many agents)**
 
@@ -149,8 +160,9 @@ These are small fix versions: only the last number of the version goes up. The n
 - [Skill: /bigtech:watchcode](Skill-watchcode): watches for real crashes while the agents write code (Linux with systemd only).
 - [Skill: /bigtech:manter_ligado](Skill-manter_ligado): keeps the connection alive with the lid closed and saves the sessions at 5% battery (Linux with systemd only).
 - [Skill: /bigtech:eficacia](Skill-eficacia): more useful work for less spend: a watcher with no AI model checks the sessions, and questions go to a queue while you are away (the timer runs only on Linux with systemd).
+- [Skill: /bigtech:autopilot](Comandos): a switch for autonomous work in the current project, which only you turn on, by typing the command; it is described on the commands page (Linux, WSL included, and macOS only).
 
-### The 9 hooks (automatic hooks)
+### The 11 hooks (automatic hooks)
 
 - [Hook: tdd-guard](Hook-tdd-guard): prevents writing production code without first having a failing test.
 - [Hook: tdd-runner](Hook-tdd-runner): runs the tests on its own after each change.
@@ -158,11 +170,13 @@ These are small fix versions: only the last number of the version goes up. The n
 - [Hook: bigtech-porte-reminder](Hook-bigtech-porte-reminder): reminds you to measure the size of the project.
 - [Hook: tab-pendencias-reminder](Hook-tab-pendencias-reminder): reminds you to create the task table and to keep it up to date.
 - [Hook: bigtech-reinforce](Hook-bigtech-reinforce): keeps the plugin in the correct mode on every message.
+- [Hook: autopilot-cmd](Comandos): reads the `/bigtech:autopilot` command that you type, writes the autopilot flag after the origin check, and adds a banner line to each prompt while the flag is on.
+- [Hook: autopilot-guarda](Comandos): runs before every tool call and only denies: it blocks what an agent could use to set the autopilot flag by itself, change the plugin or switch it off.
 - [Hook: lider-dormindo](Skill-eficacia): while you are away, turns a question to you into an entry in a queue, so the session does not stop and wait.
 - [Hook: permissao](Skill-eficacia): while you are away, writes a permission request into the same queue and lets the session move on to other work.
 - [Hook: fim-turno](Skill-eficacia): while you are away, keeps the session working on the next task that does not depend on you, instead of stopping.
 
-The task-table reminder has two parts, so inside the plugin there are 10 hook scripts. The last three are the "leader asleep" lock, explained on the page of the [/bigtech:eficacia](Skill-eficacia) skill; without the lock, they stay silent. In the file `hooks/hooks.json`, where the plugin tells Claude Code which script to run at each moment, the 10 scripts take up 12 entries, because each part of the task-table reminder runs at two moments: when a session starts and when you send a message.
+The task-table reminder has two parts, so inside the plugin there are 12 hook scripts. The last three are the "leader asleep" lock, explained on the page of the [/bigtech:eficacia](Skill-eficacia) skill; without the lock, they stay silent. In the file `hooks/hooks.json`, where the plugin tells Claude Code which script to run at each moment, the 12 scripts take up 14 entries, because each part of the task-table reminder runs at two moments: when a session starts and when you send a message.
 
 ### The 71 agents
 
@@ -291,7 +305,7 @@ The agents come in two categories. The **C-level leadership** (12) decides and c
 
 *English above · Português abaixo*
 
-> **Versão atual: 2.3.15.** As notas da versão estão no [CHANGELOG](https://github.com/petrinhu/bigtech_plugin/blob/main/CHANGELOG.md). O plugin mora só no GitHub: [github.com/petrinhu/bigtech_plugin](https://github.com/petrinhu/bigtech_plugin). O **porte** do projeto é `early | scale | bigtech`, com piso `early`; a palavra "solo" é um apelido antigo que vira `early`.
+> **Versão atual: 2.4.0.** As notas da versão estão no [CHANGELOG](https://github.com/petrinhu/bigtech_plugin/blob/main/CHANGELOG.md). O plugin mora só no GitHub: [github.com/petrinhu/bigtech_plugin](https://github.com/petrinhu/bigtech_plugin). O **porte** do projeto é `early | scale | bigtech`, com piso `early`; a palavra "solo" é um apelido antigo que vira `early`.
 
 Bem-vindo à wiki do **bigtech**, um plugin para o Claude Code. Esta página é a porta de entrada. Se você nunca usou o Claude Code, comece pela seção "O que é isto, em palavras simples" e siga pelos links do índice.
 
@@ -312,10 +326,20 @@ E tem um cuidado importante: o plugin **mede o tamanho do seu projeto** e só li
 O plugin junta três tipos de peça. Cada uma tem um termo próprio, explicado no [Glossário](Glossario):
 
 - **71 agentes** (em inglês, *agents*): especialistas com um cargo cada. 12 são da liderança (nível "C", os *C-level*) e 59 são operacionais (fazem o trabalho de mão na massa). Dentro do Claude Code, cada um aparece com o prefixo `bigtech:`, por exemplo `bigtech:celso-ceo`.
-- **15 skills** (habilidades de comando): atalhos que você digita dentro do Claude Code para acionar fluxos prontos. Todas começam com `/bigtech:` e o nome da skill, por exemplo `/bigtech:bigtech` ou `/bigtech:tab_pendencias`.
-- **9 hooks** (ganchos automáticos): pequenos programas que disparam sozinhos em certos momentos (por exemplo, ao iniciar uma sessão ou ao salvar um arquivo) para aplicar regras de qualidade.
+- **16 skills** (habilidades de comando): atalhos que você digita dentro do Claude Code para acionar fluxos prontos. Todas começam com `/bigtech:` e o nome da skill, por exemplo `/bigtech:bigtech` ou `/bigtech:tab_pendencias`.
+- **11 hooks** (ganchos automáticos): pequenos programas que disparam sozinhos em certos momentos (por exemplo, ao iniciar uma sessão ou ao salvar um arquivo) para aplicar regras de qualidade.
 
 O plugin traz também os seus manuais de governança, na pasta `docs/house/` do repositório. Eles guardam as regras de quem decide o quê, o padrão de código, os testes, o deploy e as auditorias.
+
+## O que mudou na versão 2.4.0
+
+Uma versão com novidades: o número do meio da versão sobe, porque ela traz uma skill nova e dois hooks novos. Atualize o plugin; o detalhe está no [CHANGELOG](https://github.com/petrinhu/bigtech_plugin/blob/main/CHANGELOG.md).
+
+- **Uma skill nova, `/bigtech:autopilot`:** uma chave de trabalho autônomo no projeto atual, com ou sem git, que só você liga, digitando o comando no começo de um prompt (`/bigtech:autopilot` ou `/autopilot`). O Claude nunca a aciona sozinho. As opções são `--on` (ligado sem prazo, até o `--off`), `--sleep` (dormindo por 10 horas: a sessão não para para perguntar, e as perguntas esperam numa fila), `--wake` ou `--awake` (volta ao on, com a fila entregue), `--yolo` (8 horas com seis classes irreversíveis; altamente NÃO recomendado), `--off` e `--status`. Enquanto a bandeira vale, uma linha de banner mostra o estado dela a cada prompt. Roda só no Linux, WSL incluído, e no macOS. Veja [Comandos e parâmetros](Comandos).
+- **Uma guarda que só nega:** um hook novo roda antes de cada chamada de ferramenta e só nega. Ele barra o que um agente usaria para ligar a bandeira sozinho, alterar o plugin ou desligá-lo, e não concede nada: sem gates que leiam a bandeira (hooks seus, fora do plugin, que concedem permissões), todo pedido de permissão continua aparecendo. Mesmo sem bandeira, ele nega o controle de terminal, como o `tmux send-keys`, um `claude` interativo aberto por um agente e um comando do Bash com mais de 64 KiB que traga um nome protegido ou rode um shell, um interpretador ou um programa parecido. A conferência de que a ordem veio de você, digitada, é um esforço de defesa, não uma prova; o risco que sobra está declarado no CHANGELOG, em Security.
+- **O aviso de fila devida:** quando o `--wake`, ou o `--on` a partir do sono, acorda o projeto, a nota do hook traz a linha `Fila devida`, e a skill entrega a fila antes de seguir.
+- **O sono passa a vir do autopilot:** o sono da [/bigtech:eficacia](Skill-eficacia) passa a vir do `/bigtech:autopilot --sleep` e vale só para as sessões daquele projeto. Saem o `vigia.sh dormir`, o `vigia.sh acordar` e a bandeira automática, que ligava o sono quando a tela ficava bloqueada, e a skill eficacia deixa de responder às frases "vou dormir" e "enfileire as perguntas e siga". O timer continua, para a vigia das sessões.
+- **Nota de atualização:** um sono ligado pelo antigo `vigia.sh dormir` deixa de valer, então digite `/bigtech:autopilot --sleep`; os itens que já estão na fila saem no `/bigtech:autopilot --wake`. Se você usa o timer da eficacia, rode o `vigia.sh instalar` de novo a partir da pasta da versão nova, porque a cópia antiga ainda segue a tela bloqueada e pode arquivar a fila quando você a desbloqueia.
 
 ## O que mudou na versão 2.3.15
 
@@ -408,9 +432,10 @@ São versões pequenas de correção: só o último número da versão sobe. O n
 - [Glossário](Glossario): o significado de cada termo técnico, explicado do zero.
 - [Instalação](Instalacao): como instalar o plugin, passo a passo.
 - [Uso](Uso): como usar no dia a dia, com exemplos.
+- [Comandos e parâmetros](Comandos): todos os comandos do plugin, com os parâmetros e exemplos.
 - [Modelo de página de agente](_TEMPLATE-agente): o formato que toda página de agente segue (referência para quem mantém a wiki).
 
-### As 15 skills (comandos)
+### As 16 skills (comandos)
 
 **Orquestração (coordenam vários agentes)**
 
@@ -438,8 +463,9 @@ São versões pequenas de correção: só o último número da versão sobe. O n
 - [Skill: /bigtech:watchcode](Skill-watchcode): vigia crashes reais enquanto os agentes programam (só Linux com systemd).
 - [Skill: /bigtech:manter_ligado](Skill-manter_ligado): mantém a conexão viva com a tampa fechada e salva as sessões com 5% de bateria (só Linux com systemd).
 - [Skill: /bigtech:eficacia](Skill-eficacia): mais trabalho útil pelo menor gasto: um vigia sem IA confere as sessões, e as perguntas vão para uma fila enquanto você está fora (o timer só roda em Linux com systemd).
+- [Skill: /bigtech:autopilot](Comandos): uma chave de trabalho autônomo no projeto atual, que só você liga, digitando o comando; está descrita na página de comandos (só Linux, WSL incluído, e macOS).
 
-### Os 9 hooks (ganchos automáticos)
+### Os 11 hooks (ganchos automáticos)
 
 - [Hook: tdd-guard](Hook-tdd-guard): impede escrever código de produção sem antes ter um teste que falha.
 - [Hook: tdd-runner](Hook-tdd-runner): roda os testes sozinho depois de cada alteração.
@@ -447,11 +473,13 @@ São versões pequenas de correção: só o último número da versão sobe. O n
 - [Hook: bigtech-porte-reminder](Hook-bigtech-porte-reminder): lembra de medir o tamanho do projeto.
 - [Hook: tab-pendencias-reminder](Hook-tab-pendencias-reminder): lembra de criar a tabela de tarefas e de mantê-la em dia.
 - [Hook: bigtech-reinforce](Hook-bigtech-reinforce): mantém o plugin no modo correto a cada mensagem.
+- [Hook: autopilot-cmd](Comandos): lê o comando `/bigtech:autopilot` que você digita, grava a bandeira do autopilot depois da conferência de origem e acrescenta uma linha de banner a cada prompt enquanto a bandeira vale.
+- [Hook: autopilot-guarda](Comandos): roda antes de cada chamada de ferramenta e só nega: barra o que um agente usaria para ligar a bandeira do autopilot sozinho, alterar o plugin ou desligá-lo.
 - [Hook: lider-dormindo](Skill-eficacia): enquanto você está fora, transforma uma pergunta a você num item de uma fila, para a sessão não parar esperando.
 - [Hook: permissao](Skill-eficacia): enquanto você está fora, anota um pedido de permissão na mesma fila e deixa a sessão seguir com outro trabalho.
 - [Hook: fim-turno](Skill-eficacia): enquanto você está fora, mantém a sessão trabalhando na próxima tarefa que não depende de você, em vez de parar.
 
-O lembrete da tabela de tarefas tem duas partes, então, por dentro do plugin, são 10 scripts de hook. Os três últimos são a trava "líder dormindo", explicada na página da skill [/bigtech:eficacia](Skill-eficacia); sem a trava, eles ficam em silêncio. No arquivo `hooks/hooks.json`, onde o plugin diz ao Claude Code qual script rodar em cada momento, os 10 scripts ocupam 12 entradas, porque cada parte do lembrete da tabela de tarefas roda em dois momentos: quando a sessão começa e quando você envia uma mensagem.
+O lembrete da tabela de tarefas tem duas partes, então, por dentro do plugin, são 12 scripts de hook. Os três últimos são a trava "líder dormindo", explicada na página da skill [/bigtech:eficacia](Skill-eficacia); sem a trava, eles ficam em silêncio. No arquivo `hooks/hooks.json`, onde o plugin diz ao Claude Code qual script rodar em cada momento, os 12 scripts ocupam 14 entradas, porque cada parte do lembrete da tabela de tarefas roda em dois momentos: quando a sessão começa e quando você envia uma mensagem.
 
 ### Os 71 agentes
 

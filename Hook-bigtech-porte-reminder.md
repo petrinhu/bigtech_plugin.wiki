@@ -4,7 +4,7 @@ Esta página explica o hook `bigtech_porte_reminder.py` de forma didática. Se a
 
 ## O que é um hook
 
-Um **hook** (gancho automático) é um pequeno programa que dispara sozinho em um momento específico, sem você pedir. O **bigtech** traz 9 hooks; este é um deles.
+Um **hook** (gancho automático) é um pequeno programa que dispara sozinho em um momento específico, sem você pedir. O **bigtech** traz 11 hooks; este é um deles.
 
 ## O que o bigtech-porte-reminder faz
 

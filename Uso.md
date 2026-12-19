@@ -6,13 +6,13 @@ This page teaches you how to use the **bigtech** plugin day to day, with simple 
 
 ## The general idea
 
-You do not need to memorize anything. The plugin has **15 skills** (ready-made flows), and you trigger one by typing, inside Claude Code, a slash, the prefix `bigtech:`, and the skill name. For example: `/bigtech:bigtech`. The prefix is the plugin name; it keeps the plugin's skills apart from skills with the same name that come from elsewhere.
+You do not need to memorize anything. The plugin has **16 skills** (ready-made flows), and you trigger one by typing, inside Claude Code, a slash, the prefix `bigtech:`, and the skill name. For example: `/bigtech:bigtech`. The prefix is the plugin name; it keeps the plugin's skills apart from skills with the same name that come from elsewhere.
 
 For most skills, you can also just describe what you want in plain language. Each of those skills carries a description with the phrases that call for it, and Claude reads those descriptions to pick the right skill.
 
-Five skills are the exception: `/bigtech:dr-advogado`, `/bigtech:dr-medico-perito`, `/bigtech:dr-medico-psiquiatra`, `/bigtech:dr-medico-trabalho`, and `/bigtech:learning-designer`. Since version 2.3.0, Claude does not trigger them on its own; they run only when you type the command yourself, for example `/bigtech:dr-advogado "summarize this lawsuit"`.
+Six skills are the exception: `/bigtech:dr-advogado`, `/bigtech:dr-medico-perito`, `/bigtech:dr-medico-psiquiatra`, `/bigtech:dr-medico-trabalho`, `/bigtech:learning-designer`, and `/bigtech:autopilot`. Claude does not trigger them on its own (the first five since version 2.3.0, and the autopilot since it arrived, in version 2.4.0); they run only when you type the command yourself, for example `/bigtech:dr-advogado "summarize this lawsuit"`.
 
-The 15 skills come in four groups:
+The 16 skills come in four groups:
 
 | Skill | What it is for | Example of a request |
 |---|---|---|
@@ -34,9 +34,10 @@ The 15 skills come in four groups:
 | **Operational tools** | | |
 | `/bigtech:watchcode` | Watches for real crashes while the agents write code | "watch for crashes while you code" |
 | `/bigtech:manter_ligado` | Keeps the connection alive with the lid closed | "I am putting the laptop in my backpack" |
-| `/bigtech:eficacia` | More useful work for less spend: watches the sessions and queues the questions while you are away | "I am going to sleep", "open a manager session" |
+| `/bigtech:eficacia` | More useful work for less spend: watches the sessions and queues the questions while you are away | "open a manager session" |
+| `/bigtech:autopilot` | Autonomous work in the current project, which only you turn on, by typing the command | only the typed command, such as `/bigtech:autopilot --on` |
 
-Each skill has its own page with more detail; the full list is on the [Home](Home) page.
+Each skill except `/bigtech:autopilot` has its own page with more detail; the full list is on the [Home](Home) page. The [Commands and parameters](Comandos) page lists every command with its parameters and examples, the autopilot included.
 
 ## Starting a project: `/bigtech:bigtech`
 
@@ -116,9 +117,9 @@ The table is written to the `TODO.md` file at the root of the project. To keep i
 - **Watching the machine:** `/bigtech:watchcode --on` watches for crashes while the agents work; `/bigtech:watchcode --off` turns it off and gives a summary.
 - **Laptop in the backpack:** `/bigtech:manter_ligado --on` keeps the connection alive with the lid closed; `--off` gives back the normal power behavior.
 - **Agents that went quiet:** [`/bigtech:eficacia --sessao`](Skill-eficacia) checks every 5 minutes whether the agents have stopped and why.
-- **Sessions that stop and wait for you:** `/bigtech:eficacia --gerente` turns a session into the manager of the others; when you say "I am going to sleep", the questions go to a queue and the work goes on.
+- **Sessions that stop and wait for you:** `/bigtech:eficacia --gerente` turns a session into the manager of the others; while the project sleeps, after you type `/bigtech:autopilot --sleep`, the questions go to a queue and the work goes on.
 
-The operational tools take their options with two dashes (`--on`, `--off`, `--status`); the old form, without the dashes, still works.
+The operational tools take their options with two dashes (`--on`, `--off`, `--status`); the old form, without the dashes, still works, except in `/bigtech:autopilot`, which takes only the form with dashes.
 
 ## Speaking in plain language, without a command
 
@@ -128,7 +129,7 @@ For most skills, you are not required to remember the commands. You can simply w
 - "I am going to create a sign-up system." Claude picks `/bigtech:proj_software`.
 - "What is still left to do here?" Claude picks `/bigtech:tab_pendencias`.
 
-This works because most skills show Claude a description of the requests they serve. The five exceptions named at the start of this page (the four medical-expert and legal shortcuts, and `/bigtech:learning-designer`) run only when you type the command. For requests about assembling or managing the team, the [bigtech-reinforce](Hook-bigtech-reinforce) hook also reinforces the way to `/bigtech:bigtech`.
+This works because most skills show Claude a description of the requests they serve. The six exceptions named at the start of this page (the four medical-expert and legal shortcuts, `/bigtech:learning-designer`, and `/bigtech:autopilot`) run only when you type the command. For requests about assembling or managing the team, the [bigtech-reinforce](Hook-bigtech-reinforce) hook also reinforces the way to `/bigtech:bigtech`.
 
 ## You are the one in charge
 
@@ -166,13 +167,13 @@ Esta página ensina a usar o plugin **bigtech** no dia a dia, com exemplos simpl
 
 ## A ideia geral
 
-Você não precisa decorar nada. O plugin tem **15 skills** (fluxos prontos), e você aciona uma digitando, dentro do Claude Code, uma barra, o prefixo `bigtech:` e o nome da skill. Por exemplo: `/bigtech:bigtech`. O prefixo é o nome do plugin; ele separa as skills do plugin de skills de mesmo nome que venham de outro lugar.
+Você não precisa decorar nada. O plugin tem **16 skills** (fluxos prontos), e você aciona uma digitando, dentro do Claude Code, uma barra, o prefixo `bigtech:` e o nome da skill. Por exemplo: `/bigtech:bigtech`. O prefixo é o nome do plugin; ele separa as skills do plugin de skills de mesmo nome que venham de outro lugar.
 
 Para a maioria das skills, também dá para apenas descrever o que você quer em português. Cada uma delas traz uma descrição com as frases que pedem por ela, e o Claude lê essas descrições para escolher a skill certa.
 
-Cinco skills são a exceção: `/bigtech:dr-advogado`, `/bigtech:dr-medico-perito`, `/bigtech:dr-medico-psiquiatra`, `/bigtech:dr-medico-trabalho` e `/bigtech:learning-designer`. Desde a versão 2.3.0, o Claude não as aciona sozinho; elas só rodam quando você mesmo digita o comando, por exemplo `/bigtech:dr-advogado "resuma este processo"`.
+Seis skills são a exceção: `/bigtech:dr-advogado`, `/bigtech:dr-medico-perito`, `/bigtech:dr-medico-psiquiatra`, `/bigtech:dr-medico-trabalho`, `/bigtech:learning-designer` e `/bigtech:autopilot`. O Claude não as aciona sozinho (as cinco primeiras desde a versão 2.3.0, e o autopilot desde que chegou, na versão 2.4.0); elas só rodam quando você mesmo digita o comando, por exemplo `/bigtech:dr-advogado "resuma este processo"`.
 
-As 15 skills vêm em quatro grupos:
+As 16 skills vêm em quatro grupos:
 
 | Skill | Para que serve | Exemplo de pedido |
 |---|---|---|
@@ -194,9 +195,10 @@ As 15 skills vêm em quatro grupos:
 | **Ferramentas operacionais** | | |
 | `/bigtech:watchcode` | Vigia crashes reais enquanto os agentes programam | "vigia os crashes enquanto você coda" |
 | `/bigtech:manter_ligado` | Mantém a conexão viva com a tampa fechada | "vou pôr o laptop na mochila" |
-| `/bigtech:eficacia` | Mais trabalho útil pelo menor gasto: vigia as sessões e enfileira as perguntas enquanto você está fora | "vou dormir", "abra uma sessão de gerência" |
+| `/bigtech:eficacia` | Mais trabalho útil pelo menor gasto: vigia as sessões e enfileira as perguntas enquanto você está fora | "abra uma sessão de gerência" |
+| `/bigtech:autopilot` | Trabalho autônomo no projeto atual, que só você liga, digitando o comando | só o comando digitado, como `/bigtech:autopilot --on` |
 
-Cada skill tem sua própria página com mais detalhes; a lista completa está na [Home](Home).
+Cada skill, menos a `/bigtech:autopilot`, tem sua própria página com mais detalhes; a lista completa está na [Home](Home). A página [Comandos e parâmetros](Comandos) traz todos os comandos com os parâmetros e exemplos, o autopilot incluído.
 
 ## Começando um projeto: `/bigtech:bigtech`
 
@@ -276,9 +278,9 @@ A tabela é gravada no arquivo `TODO.md` na raiz do projeto. Para mantê-la viva
 - **Vigiar a máquina:** `/bigtech:watchcode --on` vigia crashes enquanto os agentes trabalham; `/bigtech:watchcode --off` desliga e dá um resumo.
 - **Laptop na mochila:** `/bigtech:manter_ligado --on` mantém a conexão viva com a tampa fechada; `--off` devolve o comportamento normal de energia.
 - **Agentes que ficaram calados:** [`/bigtech:eficacia --sessao`](Skill-eficacia) confere a cada 5 minutos se os agentes pararam e por quê.
-- **Sessões que param esperando você:** `/bigtech:eficacia --gerente` transforma uma sessão em gerente das outras; quando você diz "vou dormir", as perguntas vão para uma fila e o trabalho segue.
+- **Sessões que param esperando você:** `/bigtech:eficacia --gerente` transforma uma sessão em gerente das outras; enquanto o projeto dorme, depois que você digita `/bigtech:autopilot --sleep`, as perguntas vão para uma fila e o trabalho segue.
 
-As ferramentas operacionais recebem as opções com dois traços (`--on`, `--off`, `--status`); a forma antiga, sem os traços, continua aceita.
+As ferramentas operacionais recebem as opções com dois traços (`--on`, `--off`, `--status`); a forma antiga, sem os traços, continua aceita, menos na `/bigtech:autopilot`, que só aceita a forma com traços.
 
 ## Falando em português, sem comando
 
@@ -288,7 +290,7 @@ Para a maioria das skills, você não é obrigado a lembrar dos comandos. Pode s
 - "Vou criar um sistema de cadastro." O Claude escolhe a `/bigtech:proj_software`.
 - "O que ainda falta fazer aqui?" O Claude escolhe a `/bigtech:tab_pendencias`.
 
-Isso funciona porque a maioria das skills mostra ao Claude uma descrição dos pedidos que atende. As cinco exceções citadas no começo desta página (os quatro atalhos de perícia médica e jurídico e a `/bigtech:learning-designer`) só rodam quando você digita o comando. Nos pedidos de montar ou gerenciar a equipe, o hook [bigtech-reinforce](Hook-bigtech-reinforce) também reforça o caminho até a `/bigtech:bigtech`.
+Isso funciona porque a maioria das skills mostra ao Claude uma descrição dos pedidos que atende. As seis exceções citadas no começo desta página (os quatro atalhos de perícia médica e jurídico, a `/bigtech:learning-designer` e a `/bigtech:autopilot`) só rodam quando você digita o comando. Nos pedidos de montar ou gerenciar a equipe, o hook [bigtech-reinforce](Hook-bigtech-reinforce) também reforça o caminho até a `/bigtech:bigtech`.
 
 ## Quem manda é você
 

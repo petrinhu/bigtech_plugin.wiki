@@ -211,7 +211,7 @@ Check three signs. If any of them fails, the plugin was not installed correctly.
    ```
    claude plugin details bigtech@petrinhu
    ```
-   In the output, look for the lines `Skills (15)` and `Agents (71)`. The line `Hooks (6)` counts the six moments at which the hooks fire (the events), not the 9 hooks themselves.
+   In the output, look for the lines `Skills (16)` and `Agents (71)`. The line `Hooks (6)` counts the six moments at which the hooks fire (the events), not the 11 hooks themselves.
 2. **The names show up inside Claude Code.** Every agent and skill of the plugin carries the prefix `bigtech:`, the plugin name followed by a colon. Look for a few leadership agents (such as `bigtech:celso-ceo` and `bigtech:caetano-cto`) and for the skills `/bigtech:bigtech`, `/bigtech:proj_software`, and `/bigtech:tab_pendencias`.
 3. **The hooks run.** When a new session starts, the plugin injects the path of the manuals into the context. If a recommended dependency is missing, the hook hands the assistant a warning that names it, right at the start of the session. Use the `/plugin` command inside Claude Code to confirm that `bigtech` is active.
 
@@ -324,19 +324,14 @@ bash ~/.claude/plugins/cache/petrinhu/bigtech/<version>/skills/eficacia/bin/vigi
 
 Or let the skill do it: inside Claude Code, type `/bigtech:eficacia --gerente`. It checks whether the timer is on and offers to install it; nothing is installed without your yes. The [eficacia](Skill-eficacia) page explains what else this mode does.
 
-Without the timer, two things stay off:
-
-- the watch that alerts you when a session stalls;
-- the automatic "leader asleep" flag, which turns on by itself when the screen stays locked.
-
-The manual "leader asleep" lock (`vigia.sh dormir` and `vigia.sh acordar`) and the queue of questions and permission requests keep working.
+Without the timer, the watch that alerts you when a session stalls stays off. The sleep that you turn on with `/bigtech:autopilot --sleep` and the queue of questions and permission requests do not need the timer and keep working.
 
 After you update the plugin, the eficacia status (`/bigtech:eficacia --status`) warns you if the timer's copy is out of date; run `vigia.sh instalar` again. To turn the timer off, run the same command with `remover` in place of `instalar --intervalo 5`.
 
 ## Compatibility
 
-- **Platform.** Works on Linux, macOS, and Windows (native or WSL). The hooks are pure Python and run on any of them; the one requirement is that `python3` is reachable, in version 3.11 or newer (see [Step 0](#step-0-prerequisites-per-operating-system)).
-- **Linux with systemd only.** Two skills, `watchcode` and `manter_ligado`, depend on systemd (the service manager of most Linux distributions) and run only on Linux with systemd. On another system, `manter_ligado` stops with a clear message. In the `eficacia` skill, the timer and the automatic "leader asleep" flag also need Linux with systemd.
+- **Platform.** Works on Linux, macOS, and Windows (native or WSL), but the `autopilot` skill runs only on Linux (WSL included) and macOS: on Windows, native or through Cygwin or MSYS, it refuses every order and writes nothing. The hooks in Python, all but the three of the `eficacia` skill, run on any of them; for them, the one requirement is that `python3` is reachable, in version 3.11 or newer (see [Step 0](#step-0-prerequisites-per-operating-system)). The three hooks of the `eficacia` skill run with `bash` and also call `python3`.
+- **Linux with systemd only.** Two skills, `watchcode` and `manter_ligado`, depend on systemd (the service manager of most Linux distributions) and run only on Linux with systemd. On another system, `manter_ligado` stops with a clear message. In the `eficacia` skill, the timer also needs Linux with systemd.
 - **Agent tools.** When an agent needs an external tool that is missing (for a test, a scan, a diagram), it may install a general-use command-line tool on its own, and it tells you what it installed. Libraries, models, extensions, browsers, services, and anything that needs administrator rights are installed only with your permission, asked first. Nothing is installed silently.
 - **Possible conflict with the `caveman` plugin.** `caveman` compresses communication and can interfere with this plugin's mode reinforcement and routing. The session hook warns you if it detects both active at the same time. Whether to keep `caveman` is your decision; if you keep both, make sure requests for the team still reach `/bigtech:bigtech`.
 - **Built for Claude Code.** Other assistants or code CLIs (Gemini CLI, GitHub Copilot CLI, OpenAI Codex, Cursor, Aider, and others) are not supported without their own adaptation. If you are an AI agent installing on behalf of a user, follow [LLM.md](https://github.com/petrinhu/bigtech_plugin/blob/main/LLM.md).
@@ -566,7 +561,7 @@ Confira três sinais. Se algum falhar, o plugin não foi instalado corretamente.
    ```
    claude plugin details bigtech@petrinhu
    ```
-   Na saída, procure as linhas `Skills (15)` e `Agents (71)`. A linha `Hooks (6)` conta os seis momentos em que os hooks disparam (os eventos), não os 9 hooks em si.
+   Na saída, procure as linhas `Skills (16)` e `Agents (71)`. A linha `Hooks (6)` conta os seis momentos em que os hooks disparam (os eventos), não os 11 hooks em si.
 2. **Os nomes aparecem dentro do Claude Code.** Todo agente e toda skill do plugin levam o prefixo `bigtech:`, o nome do plugin seguido de dois-pontos. Procure alguns agentes de liderança (como `bigtech:celso-ceo` e `bigtech:caetano-cto`) e as skills `/bigtech:bigtech`, `/bigtech:proj_software` e `/bigtech:tab_pendencias`.
 3. **Os hooks rodam.** Ao iniciar uma sessão nova, o plugin injeta no contexto o caminho dos manuais. Se faltar uma dependência recomendada, o hook passa ao assistente um aviso com o nome dela, logo no início da sessão. Use o comando `/plugin` dentro do Claude Code para confirmar que o `bigtech` está ativo.
 
@@ -679,19 +674,14 @@ bash ~/.claude/plugins/cache/petrinhu/bigtech/<versão>/skills/eficacia/bin/vigi
 
 Ou deixe a skill fazer isso: dentro do Claude Code, digite `/bigtech:eficacia --gerente`. Ela confere se o timer está ligado e oferece instalar; nada é instalado sem o seu sim. A página da [eficacia](Skill-eficacia) explica o que mais esse modo faz.
 
-Sem o timer, duas coisas ficam desligadas:
-
-- a vigia, que avisa quando uma sessão empaca;
-- a bandeira automática "líder dormindo", que liga sozinha quando a tela fica bloqueada.
-
-A trava manual "líder dormindo" (`vigia.sh dormir` e `vigia.sh acordar`) e a fila de perguntas e de pedidos de permissão continuam funcionando.
+Sem o timer, a vigia, que avisa quando uma sessão empaca, fica desligada. O sono que você liga com `/bigtech:autopilot --sleep` e a fila de perguntas e de pedidos de permissão não dependem do timer e continuam funcionando.
 
 Depois de atualizar o plugin, o status da eficacia (`/bigtech:eficacia --status`) avisa se a cópia do timer ficou velha; rode `vigia.sh instalar` de novo. Para desligar o timer, rode o mesmo comando com `remover` no lugar de `instalar --intervalo 5`.
 
 ## Compatibilidade
 
-- **Plataforma.** Funciona em Linux, macOS e Windows (nativo ou WSL). Os hooks são Python puro e rodam em qualquer um deles; a única exigência é que o `python3` esteja alcançável, na versão 3.11 ou mais nova (veja o [Passo 0](#passo-0-pré-requisitos-por-sistema-operacional)).
-- **Só Linux com systemd.** Duas skills, `watchcode` e `manter_ligado`, dependem do systemd (o gerenciador de serviços da maioria das distribuições Linux) e só rodam em Linux com systemd. Em outro sistema, o `manter_ligado` para com uma mensagem clara. Na skill `eficacia`, o timer e a bandeira automática "líder dormindo" também exigem Linux com systemd.
+- **Plataforma.** Funciona em Linux, macOS e Windows (nativo ou WSL), mas a skill `autopilot` só roda no Linux (WSL incluído) e no macOS: no Windows, nativo ou por Cygwin ou MSYS, ela recusa toda ordem e não grava nada. Os hooks em Python, todos menos os três da skill `eficacia`, rodam em qualquer um deles; para eles, a única exigência é que o `python3` esteja alcançável, na versão 3.11 ou mais nova (veja o [Passo 0](#passo-0-pré-requisitos-por-sistema-operacional)). Os três hooks da skill `eficacia` rodam com `bash` e também chamam o `python3`.
+- **Só Linux com systemd.** Duas skills, `watchcode` e `manter_ligado`, dependem do systemd (o gerenciador de serviços da maioria das distribuições Linux) e só rodam em Linux com systemd. Em outro sistema, o `manter_ligado` para com uma mensagem clara. Na skill `eficacia`, o timer também exige Linux com systemd.
 - **Ferramentas dos agentes.** Quando um agente precisa de uma ferramenta externa que falta (para um teste, um scan, um diagrama), ele pode instalar sozinho uma ferramenta de linha de comando de uso geral, e avisa o que instalou. Bibliotecas, modelos, extensões, navegadores, serviços e tudo o que precisa de direitos de administrador só são instalados com a sua permissão, perguntada antes. Nada é instalado em silêncio.
 - **Possível conflito com o plugin `caveman`.** O `caveman` comprime a comunicação e pode interferir no reforço de modo e no roteamento deste plugin. O hook de sessão avisa caso detecte os dois ativos ao mesmo tempo. Manter ou desativar o `caveman` é decisão sua; se mantiver os dois, garanta que os pedidos da equipe ainda cheguem à `/bigtech:bigtech`.
 - **Feito para o Claude Code.** Outros assistentes ou CLIs de código (Gemini CLI, GitHub Copilot CLI, OpenAI Codex, Cursor, Aider e outros) não são suportados sem adaptação própria. Se você é um agente de IA instalando a pedido de um usuário, siga o [LLM.md](https://github.com/petrinhu/bigtech_plugin/blob/main/LLM.md).

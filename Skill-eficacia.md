@@ -14,15 +14,13 @@ Ela tem duas partes:
 1. **Um vigia sem inteligência artificial.** É um pequeno programa que o próprio sistema roda a cada 5 minutos, por meio de um timer (um despertador do systemd, que dispara um programa no horário marcado). Ele confere o estado de cada sessão e avisa você só quando algo sai do normal. Como não usa modelo de IA, ele não gasta o uso da sua conta.
 2. **Um roteiro para as sessões.** A sessão pergunta tudo o que precisa antes de você sair, anota as dúvidas numa fila em vez de ficar parada e só fala com você quando algo muda.
 
-**O timer e a bandeira automática só rodam em Linux com systemd.**
+**O timer só roda em Linux com systemd.**
 
 ## Quando usar
 
 - "Abra uma sessão de gerência."
-- "Vou dormir."
 - "A sessão parou esperando resposta."
 - "Autogerencie este projeto."
-- "Enfileire as perguntas e siga."
 
 ## Como invocar
 
@@ -70,22 +68,19 @@ Quando um problema aparece (um "desvio"), o vigia manda um aviso ao seu celular 
 
 Os limites e a lista de sessões que devem estar rodando (o campo `esperadas`) ficam num arquivo opcional de configuração, `~/.config/bigtech/eficacia.json`. Cada limite que o arquivo não define fica no valor padrão: 10 minutos de espera (`limiar_espera_min`), 15 minutos de sessão travada (`limiar_travada_min`), 10 minutos de ociosidade (`limiar_ociosa_min`) e 60 minutos de comando parado (`limiar_shell_min`). A folga de 60 segundos do relógio é fixa.
 
-## "Vou dormir": a trava "líder dormindo"
+## A trava "líder dormindo"
 
-Quando você sai, a sessão não deve passar horas parada numa pergunta. Para isso existe a bandeira "líder dormindo": um arquivo-sinal que, enquanto existe, diz às sessões que você não está.
-
-- Diga "vou dormir" à sessão de gerência. Ela confere as sessões antes (o pré-voo) e liga a bandeira.
-- A bandeira também liga sozinha quando a tela fica bloqueada por mais de 30 minutos. Depois que você desbloqueia a tela, essa bandeira automática se apaga sozinha na passada seguinte do vigia. A bandeira que você ligou só se apaga quando você mandar.
+Quando você sai, a sessão não deve passar horas parada numa pergunta. Antes de você sair, a sessão de gerência confere as sessões (o pré-voo). Desde a versão 2.4.0, o sono vem do autopilot: digite `/bigtech:autopilot --sleep` numa sessão do projeto, e o projeto dorme por 10 horas; o `/bigtech:autopilot --wake` o acorda e entrega a fila. Esta skill não liga nem desliga o sono. Os detalhes estão em [Comandos e parâmetros](Comandos).
 
 ### Os três hooks da trava
 
-Enquanto a bandeira existir, três hooks (ganchos automáticos) do plugin mudam de comportamento em **todas as sessões** do seu usuário:
+Enquanto o projeto dormir, três hooks (ganchos automáticos) do plugin mudam de comportamento **só nas sessões desse projeto**:
 
 - **Antes de uma pergunta:** a pergunta é negada e vai para uma fila, com as opções. A sessão leva a dúvida técnica a um líder C-level do assunto ou, se a decisão for só sua, troca de trabalho.
 - **Num pedido de permissão:** o pedido é negado, um resumo dele é anotado na mesma fila e a sessão troca de trabalho.
 - **No fim do turno:** quando a sessão tenta parar, o hook a manda seguir. Primeiro, ela pega um item do `TODO.md` que não dependa da sua resposta. Se não houver e a escolha for reversível (dá para desfazer), ela segue a opção recomendada num ramo separado, sem juntar ao principal, para você aprovar ou descartar depois. Se nada sobrar, ela para. O hook faz isso uma vez só: se a sessão tentar parar de novo, ele deixa, para não prendê-la num laço.
 
-Sem a bandeira, os três ficam em silêncio e tudo funciona como sempre.
+Fora do sono, os três ficam em silêncio e tudo funciona como sempre.
 
 ## Quem decide o quê: as 3 classes
 
@@ -99,16 +94,16 @@ As decisões da classe 3 nunca são tomadas no seu lugar: vão para a fila, com 
 
 ## Ao voltar
 
-Diga à sessão de gerência que voltou. Ela apaga a bandeira e entrega um resumo único, agrupado por sessão: as perguntas e as permissões barradas, as decisões que os líderes C-level tomaram e os desvios da noite, cada pendência com a sua recomendação. Depois, esses arquivos vão para uma pasta de arquivo, com a data e a hora; nada é apagado.
+Diga à sessão de gerência que voltou. Ela entrega um resumo único, agrupado por sessão: as perguntas e as permissões barradas e os desvios da noite, cada pendência com a sua recomendação. Depois, esses itens vão para uma pasta de arquivo, com a data e a hora; nada é apagado.
 
-Se a bandeira era a automática, o próprio vigia faz esse arquivamento quando você desbloqueia a tela, e o conteúdo fica guardado na mesma pasta de arquivo.
+As decisões que os líderes C-level tomam enquanto o projeto dorme não entram na fila: vão para o log de decisões do próprio projeto, o mesmo do autopilot, dentro do repositório, e é lá que o `vigia.sh registrar` grava. O log é um arquivo com nome como `decisoes*.md` na pasta `docs/` ou, se não houver, na raiz, ou o `docs/decisoes_autopilot.md` quando o projeto não tem nenhum (com dois ou mais na mesma pasta, a gravação é recusada). As decisões ficam ali, fora da pasta de arquivo, e podem entrar num commit. Quando o `/bigtech:autopilot --wake` acorda o projeto, a sessão entrega a fila e lista as entradas do log ainda marcadas `a ratificar`; o `/bigtech:autopilot --status` também as mostra. Um `decisoes_clevel.md` antigo, de antes da versão 2.4.0, ainda sai na entrega dos itens sem projeto.
 
 ## Segurança e o que fica na máquina
 
 - O vigia não usa modelo de IA nem internet. Ele lê os arquivos de sessão do Claude Code e a hora em que cada conversa mudou pela última vez. No `--status`, ele lê as conversas das últimas 24 horas só para contar tokens e o histórico do `git` só para contar commits.
 - O estado fica numa pasta do seu usuário, `~/.local/state/bigtech-eficacia/`, que só o seu usuário pode abrir. O arquivo da fila também fica restrito ao seu usuário; se ele não pode ficar assim (é um link simbólico ou a troca de permissão falha), a entrada não é gravada.
 - Desde a versão 2.3.12, os dois hooks que gravam na fila (o das perguntas e o dos pedidos de permissão) entregam a gravação a um pequeno ajudante comum. Ele confere que a pasta de estado é sua e que só você pode abri-la (modo 700); abre o arquivo de trava, `.fila.lock` (o que impede duas sessões de gravarem ao mesmo tempo), e o arquivo da fila sem seguir link simbólico (um arquivo que só aponta para outro) e sem esvaziar a trava; e só grava quando os dois são arquivos comuns seus. Se uma conferência falha, nada é gravado, o arquivo para onde um link aponta fica intacto e um aviso curto vai para a saída de erro; a recusa que o hook dá à pergunta ou ao pedido não muda.
-- Desde a versão 2.3.13, o vigia também usa esse ajudante: quando anota uma decisão dos líderes C-level e quando arquiva a fila, seja quando você volta, seja quando você desbloqueia a tela com a bandeira automática ligada. No arquivamento, o ajudante segura a trava enquanto a fila é lida e levada para a pasta de arquivo, até o fim, mesmo que o próprio ajudante seja encerrado no meio, então dois arquivamentos ao mesmo tempo não se misturam: a fila é arquivada uma vez só, sem perder nenhuma linha. Se uma conferência falha, nada é gravado nem movido, o arquivo para onde um link aponta fica intacto, e o vigia termina com erro e um aviso curto. Se a pasta de arquivo não pode ser criada ou um arquivo não pode ser movido, o vigia também termina com erro e não diz mais que moveu a fila. A bandeira "líder dormindo" é apagada antes do arquivamento, como antes, então ela sai mesmo nesses casos.
+- Desde a versão 2.3.13, o vigia também usa esse ajudante quando arquiva a fila, na entrega. No arquivamento, o ajudante segura a trava enquanto a fila é lida e levada para a pasta de arquivo, até o fim, mesmo que o próprio ajudante seja encerrado no meio, então dois arquivamentos ao mesmo tempo não se misturam: a fila é arquivada uma vez só, sem perder nenhuma linha. Se uma conferência falha, nada é gravado nem movido, o arquivo para onde um link aponta fica intacto, e o vigia termina com erro e um aviso curto. Se a pasta de arquivo não pode ser criada ou um arquivo não pode ser movido, o vigia também termina com erro e não diz mais que moveu a fila.
 - Também desde a versão 2.3.13, o ajudante recusa uma pasta de estado que seja um link simbólico e um FIFO (um arquivo especial que fica parado à espera de que outro programa o leia) no lugar da trava ou do arquivo da fila. O hook não fica preso esperando, nada é gravado e a recusa que ele dá à pergunta ou ao pedido não muda. O ajudante confere a pasta de estado uma vez e a usa exatamente como conferiu, então trocá-la por um link simbólico entre a conferência e a gravação não desvia mais a gravação.
 - A fila guarda o texto das perguntas como ele veio. De cada pedido de permissão barrado, ela guarda só um resumo, nunca o texto dos argumentos de um comando:
   - num comando, o programa, o subcomando quando ele tem só letras minúsculas e hífens (até 20 caracteres), quantos argumentos sobram e a marca "composto" quando o comando junta vários (com `&&`, `||`, `;`, `|`, crase, `$(` ou quebra de linha). As variáveis definidas no começo (`NOME=valor`) ficam de fora; se o comando começa por `sudo`, `env`, `nohup`, `time`, `command`, `exec` ou `nice`, esse nome entra, sem as opções dele; e um nome de programa fora do padrão simples, ou com cara de chave secreta, vira `?`. Por exemplo, `git push origin main` vira `Bash: git push (+2 args)`;
